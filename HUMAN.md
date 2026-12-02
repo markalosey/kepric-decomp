@@ -17,7 +17,7 @@ kepric-decomp is the outcome of so so so many iterations of trying to get autono
 
 ## Definitions / Glossary
 
-Without shared definitions there is no communication and definitely not shared understanding. -- one of my axioms
+> Without shared definitions there is no communication and definitely not shared understanding. -- one of my axioms
 
 * Dispatch - this is a proposed unit of work, a prose based prompt, a do this thing text. In 'the' system (or any really), dispatches are both written and assigned and dispatched by the system.
 * Decomposition (decomp) - the act of reducing a given goal into it's appropriate bite sized pieces. (bite size can be subjective)
