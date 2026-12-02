@@ -1,0 +1,67 @@
+# The working note — the kepric-decomp birth (the rulings spine)
+
+Born at harness/reconcile (shinko, 2026-12-02). The effort's memory, append-only: this note grows; corrections are appends, never edits. The store's records are the truth; this note points at them.
+
+## The effort
+- The store: this directory (.plans/ideation/2026-12-01-kepric-decomp-birth) — the tree: /Users/marklosey/projects/kepric/kepric-decomp, branch main.
+- The birth: the decomposition gate's public home, rewritten from scratch at the new tree (zero bytes carried from the old package at kepric-clarity — READ-ONLY REFERENCE, never copied).
+- The input chain (the evaluate stage, five ungated legs): tansa's census → shindan's behavioral profile → rikai's mechanisms → togo's brief (synthesize/kepric-decomp-brief.md, §1-§9, §9's amendments governing) → hyoka's adversarial pass. G-EVALUATION closed at the checkpoint.
+
+## The five ruled questions (the checkpoint, 2026-12-02 — the store's question records carry the resolutions verbatim)
+- Q-purpose — the goal line (the README's byte-verbatim constant): "To keep every dispatch one-sized: a zero-dependency decomposition gate that counts the work items a text bundles, refuses the fat ones doctrine-shaped — Expected, Found, Next-action, the measured count and the list dialects that produced it named as evidence — reads the effort record but never writes a byte of it, and returns the same output for the same inputs, every time."
+- Q-determinism — PURELY DETERMINISTIC: the LLM lane whole dies; the README's "Deterministic" claim UNCONDITIONAL; same inputs, same bytes, every time.
+- Q-scope — THE DEFAULTS WHOLE: the density gate (schema-compatible at the seam), the store-aware check (the three accept branches), the presets (env-proof; "meikai" renamed to a public word), the CLI. The deaths: the LLM lane, the [packet] extra + the attach glue, the tau arithmetic, the typo lexicon, the hardcoded 17-verb list, the banner chrome, the O(n^2) dedup, the solutions axis, from_env's twelve-var surface, the hand-synced version sources. The found-line law + the exit law adopted.
+- Q-arch — THE CALCULATE ARC WHOLE, THE CONVENOR FIRES: the derived-view harness (the adapter kepric-decomp-seats.yaml + the TargetSpec extension at hikari's clarity_scaffold.py), the emission tracked at this tree; the three gated units (foundations → harness → tool-grants); the collaborator's-hand era ends at the git instrument's first land; the release effort composes at its own store, never inside this route.
+- Q-inversion — THE AMENDED CHOREOGRAPHY: the public release gates the plan; hikari's row swap (the bounded pins >=0.1.0,<0.2; the index block + sources retired whole); tane's own act (named, never unilateral); ONE clarity-workspace sitting (meikai's re-source + the glue re-authored, never byte-copied); the bounded-pin discipline at every row. The release shape (Q6) adopted whole.
+
+## The emission (the convenor's maiden voyage)
+- scaffold-emit target=kepric-decomp: 34 artifacts at this tree (opencode.json, AGENTS.md carrying the ruled goal line, the ten wrappers, the 13 seat prompts, the friction engine, the pre-commit hook). THE RECEIPT: scaffold-check PASS 34/34, byte-matches a fresh regen — recorded at the store's amendment records; kensho's harness/verify read it and enumerated the 34 first-hand: 34/34 present, zero missing.
+- The emission regenerates from hikari (uv run python scripts/generation/clarity_scaffold.py --target kepric-decomp, from hikari main's root); the cycle-generated surfaces (.opencode/, AGENTS.md, opencode.json, .githooks/) are never hand-edited — the fix is a re-run request, never an edit.
+
+## The gates
+- G-EVALUATION — GREEN (the checkpoint, 2026-12-02): the five legs landed; the brief amended per the adversarial pass.
+- foundations-gate — GREEN (2026-12-02): kensho's conditions 1-4 (the pyproject parses; make lint/typecheck exit 0 certified; the guard pinned + its substance first-hand green; the friction home live) — the guard's runtime word delivered by the ruling party's sanctioned make check run (amendment 28, verbatim: guard-plans PASS — .plans/ is tracked-never-ignored; no broad generic .gitignore entry swallows a real path); hyoka's conditions 5-6 (the goal line byte-verbatim across all sources; the first land carried the store). The land: aef901ea (the git instrument's first land at this tree — the collaborator's-hand era's end).
+- harness-gate — IN FLIGHT (this increment): kensho's conditions 1-3 PASS (the receipt read from the record + the 34 enumerated first-hand; the wrapper set verified routed — the cross-project forms quoted at junro.ts:99 / git.ts:53; the LIST's state verified at both first-hand packs); conditions 4-5 (the working note born; the derived-view law held) — hyoka's assessment, then the close.
+- tool-grants-gate — PENDING: the eight single-ask probes at the seats' first dispatches (keisan one calculate op; tansa one census; rikai one mechanism read; togo one brief; shindan one state report; suisen one recommendation; hansei one retro; moho one blind walk at the born surface) + the final land (the era's closing anchor).
+
+## The LIST fold (the session-start law — recorded at this increment)
+- shinko's pack verified first-hand (the session start): junro (query status/question/packets, dispatch, result, report, record-amendment, close-gate), git (drift, land), friction (find, write, triage) — the visible surface matches the pin's shinko row exactly; patch/question/task granted and exercised (question/task live this session; patch's exercise lands at the seats' edits); web granted, unexercised this birth.
+- kensho's pack verified first-hand (its own fold at harness/verify): 8 tools, exact match against both pins (opencode.json's row + the seat prompt's table); the granted-but-unexercised named honestly (calculate prices at keisan's probe; test is sourceless at the birth).
+- jikko's and hyoka's packs exercised live at their dispatches (jikko: patch, lint, friction — FR-MEM-0001/0002; hyoka: reads, friction — FR-MEM-0005); the remaining seats' probes ride tool-grants.
+- THE DIVERGENCES FOLDED: (1) the junro wrapper's op surface (19 ops) is broader than any seat's pin — the pin governs at each seat (by design; kensho's single-op pin held at its own filing); (2) the friction tool's harness schema marks `pattern` optional while the engine requires it — filed as FR-MEM-0007 (the self-correcting refusal the mitigation); (3) FR-MEM-0006 (kensho's filing): the glob tool's silent false-empties over dot-prefixed directories — the read tool's directory reads the measured workaround; every dot-rooted enumeration owes a cross-instrument read.
+
+## The friction ledger (.plans/state/friction-ledger.jsonl — the birth's real filings, tool-minted)
+- FR-MEM-0001 (open): the emission's generated patch.py vs the family's isort bar — the I rule deferred to the release sitting (jikko's filing).
+- FR-MEM-0002 (open): uv run pyright unresolvable at the [project]-less tree; the hook's latent flaw — the release sitting's one-act wiring named (amendment 27; jikko's filing).
+- FR-MEM-0003 (open): the report-op record gap — the members-return/shinko-records convention pinned; refined at harness/verify: kensho's granted packet report op exercised live (the first member-filed report at this tree) — members with the grant file their own reports; shinko records the result milestones.
+- FR-MEM-0004 (triaged, earned-later): the guard target's seat-unreachability — the gate's word paid by the ruling party's run (amendment 28); the structural close (the wrapper regen's widening) earned at a later sitting.
+- FR-MEM-0005 (triaged, earned-later): the hook dead at the commit lane — the deferral ruled named (amendment 27); the release sitting wires it as ONE act with the invocation fix + the [project] table.
+- FR-MEM-0006 (open): the glob false-empties over dot-prefixed directories (kensho's filing).
+- FR-MEM-0007 (open): the friction schema/engine pattern divergence (shinko's filing, this fold).
+
+## The laws that bind (from the first act)
+- ONE ASK, ONE SESSION, ONE DISPATCH (the ceiling 3: one primary act + read-back + report); sequential only.
+- jikko never verifies own work — kensho verifies, hyoka assesses, at the gates.
+- Record rulings same-turn through junro (--store explicit); the never-trust law (every claim priced at your own instruments); no claim without evidence on disk.
+- Patch is the one mutation verb; never hand-edit cycle-generated files (the fix is a re-run request, never an edit).
+- The landing rhythm: one-commit-per-increment (the git instrument, shinko's lane; members closed-world denied).
+- Reads need no approval; state-changing operations ask first.
+- The fat-signal law: a silent stall is a fat-dispatch signal — read the dispatch's size first, decompose before any re-attach. The exact-task law at the execute seat: the literal edit, all details solved by composition.
+- Never return an empty final message — "not started" is a legitimate completion; silence is not.
+
+## The next acts
+1. The harness-gate close: hyoka's assessment of conditions 4-5 (the working note born — this artifact; the derived-view law held across the unit) → route close-gate.
+2. TOOL-GRANTS: the eight single-ask probes at their first dispatches, sequential (keisan, tansa, rikai, togo, shindan, suisen, hansei, moho); then tool-grants/land — the final land, the era's closing anchor (the store + this working note + the build artifacts); then the tool-grants-gate. THE BIRTH DONE.
+3. THE RELEASE EFFORT composes at its OWN store (.plans/ideation/<date>-kepric-decomp-release/ at this tree): the rewrite-from-scratch under kensho's gates; the golden battery authored fresh from the 13 measured behaviors (the brief's §6 + the census's §7; never copied bytes — the no-poisoning law); the corpus re-fire as the new grammar's grade (the saved JSON at hikari's worktree .scratch/decomp-corpus-profile.json); the packaging per the calculate form (v0.1.0 the fresh line, pins >=0.1.0,<0.2); the docs leading with the ruled goal line; the CI; moho's blind walk before any tag; the walk-gates-the-tag law; the PyPI publish (trusted-publisher, the receipt priced first-hand); then the inversion (the brief's §7, the amended choreography).
+
+## THE CORRECTION APPEND (shinko, 2026-12-02 — hyoka's harness-gate/assess finding; the append-only law's form — the lines above stand as born, never edited)
+- DIVERGENCE (1) RESTATED AS TRUE: the junro wrapper's op surface (19 ops) is broader than the TWELVE MEMBER SEATS' pins (the eleven anchors pin `packet report` alone; keikaku pins twelve ops) and EQUAL at shinko's own row (shinko.md:29 — the FULL 19-op junro row, verbatim the wrapper's surface at junro.ts:25). The fold's "any seat's" was a false universal — kensho's seat-local truth overreached; the adapter's own record governs (packets.jsonl:16: "shinko the convenor's set with the FULL 19-op junro row").
+- PRECISION RIDERS (the same finding): (a) the foundations-gate line's "verbatim" guard quote elides amendment 28's generics parenthetical — the full PASS line carries "(lib/, env/venv/, parts/, var/, target/)" (the Makefile's composed shape at Makefile:41; amendment 28 whole); (b) line 28's exercised-ops parenthetical is the session's exercise record, never the pin's rows — the pin is opencode.json's shinko row plus the seat prompt's table, the fold's reconciliation point.
+- THE PROCESS: condition 4 re-assesses on this appended note (hyoka's forced answer — one read), then the gate closes.
+
+## THE CLOSING APPEND (shinko, 2026-12-02 — the birth's final state; the born lines and the correction append stand as born, never edited)
+- The gates: G-EVALUATION GREEN (the checkpoint); foundations-gate GREEN (amendment 28's evidence — the ruling party's run); harness-gate GREEN (the correction append's re-assessment); tool-grants-gate closing at the final land.
+- The eight probes done, every one member-filed (the convention's live proof, eight times over): keisan (the calculate routing live; the engine debt FR-MEM-0008 RULED DEFERRED — amendment 29, the release sitting's [project] + dev-extra), tansa (the census: every surface counted first-hand), rikai (the sizing mechanism: the gate meets the dispatch before any append, MAX_P=2 frozen twice), togo (the brief: the birth one increment from its close), shindan (the state report: the tree sound, the limps named), suisen (the recommendation: the golden battery authored fresh first), hansei (the retro: the four patterns, the three conventions), moho (the blind walk: the release docs' input — the README's present tense over a sourceless tree, the onboarding owed).
+- The members dispatched live at this birth: eleven of thirteen (jikko, kensho, hyoka, keisan, tansa, rikai, togo, shindan, suisen, hansei, moho); keikaku reserved (the release composition's seat); shinko the convenor (never dispatched).
+- The ledger at the close: nine filings — FR-MEM-0001, 0002, 0003, 0006, 0007, 0009 open (the priced debts: the isort deferral, the pyright invocation, the report-op convention refined live, the glob gap, the pattern schema divergence, the resume form); FR-MEM-0004, 0005, 0008 triaged earned-later (the guard's structural close, the hook's one-act wiring, the calculate engine debt — all named to the release sitting).
+- THE BIRTH DONE at the final land. The release composes next at its own store — this note's next-acts list the spine, the brief's §6 the spec, the boundary held through the close.
