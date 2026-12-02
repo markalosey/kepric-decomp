@@ -1,4 +1,4 @@
-<!-- regen: written by human DO NOT EDIT -->
+<!-- regen: written by human DO NOT EDIT & DO NOT STAGE -->
 # The Collaborators Note
 
 ## What's the point
@@ -19,9 +19,15 @@ kepric-decomp is the outcome of so so so many iterations of trying to get autono
 
 Without shared definitions there is no communication and definitely not shared understanding. -- one of my axioms
 
-Dispatch - this is a proposed unit of work, a prose based prompt, a do this thing text. In 'the' system (or any really), dispatches are both written and assigned and dispatched by the system.
-Decomposition (decomp) - the act of reducing a given goal into it's appropriate bite sized pieces. (bite size can be subjective)
-Goal - the larger task at hand. "Build a decomposition system" it's bigger and not a single dispatch cause....yeah just cause.
+* Dispatch - this is a proposed unit of work, a prose based prompt, a do this thing text. In 'the' system (or any really), dispatches are both written and assigned and dispatched by the system.
+* Decomposition (decomp) - the act of reducing a given goal into it's appropriate bite sized pieces. (bite size can be subjective)
+* Goal - the larger task at hand. "Build a decomposition system" it's bigger and not a single dispatch cause....yeah just cause.
+* Problem space - all the concepts, things, stuff related to the actual problem to be solved. 
+* Solution space - the other side of the problem space. the means, methods, strategies, tools that can/are possible to use in solving the problem space
+* Unbounded - specific context cause unbounded is defined as just having no bound or upper limit. In this decomp context, we use unbounded problem space and/or unbound solution space. This one requires an examples. 
+  * Unbounded Problem Space: "Build me a website" That's an unbounded problem space. A website can mean so many different things and they have very different requirements. A read-only content site is a completely different problem space than an ecommerce site, hosted via Shopify, payment gateway via..... you see the unbounded problem space problem (I think I'm funny)
+  * Unbounded Solution Space: Solution space sits on the other side of a given problem space. So, "Build be a website" as the problem space. We look at all the ways we could solve that problem. We could use 'bash' cli tool to solve this problem because everything you ever needed to interact with a computer is available in the command line terminal. Unbounded number of ways to solve the problem.
+
 
 
 ## How was this built and Why
