@@ -1,0 +1,19 @@
+# kepric-decomp — the birth pyproject (the tool legs of the 0/0/0 bar, §5(b)1).
+#
+# NO [project] table by ruling: the packaging fields are the release effort's
+# act (the calculate arc's law). This file carries ONLY the tool legs, with
+# zero suppressions — no ignores, no convenience excludes: a suppression is
+# a ruling, and there is none.
+
+[tool.pyright]
+include = ["src", "tests"]
+typeCheckingMode = "strict"
+
+[tool.ruff]
+src = ["src"]
+
+[tool.ruff.lint]
+# The default composition at the birth; the isort rule (I) joins at the release
+# sitting — the emission's generated patch.py carries an I001 today (cycle-
+# generated: never hand-edited, never suppressed; named for the regen).
+select = ["E4", "E7", "E9", "F"]

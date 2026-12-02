@@ -1,0 +1,544 @@
+{
+  "junro": {
+    "schema_version": "0.2",
+    "id": "kepric-decomp-birth",
+    "title": "The kepric-decomp rebirth — the decomposition gate's public home: rewritten from scratch at the new tree (zero bytes carried from the old package), the team generated from hikari, released to GitHub + PyPI, hikari consuming the public release — the kepric-calculate arc (2026-11-26) with the collaborator's upgrade: the full team's ordered input on the birth plan itself",
+    "type": "build_route",
+    "methodology": "MPIR",
+    "instance": 1,
+    "status": "executing",
+    "worktree": "kepric-decomp",
+    "inputs": [
+      "THE FOUNDING DIRECTIVE (the collaborator, 2026-12-01, verbatim): 'Our next mission is kepric-decomp. Currently kepric-decomp is a package published out of kepric-clarity repo. It uses old old ideas of our and does not comply in any way to our current bar on quality and format of code. Our goal with kepric-decomp is to follow the kepric-calculate arc. The major difference is that we need to re-write kepric-decomp from scratch so we don't accidentally poison the new version with the quality issues of the original. kepric-decomp has delivered value in this repository's junro work. So much value. The new iteration of kepric-decomp needs be a public project on github. (repo already established) published to pypi just like kepric-calculate. The current README says deterministic decomposition but after reading a bunch of the code from the old kepric-decomp, we are just going to have to evaluate the reality of that. This will have the same inversion moment that kepric-calculate had where the team in kepric-decomp builds to a quality pypi release then we consume/convert to using the public pypi release instead of our current private gitea respository release.'",
+      "THE INPUT-MODE DIRECTIVE (the collaborator, 2026-12-01, verbatim): 'We absolutely need the full team input on even the initial birth plan.' — the birth plan itself composes THROUGH the team (the new-data-exposure precedent's form: the evaluate stage IS the input vehicle, one dispatch at a time, opinions composing in order), the collaborator ruling at the checkpoint.",
+      "THE BIRTH SESSION'S COMPOSITION RULINGS (the collaborator, via the question tool, 2026-12-01): (1) THE FIVE-LEG CHAIN — tansa's census -> shindan's behavioral profile -> rikai's mechanisms -> togo's brief -> hyoka's adversarial pass, then the checkpoint; (2) THE STORE AT THE NEW TREE — .plans/ideation/2026-12-01-kepric-decomp-birth/ under /Users/marklosey/projects/kepric/kepric-decomp, born via shinko's patch, the chain dispatched from the hikari-bound seats (the team lives there; absolute-path reads), the returns persisted by shinko at this store; (3) THE DETERMINISM QUESTION OPEN — the chain measures the old reality (the default arm deterministic; the opt-in LLM lane's reachability), the checkpoint rules the law.",
+      "THE NO-POISONING LAW (the collaborator's from-scratch ruling, binding on every act): the old package is READ-ONLY REFERENCE — measured, cited, never copied: ZERO BYTES carry into the rewrite; the rewrite's spec derives from measured behaviors (the golden battery authored fresh), never from the old code's text; the old code's quality issues are the rewrite's NEGATIVE SPEC (named in the census), its delivered value the POSITIVE SPEC (named in the mechanisms).",
+      "THE SOURCE ASSETS (cited by absolute path, never re-typed; every claim priced at the reader's own instruments — the never-trust law): THE OLD PACKAGE /Users/marklosey/projects/kepric/kepric-clarity/packages/kepric-decomp (v0.2.1, the 12 modules + tests/ + pyproject.toml + README.md); THE CONSUMERS — hikari (/Users/marklosey/projects/kepric/hikari: the engine's import at scripts/junro/junro.py:163 'from kepric_decomp import DecompConfig, check_junro', the sizing conditional at packet dispatch, the check-never-writer contract, pyproject.toml's dev-extra + the [[tool.uv.index]] kepric pin + explicit=true, the test container's dev-extra need per the FR-MEM-0168 ruling) + the meikai trees (/Users/marklosey/projects/kepric/meikai + /Users/marklosey/projects/kepric/my-meikai — the second declared consumer; the census measures the actual usage); THE NEW REPO /Users/marklosey/projects/kepric/kepric-decomp (remote git@github.com:markalosey/kepric-decomp.git confirmed at .git/config; the 2-line README; LICENSE; the stock .gitignore); THE DISPATCH CORPUS (hikari's stores' packets.jsonl — the measured dispatch history the behavioral profile runs over); THE ARC PRECEDENT (kepric-calculate: /Users/marklosey/projects/kepric/kepric-calculate/.plans/ideation/2026-11-26-kepric-calculate-birth/ + 2026-11-27-kepric-calculate-release/ + its CONTINUATION.md — the birth form, the release gates, the ownership inversion at its amendment #95).",
+      "THE STANDING LAWS FROM BIRTH (the family's, binding from the first act): the session-start list (reconcile the visible tool surface against the pin, the enumeration IS the instrument); never return an empty final message — 'not started' is a legitimate completion; no claim without evidence on disk; ONE ASK, ONE SESSION, ONE DISPATCH (the ceiling 3; sequential only); jikko never verifies own work — kensho verifies, hyoka assesses, as gates; regens, restarts, git inits, and the scaffold emission are the collaborator's hands; record rulings same-turn through junro (this store); the fat-signal law (a silent stall is a fat-dispatch signal — decompose before any re-attach); the exact-task law at the execute seat (the literal edit, all details solved by composition); never hand-edit cycle-generated files; the never-trust law (every claim priced at your own instruments before it becomes a fact on your disk)."
+    ],
+    "composition_factors": {
+      "complexity": "full"
+    },
+    "members": {
+      "route_author": "keikaku",
+      "build": "jikko",
+      "verify": "kensho",
+      "assess": "hyoka",
+      "dispatch": "shinko"
+    },
+    "structure": [
+      {
+        "id": "evaluate",
+        "purpose": "THE INPUT CHAIN — the full team's ordered input composing THE BIRTH PLAN (the collaborator's directive): tansa's census (the old package measured whole) -> shindan's behavioral profile (the old gate run over the real dispatch corpus — the measured false-fat/false-thin landscape, the determinism claim's reality check) -> rikai's mechanisms (why it delivered value, what the rewrite must preserve at hikari's consumer seam, the determinism design space priced) -> togo's brief (THE BIRTH PLAN: the goal line, the scope, the birth-build units, the release shape, the inversion plan, the Q-sheet) -> hyoka's adversarial pass (the brief attacked). The legs ride ungated packets (the open-probes precedent), one dispatch at a time; G-EVALUATION closes on the five legs' artifacts; the checkpoint (the collaborator) rules the founding questions from the amended brief.",
+        "entry_condition": "the store born and the founding directives recorded — the chain fires at composition",
+        "increments": []
+      },
+      {
+        "id": "foundations",
+        "purpose": "the new tree's ground state made true — the birth pyproject (the tool legs of the 0/0/0 bar: pyright include, the ruff composition, zero suppressions; NO [project] table — the release effort's act per the calculate arc) + the Makefile (the lint wrapper's targets), the .plans/ tracked-never-ignored guard pinned explicitly (a named check, never the template's silence; the stock template's broad generic entries — lib/, env/venv/, parts/, var/, target/ — examined against a package repo's real paths), the friction store's home born and seeded, the standing surfaces (the README carrying the RULED goal line, the LICENSE present, CONTINUATION.md born), and the unit's first land carrying this effort's own store — unignored and committable (§5(b)1)",
+        "entry_condition": "the restart at /Users/marklosey/projects/kepric/kepric-decomp binds the 13 seats from the emission (the birth build's first unit fires at the new session — the collaborator's-hand act named at §5(c), nothing else outside the seats)",
+        "increments": [
+          {
+            "id": "foundations/ground",
+            "owner": "jikko",
+            "gate": "foundations-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "pyproject-write",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "jikko",
+                "tool": "patch",
+                "input": "the birth pyproject's tool legs: pyright include, the ruff composition, zero suppressions — NO [project] table (the release effort's act)"
+              },
+              {
+                "id": "makefile-write",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "jikko",
+                "tool": "patch",
+                "input": "the Makefile — the lint wrapper's targets (make check + make typecheck)"
+              },
+              {
+                "id": "gitignore-write",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "jikko",
+                "tool": "patch",
+                "input": "the .plans/ tracked-never-ignored guard pinned explicitly — a named check, never the template's silence; the stock template's broad generic entries examined against a package repo's real paths"
+              },
+              {
+                "id": "surfaces-write",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "jikko",
+                "tool": "patch",
+                "input": "the friction store's home .plans/state/friction-ledger.jsonl born and seeded; the README carrying the RULED goal line; CONTINUATION.md born; the LICENSE present (MIT)"
+              },
+              {
+                "id": "ground-readback",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "jikko"
+              }
+            ]
+          },
+          {
+            "id": "foundations/land",
+            "owner": "shinko",
+            "gate": "foundations-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "drift-check",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "shinko",
+                "tool": "git",
+                "input": "the tree's drift read before the land — the store unignored and committable"
+              },
+              {
+                "id": "land-fire",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "shinko",
+                "tool": "git",
+                "input": "the unit's first land carrying this effort's own store — the git instrument's first land at this tree"
+              },
+              {
+                "id": "store-readback",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "shinko",
+                "input": "the land's legs + the store's tracked state recorded"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "harness",
+        "purpose": "the derived-view harness made whole and proven — the emission receipt read from the receipt itself, never guessed (the convenor-fired emission per Q-arch's ruling); the wrapper set verified routed per the calculate arc's D1 (the wrappers at .opencode/tools/, the engine wrappers local, junro + git cross-project at the uv run --project hikari form — the tree stays zero-runtime-deps, the junro machinery riding hikari's engine per D2); the LIST reconcile (shinko's and kensho's packs verified first-hand, the remaining seats' probes riding their first dispatches); and the working note born at its owned increment — the rulings spine (§5(b)2)",
+        "entry_condition": "foundations-gate green — the pyproject + the Makefile landed, the guard pinned, the friction home born, the standing surfaces true, the store's first land complete",
+        "increments": [
+          {
+            "id": "harness/verify",
+            "owner": "kensho",
+            "gate": "harness-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "receipt-read",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "kensho",
+                "tool": "read",
+                "input": "the emission receipt read from the receipt itself, never guessed — the convenor-fired emission's PASS count at the record; the emission's tracked artifacts on disk (.opencode/, AGENTS.md with the ruled goal line, opencode.json, .githooks/)"
+              },
+              {
+                "id": "routing-read",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "kensho",
+                "tool": "read",
+                "input": "the wrapper set verified routed per D1: the wrappers at .opencode/tools/, the engine wrappers local, junro + git cross-project at the uv run --project hikari form — no dead grants"
+              },
+              {
+                "id": "verify-record",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "kensho",
+                "input": "the receipt's count + the routing's verdict recorded at the packet ledger"
+              }
+            ]
+          },
+          {
+            "id": "harness/reconcile",
+            "owner": "shinko",
+            "gate": "harness-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "list-fold",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "shinko",
+                "input": "the LIST reconcile — shinko's and kensho's packs verified first-hand at the new tree, the remaining seats' probes riding their first dispatches, the divergences folded"
+              },
+              {
+                "id": "note-write",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "shinko",
+                "tool": "patch",
+                "input": "the working note born at its owned increment — the rulings spine"
+              },
+              {
+                "id": "note-readback",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "shinko",
+                "input": "the note read back — the spine true to the store's own rulings"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tool-grants",
+        "purpose": "the seats' grants proven live and the collaborator's-hand era closed — the seats' single-ask probes at their first dispatches (keisan one calculate op, tansa one census, rikai one mechanism read, togo one brief, shindan one state report, suisen one recommendation, hansei one retro, moho one blind walk at the born surface) and the final land through shinko's git[land] (the store + the working note + the build artifacts) — the collaborator's-hand era's closing anchor; the release-effort boundary held (the release composes after the birth at its own store, never inside this route) (§5(b)3)",
+        "entry_condition": "harness-gate green — the receipt read from the receipt itself, the wrapper set verified routed, the LIST reconcile recorded, the working note born",
+        "increments": [
+          {
+            "id": "tool-grants/probes",
+            "owner": "shinko",
+            "gate": "tool-grants-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "probes-dispatch",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "shinko",
+                "input": "the seats' single-ask probes at their first dispatches: keisan one calculate op, tansa one census, rikai one mechanism read, togo one brief, shindan one state report, suisen one recommendation, hansei one retro, moho one blind walk at the born surface"
+              },
+              {
+                "id": "probes-fold",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "shinko",
+                "input": "the probes' returns folded — every seat's live state named, the registration law's proof accumulating"
+              }
+            ]
+          },
+          {
+            "id": "tool-grants/land",
+            "owner": "shinko",
+            "gate": "tool-grants-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "land-fire",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "shinko",
+                "tool": "git",
+                "input": "the final land through shinko's git[land]: the store + the working note + the build artifacts — the collaborator's-hand era's closing anchor"
+              },
+              {
+                "id": "era-record",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "shinko",
+                "input": "the era's close recorded — the birth's whole record landed at the seat's hand; the release-effort boundary held (the release composes next at its own store, never inside this route)"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "gates": {
+      "G-EVALUATION": {
+        "type": "deterministic-check",
+        "conditions": [
+          "tansa's census landed at the store (discover/kepric-decomp-birth.md, persisted verbatim from the member's return): the old package measured whole — the 12 modules, the API, the consumer census (hikari + meikai, coverage-complete), the gitea publishing chain, the tests' golden behaviors, the quality-issue inventory, the new repo's state",
+          "shindan's behavioral profile landed (profile/kepric-decomp-birth.md): the old gate's verdicts measured over the real dispatch corpus (hikari's packets.jsonl history) — the false-fat/false-thin landscape and the determinism claim's measured reality",
+          "rikai's mechanisms landed (understand/kepric-decomp-birth.md): why the old gate delivered value, what the rewrite must preserve at hikari's consumer seam (the check-never-writer contract, the sizing conditional), and the determinism design space priced",
+          "togo's brief landed (synthesize/kepric-decomp-brief.md): THE BIRTH PLAN — the goal line proposal, the scope proposal, the determinism ruling point banked with options, the birth-build units, the release-effort shape, the inversion plan, the Q-sheet",
+          "hyoka's adversarial pass landed (assess/kepric-decomp-birth.md): the brief attacked — every refutation named, the sharpenings banked, the brief amended per the findings"
+        ]
+      },
+      "foundations-gate": {
+        "type": "assessment",
+        "conditions": [
+          "pyproject.toml parses — the birth pyproject's tool legs at the 0/0/0 bar's config: the pyright include, the ruff composition, zero suppressions; NO [project] table (the release effort's act per the calculate arc) (kensho verifies)",
+          "make check and make typecheck run at the tree through the lint wrapper's targets (kensho verifies)",
+          "the .plans/ tracked-never-ignored guard pinned explicitly: the stock .gitignore ignores nothing of the family's record home but the guard is a named check, never the template's silence — and the stock template's broad generic entries (lib/, env/venv/, parts/, var/, target/) examined against a package repo's real paths (kensho verifies)",
+          "the friction store's home live: .plans/state/friction-ledger.jsonl born and seeded (the calculate precedent's form — the seed entries the birth's own real filings, never invented) (kensho verifies)",
+          "the standing surfaces true: the README carrying the RULED goal line (Q-purpose's Candidate A with the H6 lane scoping), the LICENSE present (MIT, named for the release store's judgment), CONTINUATION.md born carrying the new session's order (hyoka assesses)",
+          "the unit's first land complete through shinko's git lane: this effort's own store unignored and committable at the tree (the git instrument's first land at this tree — the era's end proven at a seat's land, the calculate arc's amendment-10 form) (hyoka assesses)"
+        ]
+      },
+      "harness-gate": {
+        "type": "assessment",
+        "conditions": [
+          "the emission receipt EXISTS and is read from the receipt itself, never guessed: the convenor-fired emission (Q-arch's ruling — shinko's scaffold-emit at the seat; the collaborator's hand the named fallback) whose --check PASS count names itself at the record, and the emission's artifacts tracked at the new tree (.opencode/, AGENTS.md carrying the ruled goal line, opencode.json, .githooks/ — drift legible in git status) (kensho verifies)",
+          "the wrapper set verified routed per the calculate arc's D1: the wrappers at .opencode/tools/, the engine wrappers local, junro + git cross-project at the uv run --project hikari form — the tree stays zero-runtime-deps, the junro machinery riding hikari's engine per D2; no dead grants (kensho verifies)",
+          "the LIST reconcile recorded: shinko's and kensho's packs verified first-hand at the new tree, the remaining seats' probes riding their first dispatches (the registration law's live proof accumulating), the divergences folded by shinko (kensho verifies)",
+          "the working note born at its owned increment — the rulings spine, shinko's artifact contract (hyoka assesses)",
+          "the derived-view law held: no hand-edits to cycle-generated surfaces anywhere in the unit (the emission regenerated at will, never hand-maintained) (hyoka assesses)"
+        ]
+      },
+      "tool-grants-gate": {
+        "type": "assessment",
+        "conditions": [
+          "the seats' live grant exercises recorded — the single-ask probes at their first dispatches: keisan one calculate op, tansa one census, rikai one mechanism read, togo one brief, shindan one state report, suisen one recommendation, hansei one retro, moho one blind walk at the born surface (kensho verifies)",
+          "the final land complete through shinko's git[land]: the store + the working note + the build artifacts — the collaborator's-hand era's closing anchor is THIS land (kensho verifies)",
+          "the registration law's live proof accumulates — no seat's grant left dead, the 13 prompts bound at their instruments (hyoka assesses)",
+          "the release-effort boundary held through the close: the release composes next at its own store, never inside this route — no packaging fields, no tests/, nothing release-shaped inside the birth (hyoka assesses)"
+        ]
+      }
+    },
+    "checkpoints": [
+      {
+        "after": "G-EVALUATION green — the five legs landed and the brief amended per the adversarial pass",
+        "collaborator_rules": [
+          "adopt",
+          "advance",
+          "iterate",
+          "re-compose",
+          "stop"
+        ],
+        "rulings": [
+          "2026-12-02, shinko: THE CHECKPOINT RULED (the collaborator, via the question tool, 2026-12-02 — all seven as recommended, the amended Q-sheet the ruling surface): Q1 Candidate A (the goal line with the lane scoping carried — lands verbatim at KEPRIC_DECOMP_GOAL_LINE before the first emission); Q2 (a) purely deterministic (the LLM lane, the DEFINITIONS artifact, the exit-2 emit-fail lane, and the solutions axis die together; latency_ms exiled; the claim unconditional); Q3 the scope defaults whole (the cycle broken; the found-line law adopted with the battery edit riding; the three-form store contract; hikari's exit law inherited; the τ arithmetic retired; the negative spec whole; py.typed ships); Q4 (C)+(D) both lanes with the instrument posture (the task lane schema-compatible; the prompt lane a measured sidecar with NO default veto; any future veto additive+grandfathered and COMPOSED with the ask-ceiling gate; MAX_P/veto as policy over the measured distribution; the grammar re-earned against the 3,206-fire corpus); Q5 the calculate arc adopted whole, THE CONVENOR FIRES (the emission-mechanization's landed standing amendment; the regen target-row widening the third authored input); Q6 the release shape adopted whole, v0.1.0 the fresh line (the pins >=0.1.0,<0.2; the no-poisoning gate's deterministic floor named); Q7 the amended inversion choreography (rows 3-4 the one clarity-workspace sitting with the import-sweep pre-act; the glue re-authored never byte-copied; the receipt gates the plan). THE RULING'S CONSEQUENCE: the birth build composes next — keikaku's route composition from the ruled brief at this store (the three gated units), the three authored inputs at hikari (the adapter + the TargetSpec extension + the regen target-row widening), the convenor-fired emission, the restart binding the 13 seats at the new tree, then the units fire; the release effort composes after the birth at its own store; the inversion after the receipt."
+        ]
+      }
+    ],
+    "protocol": "v2.1",
+    "amendments": [
+      {
+        "what": "add-question {\"question\": \"Q-purpose\", \"text\": \"What is the new kepric-decomp — the public identity and the goal line? The old README's claim ('Deterministic decomposition gate') measured against the code's reality: a fat-prompt sizing gate (regex pattern grounding + dispatch-list cues + MAX_P rules + hand-tuned confidence heuristics, an opt-in LLM lane). The new package needs its goal line — the kepric-calculate form: one sentence, carried into the AGENTS.md emission, every claim priced. What does the package DO for a stranger, and what does it promise (the refusal doctrine? the determinism law? the check-never-writer contract)? The chain's legs inform; the checkpoint rules.\"}",
+        "ruled_at": "2026-12-01",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-01T23:35:45Z",
+        "op": "add-question"
+      },
+      {
+        "what": "add-question {\"question\": \"Q-determinism\", \"text\": \"The determinism law — OPEN per the collaborator's ruling (measure, then rule): the chain measures the old gate's reality (the default arm's determinism — regex + fixed rules; the LLM lane's reachability and actual use across the consumers), the checkpoint rules: (a) PURELY DETERMINISTIC — zero LLM ever, same inputs always yield the same bytes (the kepric-calculate law; the LLM lane dies; the DEFINITIONS prompt artifact's fate rides the scope question), or (b) THE LLM ARM STAYS a first-class optional surface (the claim qualified in the public README as default-path-only), or (c) another law the brief banks.\"}",
+        "ruled_at": "2026-12-01",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-01T23:35:48Z",
+        "op": "add-question"
+      },
+      {
+        "what": "add-question {\"question\": \"Q-scope\", \"text\": \"The public API surface — what ships in the new package? The candidates the census measures: the text-density gate (run_decomp / run_local_decomp), the store-aware junro check (check_junro — hikari's sizing conditional), the presets (DecompConfig.junro() / meikai()), the CLI (kepric-decomp + the junro subcommand), the DEFINITIONS/EXAMPLES/TASK prompt artifacts, the [packet] extra's kepric-clarity-core coupling (the public package's coupling question — the retirement candidate), the attach.py ClarityPacket glue. What is CORE, what is OPTIONAL, what DIES.\"}",
+        "ruled_at": "2026-12-01",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-01T23:35:54Z",
+        "op": "add-question"
+      },
+      {
+        "what": "add-question {\"question\": \"Q-arch\", \"text\": \"The harness shape at the new tree — the derived-view form per the kepric-calculate precedent: the 13 genome seats generated from hikari (the adapter kepric-decomp-seats.yaml + the TargetSpec extension at hikari's scripts/generation/clarity_scaffold.py, the emission tracked at the new tree, the collaborator's hand at the emission per the derived-view law), the birth build's three gated units (foundations -> harness -> tool-grants, the prioritree shape), the collaborator's-hand era ending with this birth (the git instrument's first land), the release effort composing after the birth at its own store.\"}",
+        "ruled_at": "2026-12-01",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-01T23:35:58Z",
+        "op": "add-question"
+      },
+      {
+        "what": "add-question {\"question\": \"Q-inversion\", \"text\": \"The ownership inversion — the kepric-calculate arc's final act: hikari consumes the public PyPI release (pyproject's dev-extra re-sourced from PyPI; the [[tool.uv.index]] kepric pin + [tool.uv.sources] retired; the test container's dev-extra need re-resolved), the old package at kepric-clarity archived (the collaborator's call), meikai's usage re-sourced if the census measures it. The choreography + the timing: the public release gates the inversion.\"}",
+        "ruled_at": "2026-12-01",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-01T23:36:03Z",
+        "op": "add-question"
+      },
+      {
+        "what": "THE INPUT CHAIN COMPLETE + THE BRIEF AMENDED (the evaluate stage's five legs, 2026-12-01/02): tansa's census (discover/kepric-decomp-birth.md, 237 lines — the package measured whole, the consumer set corrected: hikari + tane + kepric-meikai, the quality inventory, the golden behaviors, twenty findings), shindan's profile (profile/kepric-decomp-birth.md + the fired corpus JSON 2.1 MB — THE HEADLINE: the wired gate has never fired, 0 exit-1 across 1,664 real task texts; the prompt-tier counterfactual at 52.01% would-bounce; the cue grammar the veto's whole engine; the confidence arithmetic unidentifiable; ten findings; the battery fired through jikko's etl channel, 5 passed), rikai's mechanisms (understand/kepric-decomp-birth.md — the value reconciled: the never-writer contract + the batteries' wiring proof + the design patterns, NEVER the veto policy; the consumer seam priced; the design space banked; twelve findings), togo's brief (synthesize/kepric-decomp-brief.md, THE BIRTH PLAN: the goal-line candidates, the scope, the determinism options, the input/policy, the birth-build units, the release shape, the inversion plan, the Q-sheet), hyoka's adversarial pass (assess/kepric-decomp-birth.md — eleven findings, VERDICT BLOCKED on two refutations, no re-composition) — the amendments APPLIED at the brief's §9 (the H1 example swap, the H2 schema-compatible fixes, the H3 emission-hand inversion + the regen target-row widening, the H4 one-sitting merge + the glue re-authoring clause, the H5 import-sweep pre-act, the H6 lane scoping, the H7 zero-price statement, the H8 count correction, the H9 version ruling, the H10 gate form, the H11 lane field + wiring scoping). The amended brief is the checkpoint's ruling surface.",
+        "ruled_at": "2026-12-02",
+        "why": "the five legs' artifacts landed + the brief amended per the adversarial pass's verdict — G-EVALUATION's five conditions met; the checkpoint (the collaborator) rules the five founding questions from the amended Q-sheet"
+      },
+      {
+        "what": "set-question {\"question\": \"Q-purpose\", \"resolution\": \"RULED (the checkpoint, 2026-12-02): Candidate A adopted, with hyoka's H6 lane scoping carried — \\\"To keep every dispatch one-sized: a zero-dependency decomposition gate that counts the work items a text bundles, refuses the fat ones doctrine-shaped — Expected, Found, Next-action, the measured count and the list dialects that produced it named as evidence — reads the effort record but never writes a byte of it, and returns the same output for the same inputs, every time.\\\" The scoping parenthetical rides the reading: the veto names the task lane's act; under Q4a's default the prompt tier measures, never refuses. The line lands verbatim at hikari's KEPRIC_DECOMP_GOAL_LINE constant before the first emission (the emission's precondition).\", \"status\": \"ruled\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-02T02:23:22Z",
+        "op": "set-question"
+      },
+      {
+        "what": "set-question {\"question\": \"Q-determinism\", \"resolution\": \"RULED (the checkpoint, 2026-12-02): (a) PURELY DETERMINISTIC — the LLM lane whole dies (emit + the escalation half + the fallback chain + the soft-fail lane), the DEFINITIONS/EXAMPLES/TASK prompt artifact dies with it (its only import site was the lane), the exit-2 emit-fail lane dies (structurally dead at every measured consumer), the solutions axis dies (always empty in the deterministic arm); latency_ms DROPS from the sidecar contract (the 0.14 ms-class nondeterminism priced; the latency distributions live as the standing measurement in the corpus JSON, never a live field); kepric-meikai behaviorally untouched (its default never fires the LLM); the README's \\\"Deterministic\\\" claim becomes UNCONDITIONAL. Measured cost: one documented behavior removal (the MEIKAI_DECOMP_LLM/DECOMP_LLM opt-in), zero measured deployments affected. The [llm] extra-split stands as the named fallback, never invoked.\", \"status\": \"ruled\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-02T02:23:29Z",
+        "op": "set-question"
+      },
+      {
+        "what": "set-question {\"question\": \"Q-scope\", \"resolution\": \"RULED (the checkpoint, 2026-12-02): THE DEFAULTS WHOLE. CORE: the density gate (schema-compatible at the seam — the four consumed fields' names/shapes + the exit-code semantics unchanged, the found content deliberately changing per the found-line law), the store-aware check (the three accept branches: the effort dir, the .junro/ dir, the junro.json file — tane's live form named; doctrine-shaped refusals for every other form), the presets (env-proof; the \\\"meikai\\\" name renamed to a public word — the measured seam cost ≈ zero), the CLI (no env-var defaults). OPTIONAL: nothing. DIES: the LLM lane (per Q-determinism), the [packet] extra + the attach glue (the packaging cycle broken; the glue re-authored into kepric-meikai's own tree, never byte-copied), the τ arithmetic RETIRED never re-tuned, the typo lexicon, the hardcoded 17-verb list, the banner chrome, the O(n²) dedup, the solutions axis, from_env's twelve-var surface, the internal jargon, the bare friction-handle citations, the hand-synced version sources (one dynamic source), the never-set sidecar fields. SHIPS: py.typed (PEP 561). THE FOUND-LINE LAW adopted: the measured count + the dialects + the densest true items, never \\\"N subjects bundled\\\" from shards — the one-line battery edit at hikari (battery_packets.py:536) rides in every case. THE EXIT LAW: hikari's own inherited — exit 1 EVERY refusal doctrine-shaped (including the CLI parser's usage errors); exit 2 the check's own operational failure (the fail-open seam shape kept).\", \"status\": \"ruled\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-02T02:23:38Z",
+        "op": "set-question"
+      },
+      {
+        "what": "set-question {\"question\": \"Q-arch\", \"resolution\": \"RULED (the checkpoint, 2026-12-02): THE CALCULATE ARC ADOPTED WHOLE, THE CONVENOR FIRES. The derived-view harness (the adapter kepric-decomp-seats.yaml + the TargetSpec extension at hikari's clarity_scaffold.py — KEPRIC_DECOMP_LAW_MD + the RULED goal line + KEPRIC_DECOMP_SPEC + TARGETS[\\\"kepric-decomp\\\"] — the emission tracked at the new tree). THE EMISSION'S HAND: the convenor-fire per the landed + exercised mechanization (kumi-manifest.yaml:601 — \\\"the convenor fires every scaffold emission from the seat: the family re-emits, every future birth's\\\"); the collaborator's hand the named fallback. THE THIRD AUTHORED INPUT: the regen target-row widening (the manifest's target row gains kepric-decomp — the convenor's scaffold-emit target=kepric-decomp refuses at the tool tier until it lands). The three gated units (foundations → harness → tool-grants) with their named acts (the birth pyproject + the Makefile + the .plans/ tracked-never-ignored guard pinned + the friction store's home + the working note + the seats' single-ask probes + the git instrument's FIRST land ending the collaborator's-hand era); the 13 seats bind at the restart; the gates' exact conditions compose at keikaku's composition from the ruled brief. The release effort composes after the birth at its own store, never inside this route.\", \"status\": \"ruled\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-02T02:24:11Z",
+        "op": "set-question"
+      },
+      {
+        "what": "set-question {\"question\": \"Q-inversion\", \"resolution\": \"RULED (the checkpoint, 2026-12-02): THE AMENDED CHOREOGRAPHY ADOPTED — the public release gates the plan (no consumer row moves before the PyPI receipt); then (1) hikari's row swap (the bounded pin >=0.1.0,<0.2; the [[tool.uv.index]] kepric block + [tool.uv.sources] retiring WHOLE — decomp was the sources block's only member; the one-line battery edit the named rider; the lock re-mint the collaborator's hand; the operational payoff: hikari's dev/test channel never touches the private registry again); (2) tane's own act (named, never unilateral — re-source with a bounded pin, retire the index row, re-verify the heart-bridge call); (3+4) ONE clarity-workspace sitting: kepric-meikai's re-source + the sidecar glue re-authored into its own tree (never byte-copied) + the old member's removal from the workspace + the root sources entry + clarity-core's declaration — with the coverage-complete import sweep of clarity-core's source as the PRE-ACT that prices the declaration edit; (5) the bounded-pin discipline at every row. THE FIRST VERSION: 0.1.0 the fresh line (the pins exclude the 0.2.x private line by construction). The release effort's shape (Q6) adopted whole with it: the rewrite under kensho's gates, the golden battery from the 13 measured behaviors, the corpus re-fire as the new grammar's grade, the packaging per the calculate form, the docs leading with the ruled goal line, the CI, MIT, moho's blind walk before any tag, the walk-gates-the-tag law, the PyPI publish (trusted-publisher, the receipt priced first-hand), the no-poisoning gate's deterministic floor (no byte-matches, no old strings, the battery fresh).\", \"status\": \"ruled\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-02T02:24:25Z",
+        "op": "set-question"
+      },
+      {
+        "what": "set-checkpoint-ruling {\"checkpoint\": \"G-EVALUATION green — the five legs landed and the brief amended per the adversarial pass\", \"ruling\": \"THE CHECKPOINT RULED (the collaborator, via the question tool, 2026-12-02 — all seven as recommended, the amended Q-sheet the ruling surface): Q1 Candidate A (the goal line with the lane scoping carried — lands verbatim at KEPRIC_DECOMP_GOAL_LINE before the first emission); Q2 (a) purely deterministic (the LLM lane, the DEFINITIONS artifact, the exit-2 emit-fail lane, and the solutions axis die together; latency_ms exiled; the claim unconditional); Q3 the scope defaults whole (the cycle broken; the found-line law adopted with the battery edit riding; the three-form store contract; hikari's exit law inherited; the τ arithmetic retired; the negative spec whole; py.typed ships); Q4 (C)+(D) both lanes with the instrument posture (the task lane schema-compatible; the prompt lane a measured sidecar with NO default veto; any future veto additive+grandfathered and COMPOSED with the ask-ceiling gate; MAX_P/veto as policy over the measured distribution; the grammar re-earned against the 3,206-fire corpus); Q5 the calculate arc adopted whole, THE CONVENOR FIRES (the emission-mechanization's landed standing amendment; the regen target-row widening the third authored input); Q6 the release shape adopted whole, v0.1.0 the fresh line (the pins >=0.1.0,<0.2; the no-poisoning gate's deterministic floor named); Q7 the amended inversion choreography (rows 3-4 the one clarity-workspace sitting with the import-sweep pre-act; the glue re-authored never byte-copied; the receipt gates the plan). THE RULING'S CONSEQUENCE: the birth build composes next — keikaku's route composition from the ruled brief at this store (the three gated units), the three authored inputs at hikari (the adapter + the TargetSpec extension + the regen target-row widening), the convenor-fired emission, the restart binding the 13 seats at the new tree, then the units fire; the release effort composes after the birth at its own store; the inversion after the receipt.\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-02T02:24:50Z",
+        "op": "set-checkpoint-ruling"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"the restart at /Users/marklosey/projects/kepric/kepric-decomp binds the 13 seats from the emission (the birth build's first unit fires at the new session — the collaborator's-hand act named at §5(c), nothing else outside the seats)\", \"purpose\": \"the new tree's ground state made true — the birth pyproject (the tool legs of the 0/0/0 bar: pyright include, the ruff composition, zero suppressions; NO [project] table — the release effort's act per the calculate arc) + the Makefile (the lint wrapper's targets), the .plans/ tracked-never-ignored guard pinned explicitly (a named check, never the template's silence; the stock template's broad generic entries — lib/, env/venv/, parts/, var/, target/ — examined against a package repo's real paths), the friction store's home born and seeded, the standing surfaces (the README carrying the RULED goal line, the LICENSE present, CONTINUATION.md born), and the unit's first land carrying this effort's own store — unignored and committable (§5(b)1)\", \"stage\": \"foundations\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-02T02:31:49Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"foundations-gate green — the pyproject + the Makefile landed, the guard pinned, the friction home born, the standing surfaces true, the store's first land complete\", \"purpose\": \"the derived-view harness made whole and proven — the emission receipt read from the receipt itself, never guessed (the convenor-fired emission per Q-arch's ruling); the wrapper set verified routed per the calculate arc's D1 (the wrappers at .opencode/tools/, the engine wrappers local, junro + git cross-project at the uv run --project hikari form — the tree stays zero-runtime-deps, the junro machinery riding hikari's engine per D2); the LIST reconcile (shinko's and kensho's packs verified first-hand, the remaining seats' probes riding their first dispatches); and the working note born at its owned increment — the rulings spine (§5(b)2)\", \"stage\": \"harness\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-02T02:31:55Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"harness-gate green — the receipt read from the receipt itself, the wrapper set verified routed, the LIST reconcile recorded, the working note born\", \"purpose\": \"the seats' grants proven live and the collaborator's-hand era closed — the seats' single-ask probes at their first dispatches (keisan one calculate op, tansa one census, rikai one mechanism read, togo one brief, shindan one state report, suisen one recommendation, hansei one retro, moho one blind walk at the born surface) and the final land through shinko's git[land] (the store + the working note + the build artifacts) — the collaborator's-hand era's closing anchor; the release-effort boundary held (the release composes after the birth at its own store, never inside this route) (§5(b)3)\", \"stage\": \"tool-grants\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-02T02:32:00Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"pyproject.toml parses — the birth pyproject's tool legs at the 0/0/0 bar's config: the pyright include, the ruff composition, zero suppressions; NO [project] table (the release effort's act per the calculate arc) (kensho verifies)\\\", \\\"make check and make typecheck run at the tree through the lint wrapper's targets (kensho verifies)\\\", \\\"the .plans/ tracked-never-ignored guard pinned explicitly: the stock .gitignore ignores nothing of the family's record home but the guard is a named check, never the template's silence — and the stock template's broad generic entries (lib/, env/venv/, parts/, var/, target/) examined against a package repo's real paths (kensho verifies)\\\", \\\"the friction store's home live: .plans/state/friction-ledger.jsonl born and seeded (the calculate precedent's form — the seed entries the birth's own real filings, never invented) (kensho verifies)\\\", \\\"the standing surfaces true: the README carrying the RULED goal line (Q-purpose's Candidate A with the H6 lane scoping), the LICENSE present (MIT, named for the release store's judgment), CONTINUATION.md born carrying the new session's order (hyoka assesses)\\\", \\\"the unit's first land complete through shinko's git lane: this effort's own store unignored and committable at the tree (the git instrument's first land at this tree — the era's end proven at a seat's land, the calculate arc's amendment-10 form) (hyoka assesses)\\\"]\", \"gate\": \"foundations-gate\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-02T02:32:04Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the emission receipt EXISTS and is read from the receipt itself, never guessed: the convenor-fired emission (Q-arch's ruling — shinko's scaffold-emit at the seat; the collaborator's hand the named fallback) whose --check PASS count names itself at the record, and the emission's artifacts tracked at the new tree (.opencode/, AGENTS.md carrying the ruled goal line, opencode.json, .githooks/ — drift legible in git status) (kensho verifies)\\\", \\\"the wrapper set verified routed per the calculate arc's D1: the wrappers at .opencode/tools/, the engine wrappers local, junro + git cross-project at the uv run --project hikari form — the tree stays zero-runtime-deps, the junro machinery riding hikari's engine per D2; no dead grants (kensho verifies)\\\", \\\"the LIST reconcile recorded: shinko's and kensho's packs verified first-hand at the new tree, the remaining seats' probes riding their first dispatches (the registration law's live proof accumulating), the divergences folded by shinko (kensho verifies)\\\", \\\"the working note born at its owned increment — the rulings spine, shinko's artifact contract (hyoka assesses)\\\", \\\"the derived-view law held: no hand-edits to cycle-generated surfaces anywhere in the unit (the emission regenerated at will, never hand-maintained) (hyoka assesses)\\\"]\", \"gate\": \"harness-gate\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-02T02:32:09Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the seats' live grant exercises recorded — the single-ask probes at their first dispatches: keisan one calculate op, tansa one census, rikai one mechanism read, togo one brief, shindan one state report, suisen one recommendation, hansei one retro, moho one blind walk at the born surface (kensho verifies)\\\", \\\"the final land complete through shinko's git[land]: the store + the working note + the build artifacts — the collaborator's-hand era's closing anchor is THIS land (kensho verifies)\\\", \\\"the registration law's live proof accumulates — no seat's grant left dead, the 13 prompts bound at their instruments (hyoka assesses)\\\", \\\"the release-effort boundary held through the close: the release composes next at its own store, never inside this route — no packaging fields, no tests/, nothing release-shaped inside the birth (hyoka assesses)\\\"]\", \"gate\": \"tool-grants-gate\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-02T02:32:13Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"foundations-gate\", \"increment\": \"foundations/ground\", \"owner\": \"jikko\", \"stage\": \"foundations\", \"steps\": \"[{\\\"id\\\": \\\"pyproject-write\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\", \\\"input\\\": \\\"the birth pyproject's tool legs: pyright include, the ruff composition, zero suppressions — NO [project] table (the release effort's act)\\\"}, {\\\"id\\\": \\\"makefile-write\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\", \\\"input\\\": \\\"the Makefile — the lint wrapper's targets (make check + make typecheck)\\\"}, {\\\"id\\\": \\\"gitignore-write\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\", \\\"input\\\": \\\"the .plans/ tracked-never-ignored guard pinned explicitly — a named check, never the template's silence; the stock template's broad generic entries examined against a package repo's real paths\\\"}, {\\\"id\\\": \\\"surfaces-write\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\", \\\"input\\\": \\\"the friction store's home .plans/state/friction-ledger.jsonl born and seeded; the README carrying the RULED goal line; CONTINUATION.md born; the LICENSE present (MIT)\\\"}, {\\\"id\\\": \\\"ground-readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"jikko\\\"}]\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-02T02:32:18Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"foundations-gate\", \"increment\": \"foundations/land\", \"owner\": \"shinko\", \"stage\": \"foundations\", \"steps\": \"[{\\\"id\\\": \\\"drift-check\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"shinko\\\", \\\"tool\\\": \\\"git\\\", \\\"input\\\": \\\"the tree's drift read before the land — the store unignored and committable\\\"}, {\\\"id\\\": \\\"land-fire\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"shinko\\\", \\\"tool\\\": \\\"git\\\", \\\"input\\\": \\\"the unit's first land carrying this effort's own store — the git instrument's first land at this tree\\\"}, {\\\"id\\\": \\\"store-readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"shinko\\\", \\\"input\\\": \\\"the land's legs + the store's tracked state recorded\\\"}]\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-02T02:32:21Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"harness-gate\", \"increment\": \"harness/verify\", \"owner\": \"kensho\", \"stage\": \"harness\", \"steps\": \"[{\\\"id\\\": \\\"receipt-read\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"kensho\\\", \\\"tool\\\": \\\"read\\\", \\\"input\\\": \\\"the emission receipt read from the receipt itself, never guessed — the convenor-fired emission's PASS count at the record; the emission's tracked artifacts on disk (.opencode/, AGENTS.md with the ruled goal line, opencode.json, .githooks/)\\\"}, {\\\"id\\\": \\\"routing-read\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"kensho\\\", \\\"tool\\\": \\\"read\\\", \\\"input\\\": \\\"the wrapper set verified routed per D1: the wrappers at .opencode/tools/, the engine wrappers local, junro + git cross-project at the uv run --project hikari form — no dead grants\\\"}, {\\\"id\\\": \\\"verify-record\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"kensho\\\", \\\"input\\\": \\\"the receipt's count + the routing's verdict recorded at the packet ledger\\\"}]\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-02T02:32:25Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"harness-gate\", \"increment\": \"harness/reconcile\", \"owner\": \"shinko\", \"stage\": \"harness\", \"steps\": \"[{\\\"id\\\": \\\"list-fold\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"shinko\\\", \\\"input\\\": \\\"the LIST reconcile — shinko's and kensho's packs verified first-hand at the new tree, the remaining seats' probes riding their first dispatches, the divergences folded\\\"}, {\\\"id\\\": \\\"note-write\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"shinko\\\", \\\"tool\\\": \\\"patch\\\", \\\"input\\\": \\\"the working note born at its owned increment — the rulings spine\\\"}, {\\\"id\\\": \\\"note-readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"shinko\\\", \\\"input\\\": \\\"the note read back — the spine true to the store's own rulings\\\"}]\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-02T02:32:29Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"tool-grants-gate\", \"increment\": \"tool-grants/probes\", \"owner\": \"shinko\", \"stage\": \"tool-grants\", \"steps\": \"[{\\\"id\\\": \\\"probes-dispatch\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"shinko\\\", \\\"input\\\": \\\"the seats' single-ask probes at their first dispatches: keisan one calculate op, tansa one census, rikai one mechanism read, togo one brief, shindan one state report, suisen one recommendation, hansei one retro, moho one blind walk at the born surface\\\"}, {\\\"id\\\": \\\"probes-fold\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"shinko\\\", \\\"input\\\": \\\"the probes' returns folded — every seat's live state named, the registration law's proof accumulating\\\"}]\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-02T02:32:33Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"tool-grants-gate\", \"increment\": \"tool-grants/land\", \"owner\": \"shinko\", \"stage\": \"tool-grants\", \"steps\": \"[{\\\"id\\\": \\\"land-fire\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"shinko\\\", \\\"tool\\\": \\\"git\\\", \\\"input\\\": \\\"the final land through shinko's git[land]: the store + the working note + the build artifacts — the collaborator's-hand era's closing anchor\\\"}, {\\\"id\\\": \\\"era-record\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"shinko\\\", \\\"input\\\": \\\"the era's close recorded — the birth's whole record landed at the seat's hand; the release-effort boundary held (the release composes next at its own store, never inside this route)\\\"}]\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-02T02:32:36Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "set-route-status {\"from\": \"composed\", \"status\": \"executing\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-02T02:32:43Z",
+        "op": "set-route-status"
+      },
+      {
+        "what": "THE PRE-RESTART SEQUENCE COMPLETE (the checkpoint's consequence, executed same-session): (1) KEIKAKU COMPOSED the birth build's route (compose/birth-route — 3 stages foundations/harness/tool-grants, 6 increments, 3 assessment gates, the route executing; the two-land reconciliation + the friction-seed law his own named judgments); (2) JIKKO LANDED the authored inputs at the worktree (compose/authored-inputs — the adapter kepric-decomp-seats.yaml 403 lines, the TargetSpec extension carrying the RULED goal line byte-verbatim at KEPRIC_DECOMP_GOAL_LINE, the regen target-row widening at manifest.yaml×3 + make/tools.mk + the handwritten regen.ts, the generate-tools receipt green); (3) SHINKO'S CHOREOGRAPHY — kumi-generate green (the four emissions, descriptions fresh), permission-land GREEN 5/5 gates (the artifact: this store's own record), THE LAND tracked-ref verified (both branches + origin converged at cf929b6c, the pushes at 21:54:26/29 — the corpus-profile battery riding the same commit); (4) THE CONVENOR-FIRED EMISSION — the maiden voyage of the mechanized grant (Q-arch's ruling): scaffold-emit target=kepric-decomp from main's root, 34 artifacts emitted at /Users/marklosey/projects/kepric/kepric-decomp (opencode.json 15804 B, AGENTS.md carrying the ruled goal line, the ten wrappers, the 13 seat prompts, the friction engine, the pre-commit hook; the tsc probe PASS with the named _run.ts Bun-global gap); (5) THE RECEIPT — scaffold-check: PASS 34/34, byte-matches a fresh regen. THE REMAINING HAND: the collaborator's RESTART at /Users/marklosey/projects/kepric/kepric-decomp — the 13 seats bind from the emission; then foundations fires (its entry condition met at the restart).",
+        "ruled_at": "2026-12-01",
+        "why": "the pre-restart sequence's provenance: the composition, the authored inputs, the land, the convenor-fired emission, and the receipt — the birth build's entry condition (the restart) is the only remaining act"
+      }
+    ],
+    "stop_conditions": [
+      "the census complete: every module of the old package read, every consumer named coverage-complete — no surface unmeasured (the never-trust law at the birth's own instruments)",
+      "the corpus profile bounded: a representative measured sample serves the verdict, never an unbounded crawl",
+      "each chain leg one-ask: a leg that stalls decomposes (the fat-signal law), never fattens",
+      "the birth plan ruled before any build byte lands: no birth-build dispatch fires before the checkpoint"
+    ],
+    "record_layout": "the input chain's legs at this store (.plans/ideation/2026-12-01-kepric-decomp-birth/: discover/, profile/, understand/, synthesize/, assess/ — each member's return persisted verbatim by shinko); the checkpoint's rulings at this record's questions and checkpoint; the birth build composing from the ruled brief at this store's build stage",
+    "landing_rhythm": "one-commit-per-increment"
+  },
+  "open_questions": [
+    {
+      "id": "Q-purpose",
+      "question": "What is the new kepric-decomp — the public identity and the goal line? The old README's claim ('Deterministic decomposition gate') measured against the code's reality: a fat-prompt sizing gate (regex pattern grounding + dispatch-list cues + MAX_P rules + hand-tuned confidence heuristics, an opt-in LLM lane). The new package needs its goal line — the kepric-calculate form: one sentence, carried into the AGENTS.md emission, every claim priced. What does the package DO for a stranger, and what does it promise (the refusal doctrine? the determinism law? the check-never-writer contract)? The chain's legs inform; the checkpoint rules.",
+      "status": "ruled",
+      "resolution": "RULED (the checkpoint, 2026-12-02): Candidate A adopted, with hyoka's H6 lane scoping carried — \"To keep every dispatch one-sized: a zero-dependency decomposition gate that counts the work items a text bundles, refuses the fat ones doctrine-shaped — Expected, Found, Next-action, the measured count and the list dialects that produced it named as evidence — reads the effort record but never writes a byte of it, and returns the same output for the same inputs, every time.\" The scoping parenthetical rides the reading: the veto names the task lane's act; under Q4a's default the prompt tier measures, never refuses. The line lands verbatim at hikari's KEPRIC_DECOMP_GOAL_LINE constant before the first emission (the emission's precondition)."
+    },
+    {
+      "id": "Q-determinism",
+      "question": "The determinism law — OPEN per the collaborator's ruling (measure, then rule): the chain measures the old gate's reality (the default arm's determinism — regex + fixed rules; the LLM lane's reachability and actual use across the consumers), the checkpoint rules: (a) PURELY DETERMINISTIC — zero LLM ever, same inputs always yield the same bytes (the kepric-calculate law; the LLM lane dies; the DEFINITIONS prompt artifact's fate rides the scope question), or (b) THE LLM ARM STAYS a first-class optional surface (the claim qualified in the public README as default-path-only), or (c) another law the brief banks.",
+      "status": "ruled",
+      "resolution": "RULED (the checkpoint, 2026-12-02): (a) PURELY DETERMINISTIC — the LLM lane whole dies (emit + the escalation half + the fallback chain + the soft-fail lane), the DEFINITIONS/EXAMPLES/TASK prompt artifact dies with it (its only import site was the lane), the exit-2 emit-fail lane dies (structurally dead at every measured consumer), the solutions axis dies (always empty in the deterministic arm); latency_ms DROPS from the sidecar contract (the 0.14 ms-class nondeterminism priced; the latency distributions live as the standing measurement in the corpus JSON, never a live field); kepric-meikai behaviorally untouched (its default never fires the LLM); the README's \"Deterministic\" claim becomes UNCONDITIONAL. Measured cost: one documented behavior removal (the MEIKAI_DECOMP_LLM/DECOMP_LLM opt-in), zero measured deployments affected. The [llm] extra-split stands as the named fallback, never invoked."
+    },
+    {
+      "id": "Q-scope",
+      "question": "The public API surface — what ships in the new package? The candidates the census measures: the text-density gate (run_decomp / run_local_decomp), the store-aware junro check (check_junro — hikari's sizing conditional), the presets (DecompConfig.junro() / meikai()), the CLI (kepric-decomp + the junro subcommand), the DEFINITIONS/EXAMPLES/TASK prompt artifacts, the [packet] extra's kepric-clarity-core coupling (the public package's coupling question — the retirement candidate), the attach.py ClarityPacket glue. What is CORE, what is OPTIONAL, what DIES.",
+      "status": "ruled",
+      "resolution": "RULED (the checkpoint, 2026-12-02): THE DEFAULTS WHOLE. CORE: the density gate (schema-compatible at the seam — the four consumed fields' names/shapes + the exit-code semantics unchanged, the found content deliberately changing per the found-line law), the store-aware check (the three accept branches: the effort dir, the .junro/ dir, the junro.json file — tane's live form named; doctrine-shaped refusals for every other form), the presets (env-proof; the \"meikai\" name renamed to a public word — the measured seam cost ≈ zero), the CLI (no env-var defaults). OPTIONAL: nothing. DIES: the LLM lane (per Q-determinism), the [packet] extra + the attach glue (the packaging cycle broken; the glue re-authored into kepric-meikai's own tree, never byte-copied), the τ arithmetic RETIRED never re-tuned, the typo lexicon, the hardcoded 17-verb list, the banner chrome, the O(n²) dedup, the solutions axis, from_env's twelve-var surface, the internal jargon, the bare friction-handle citations, the hand-synced version sources (one dynamic source), the never-set sidecar fields. SHIPS: py.typed (PEP 561). THE FOUND-LINE LAW adopted: the measured count + the dialects + the densest true items, never \"N subjects bundled\" from shards — the one-line battery edit at hikari (battery_packets.py:536) rides in every case. THE EXIT LAW: hikari's own inherited — exit 1 EVERY refusal doctrine-shaped (including the CLI parser's usage errors); exit 2 the check's own operational failure (the fail-open seam shape kept)."
+    },
+    {
+      "id": "Q-arch",
+      "question": "The harness shape at the new tree — the derived-view form per the kepric-calculate precedent: the 13 genome seats generated from hikari (the adapter kepric-decomp-seats.yaml + the TargetSpec extension at hikari's scripts/generation/clarity_scaffold.py, the emission tracked at the new tree, the collaborator's hand at the emission per the derived-view law), the birth build's three gated units (foundations -> harness -> tool-grants, the prioritree shape), the collaborator's-hand era ending with this birth (the git instrument's first land), the release effort composing after the birth at its own store.",
+      "status": "ruled",
+      "resolution": "RULED (the checkpoint, 2026-12-02): THE CALCULATE ARC ADOPTED WHOLE, THE CONVENOR FIRES. The derived-view harness (the adapter kepric-decomp-seats.yaml + the TargetSpec extension at hikari's clarity_scaffold.py — KEPRIC_DECOMP_LAW_MD + the RULED goal line + KEPRIC_DECOMP_SPEC + TARGETS[\"kepric-decomp\"] — the emission tracked at the new tree). THE EMISSION'S HAND: the convenor-fire per the landed + exercised mechanization (kumi-manifest.yaml:601 — \"the convenor fires every scaffold emission from the seat: the family re-emits, every future birth's\"); the collaborator's hand the named fallback. THE THIRD AUTHORED INPUT: the regen target-row widening (the manifest's target row gains kepric-decomp — the convenor's scaffold-emit target=kepric-decomp refuses at the tool tier until it lands). The three gated units (foundations → harness → tool-grants) with their named acts (the birth pyproject + the Makefile + the .plans/ tracked-never-ignored guard pinned + the friction store's home + the working note + the seats' single-ask probes + the git instrument's FIRST land ending the collaborator's-hand era); the 13 seats bind at the restart; the gates' exact conditions compose at keikaku's composition from the ruled brief. The release effort composes after the birth at its own store, never inside this route."
+    },
+    {
+      "id": "Q-inversion",
+      "question": "The ownership inversion — the kepric-calculate arc's final act: hikari consumes the public PyPI release (pyproject's dev-extra re-sourced from PyPI; the [[tool.uv.index]] kepric pin + [tool.uv.sources] retired; the test container's dev-extra need re-resolved), the old package at kepric-clarity archived (the collaborator's call), meikai's usage re-sourced if the census measures it. The choreography + the timing: the public release gates the inversion.",
+      "status": "ruled",
+      "resolution": "RULED (the checkpoint, 2026-12-02): THE AMENDED CHOREOGRAPHY ADOPTED — the public release gates the plan (no consumer row moves before the PyPI receipt); then (1) hikari's row swap (the bounded pin >=0.1.0,<0.2; the [[tool.uv.index]] kepric block + [tool.uv.sources] retiring WHOLE — decomp was the sources block's only member; the one-line battery edit the named rider; the lock re-mint the collaborator's hand; the operational payoff: hikari's dev/test channel never touches the private registry again); (2) tane's own act (named, never unilateral — re-source with a bounded pin, retire the index row, re-verify the heart-bridge call); (3+4) ONE clarity-workspace sitting: kepric-meikai's re-source + the sidecar glue re-authored into its own tree (never byte-copied) + the old member's removal from the workspace + the root sources entry + clarity-core's declaration — with the coverage-complete import sweep of clarity-core's source as the PRE-ACT that prices the declaration edit; (5) the bounded-pin discipline at every row. THE FIRST VERSION: 0.1.0 the fresh line (the pins exclude the 0.2.x private line by construction). The release effort's shape (Q6) adopted whole with it: the rewrite under kensho's gates, the golden battery from the 13 measured behaviors, the corpus re-fire as the new grammar's grade, the packaging per the calculate form, the docs leading with the ruled goal line, the CI, MIT, moho's blind walk before any tag, the walk-gates-the-tag law, the PyPI publish (trusted-publisher, the receipt priced first-hand), the no-poisoning gate's deterministic floor (no byte-matches, no old strings, the battery fresh)."
+    }
+  ]
+}
