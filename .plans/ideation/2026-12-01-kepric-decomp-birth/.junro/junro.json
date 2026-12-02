@@ -6,7 +6,7 @@
     "type": "build_route",
     "methodology": "MPIR",
     "instance": 1,
-    "status": "executing",
+    "status": "done",
     "worktree": "kepric-decomp",
     "inputs": [
       "THE FOUNDING DIRECTIVE (the collaborator, 2026-12-01, verbatim): 'Our next mission is kepric-decomp. Currently kepric-decomp is a package published out of kepric-clarity repo. It uses old old ideas of our and does not comply in any way to our current bar on quality and format of code. Our goal with kepric-decomp is to follow the kepric-calculate arc. The major difference is that we need to re-write kepric-decomp from scratch so we don't accidentally poison the new version with the quality issues of the original. kepric-decomp has delivered value in this repository's junro work. So much value. The new iteration of kepric-decomp needs be a public project on github. (repo already established) published to pypi just like kepric-calculate. The current README says deterministic decomposition but after reading a bunch of the code from the old kepric-decomp, we are just going to have to evaluate the reality of that. This will have the same inversion moment that kepric-calculate had where the team in kepric-decomp builds to a quality pypi release then we consume/convert to using the public pypi release instead of our current private gitea respository release.'",
@@ -513,6 +513,14 @@
         "what": "FR-MEM-0008's ruling (the collaborator, this sitting): the calculate grant's engine debt is DEFERRED, NAMED, to the release sitting — the [project] table lands there with the dev-extra carrying kepric-calculate (the calculate precedent's own form: the dev channel, never the package's runtime — the zero-runtime-deps law stands), and the wrapper's local invocation resolves from that sitting on. FR-MEM-0008 triaged (earned-later) on the ledger as its record. The routing is proven live at every seat (keisan's probe: the wrapper routed, runArgv fired at calculate.ts:93); the debt is priced and its fix lane named — the registration law's condition 3 weighed with this ruling in hand (the FR-MEM-0002/0005 pattern: deferred AND named, never silently dead). The regen's cross-project form priced and rejected (an hikari-side edit + a mid-birth re-emission against a one-wrapper debt the release sitting closes for free).",
         "ruled_at": "2026-12-02",
         "why": "The birth's [project]-less law is the ruled shape (the release effort's act per Q-scope); the engine debt is the same genus FR-MEM-0002 measured (invocations assuming a dependency-bearing pyproject); the release sitting lands [project] anyway — the fix rides it, one risk-window closed there instead of a wider mid-birth blast radius."
+      },
+      {
+        "what": "set-route-status {\"from\": \"executing\", \"status\": \"done\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-02T06:29:04Z",
+        "op": "set-route-status"
       }
     ],
     "stop_conditions": [

@@ -1,0 +1,742 @@
+{
+  "id": "kepric-decomp-release",
+  "title": "The kepric-decomp release — the public package: the rewrite-from-scratch under kensho's gates, the golden battery authored fresh from the 13 measured behaviors (never copied bytes — the no-poisoning law), the corpus re-fire as the new grammar's grade, the packaging per the calculate form (v0.1.0 the fresh line, pins >=0.1.0,<0.2), the docs leading with the ruled goal line, the CI, moho's blind walk before any tag, the walk-gates-the-tag law, the PyPI publish (trusted-publisher) — then the inversion (the brief §7's amended choreography)",
+  "status": "executing",
+  "instance": 1,
+  "worktree": "kepric-decomp",
+  "stages": [],
+  "gates": {
+    "battery-gate": {
+      "type": "deterministic-check",
+      "conditions": [
+        "the golden battery authored fresh: the test files present under tests/, every fixture's text authored new this effort — zero bytes from the old package's tests at kepric-clarity (READ-ONLY REFERENCE, never copied); the ten live pins composed from the census's §7 measured behaviors (1, 2, 3, 4, 7, 8, 9, 10, 11, 12), candidates 5-6 absent (dead with the LLM lane per Q-determinism), candidate 13 absent (consumer-tier, kepric-meikai's own) (kensho verifies)",
+        "the no-poisoning floor's checks green at the battery's files (H10's form): no file byte-matches any old-package file; no old fixture text or old refusal string appears (a literal scan); the battery authored fresh — the fixtures' shapes named, their text new (kensho verifies)",
+        "the battery runs and is RED by construction (the engine absent): pytest collects the battery and fails at the engine's absence, never at a fixture-authoring error — a legitimate first verification, its state recorded (kensho verifies)",
+        "the found-line law + hikari's exit law priced into the fixtures' expected shapes: every expected refusal carries the measured count + the dialects as evidence (never \"N subjects bundled\" from shards); exit 1 every refusal doctrine-shaped, exit 2 the check's own operational failure; the lane field (task | prompt) per H11 (hyoka assesses)",
+        "the fixture form true to the checkpoint's ruling on Q-release-first (inline expected-output literals vs snapshot files) — the battery's form matching the ruled form (hyoka assesses)"
+      ]
+    },
+    "engine-gate": {
+      "type": "assessment",
+      "conditions": [
+        "the engine implements Q-scope's CORE whole at zero dependencies: the density gate run_decomp, the store-aware check_junro (the three accept branches — the effort dir, the .junro/ dir, the junro.json file; doctrine-shaped refusals for every other form, never SystemExit(prose)), the presets (env-proof; \"meikai\" renamed to a public word; kwarg > config > preset with frozen-dataclass immutability), the CLI (no bare env-var defaults; the JunroArgumentParser form), py.typed present, the import surface light (kensho verifies)",
+        "the seam schema-compatible per H2: the four consumed fields' names/shapes (expected/found/next_action/exit_code) + the exit-code semantics unchanged — the found content deliberately changed per the found-line law; the lane field (task | prompt) in the verdict body (kensho verifies)",
+        "THE DEATHS whole, verified surface by surface: no LLM lane, no DEFINITIONS artifact, no exit-2 emit-fail lane, no solutions axis, no τ arithmetic, no typo lexicon, no hardcoded verb list, no banner chrome, no O(n²) dedup, no from_env twelve-var surface, no internal jargon, no bare friction-handle citations, no never-set sidecar fields, ONE dynamic version source, latency_ms exiled (kensho verifies)",
+        "the golden battery GREEN at the engine (all ten pins), the check never writes the store byte-proven, the determinism law held (same inputs → same bytes) (kensho verifies)",
+        "the new grammar authored per the re-earning contract + Q-release-grammar's ruling: the family's real list dialects recognized as lists (numbered lines, inline (1)(2)(3), PATCH N — / TASK-N / LEG N — headers, apply-all-N), items counted never prose shards, no synthetic floors (hyoka assesses)",
+        "the no-poisoning floor green over the engine's whole source: no byte-match, no old strings, the literal scan (hyoka assesses)"
+      ]
+    },
+    "refire-gate": {
+      "type": "deterministic-check",
+      "conditions": [
+        "the corpus re-fire fired over the standing calibration instrument — hikari's worktree .scratch/decomp-corpus-profile.json (2,156,428 B, cited by absolute path; the hikari wall may deny the read — the birth store's profile records the fallback, the fallback named): the new grammar over the same 1,664 + 1,542 events, the old verdicts the baseline, the per-row \"problems\": [\"\"] display artifact normalized first (kensho verifies)",
+        "the false-fat/false-thin deltas the grade, the worst rows re-judged individually — the 47-shard composition plan and the 3,429-word fourteen-patch false-thin, each verdict named with its dialect (kensho verifies)",
+        "the battery's synthetic fixtures re-judged — numbered-list density → veto, single imperative → pass, empty inventory → pass — green under the new grammar (kensho verifies)",
+        "the grade recorded at the store — the deltas' counts, the worst rows' verdicts, the grammar's quality named from measurement (hyoka assesses)"
+      ]
+    },
+    "repack-gate": {
+      "type": "deterministic-check",
+      "conditions": [
+        "the [project] table per the calculate form field by field (Q-release-repack's ruling carried; v0.1.0 the fresh line per H9; the ruled floor; the cycle broken by construction — no [packet] extra, no clarity-core edge; dependencies = [] present-and-empty; both entry forms; py.typed; ONE dynamic version source; the sdist carries tests/, the wheel never; .plans/ .opencode/ .github/ excluded) (kensho verifies)",
+        "the riders closed as the one act's legs: the hook's invocation fix + ONE-act wiring live (a staged .py firing the pre-commit at the resolved pyright form; FR-MEM-0002+0005 closed), the dev-extra carrying kepric-calculate + the wrapper's cross-project invocation resolving (FR-MEM-0008 closed), the isort return (the convenor's patch.py regen + the select edit; FR-MEM-0001 closed), the check-op widening (FR-MEM-0004 closed) (kensho verifies)",
+        "make check + make typecheck + the golden battery green at the repacked tree (0/0/0) (kensho verifies)",
+        "the one-act's width true to the ruling, every rider's closure named at the ledger (hyoka assesses)"
+      ]
+    },
+    "docs-gate": {
+      "type": "assessment",
+      "conditions": [
+        "the README leads with the ruled goal line byte-verbatim; every walk finding answered — the install + quickstart, both CLI forms, the judge's law published (the grammar's dialects, MAX_P=2 the frozen policy ceiling, the exit law, the found-line law), an example refusal verbatim, the store contract's three accept branches + what the effort record is, the license stated (hyoka assesses)",
+        "every claim priced at the release's own instruments — the determinism claim UNCONDITIONAL (Q-determinism's ruling), the latency claim size-qualified at the two measured distributions (wired lane 100% under 0.5 ms mean 0.034 ms; prompt tier 87.0% under 1 ms max 8.45 ms — the profile §7), the prompt sidecar's no-default-veto posture named honestly, the zero-dependency law as identity (hyoka assesses)",
+        "the present tense EARNED — no capability sentence unbacked by shipped code (moho's sourceless-tree finding cured by construction); the CI workflow per the calculate form (the battery THE gate job + the ruff job + the pyright job, 0/0/0) (kensho verifies)",
+        "the CI's first run green on GitHub Actions — the push firing the workflow, the outcome read and priced at the store (kensho verifies)"
+      ]
+    },
+    "walk-gate": {
+      "type": "assessment",
+      "conditions": [
+        "moho's blind walk at the INSTALLED surface (the built artifact's install the collaborator's hand, never a wrapper target) — both entry forms end-to-end: a fat ask bounced doctrine-shaped, a thin ask passed, the store check byte-untouched at a throwaway store, a refusal's evidence a count + dialects never shards (kensho verifies)",
+        "the walk log the evidence at the store; every finding filed at the ledger never silently absorbed, every gap fixed or named as a priced deferral (hyoka assesses)",
+        "THE WALK-GATES-THE-TAG LAW held — no tag exists before the walk's green, verified at the tags' state (kensho verifies)",
+        "the public-name availability check's receipt recorded (pypi.org/pypi/kepric-decomp/json — the 404 the name's freedom; no seat claims it free while the web leg is dark) (kensho verifies)"
+      ]
+    },
+    "publish-gate": {
+      "type": "deterministic-check",
+      "conditions": [
+        "the tag fired on the walk's green, one command at the collaborator's hand; the release chain green (build → the wheel-tested suite → the publish, trusted-publisher, zero-secret OIDC) (kensho verifies)",
+        "THE RECEIPT priced first-hand — pypi.org/pypi/kepric-decomp/json carrying 0.1.0's files + metadata exactly as composed, read from the receipt itself never guessed (kensho verifies)",
+        "the GitHub release present at the tag, the artifacts matching (kensho verifies)",
+        "the receipt gates the inversion — no consumer row moved before this gate's green, verified at every consumer's unchanged state (hyoka assesses)"
+      ]
+    },
+    "inversion-gate": {
+      "type": "assessment",
+      "conditions": [
+        "hikari's row swap landed — the bounded pin >=0.1.0,<0.2; the [[tool.uv.index]] kepric block + [tool.uv.sources] retired WHOLE (decomp the sources block's only member); the one-line battery edit (battery_packets.py:536, the found-line law's named rider) landed in the same sitting; the lock re-minted at the collaborator's hand; hikari's battery + the sizing probes green post-swap (kensho verifies)",
+        "tane's own act complete (named, never unilateral) — re-sourced with a bounded pin, the index row retired, the heart-bridge call re-verified at the jump (kensho verifies)",
+        "the ONE clarity-workspace sitting complete — the import sweep's receipt the PRE-ACT; kepric-meikai re-sourced + the glue re-authored in its own tree (never byte-copied); the old member removed from the workspace + the root sources entry + clarity-core's declaration resolved; the mirror battery (10 tests) green as the seam's proof (kensho verifies)",
+        "the bounded-pin discipline at every row verified; the version-skew datum's jump priced at each consumer (hyoka assesses)"
+      ]
+    }
+  },
+  "checkpoints": [],
+  "open_questions": [
+    {
+      "id": "Q-release-first",
+      "question": "The release effort's opening question (the store's first engine-owned record): the rewrite-from-scratch begins at the golden battery authored fresh (suisen's recommendation, the birth store's tool-grants/probe-suisen) — but the battery's FIXTURE FORM is unpriced: are the 13 measured behaviors pinned as inline expected-output literals (the deterministic same-bytes law made visible at the test file), or as snapshot files (the family's measured form at kepric-calculate — READ-ONLY REFERENCE, never copied bytes)? The choice rides the no-poisoning law's floor and the CI's gate job shape. Keikaku's composition weighs it; the checkpoint rules.",
+      "status": "ruled",
+      "resolution": "RULED (the checkpoint, 2026-12-02): INLINE EXPECTED-OUTPUT LITERALS — the battery's fixtures authored as inline literals in the test file itself: the deterministic same-bytes law visible at the battery's own text, the no-poisoning floor constructively true (new prose, zero snapshot artifacts, zero byte-drift surfaces), the CI's gate job one file closer to the verdict."
+    },
+    {
+      "id": "Q-release-grammar",
+      "question": "The new grammar's design shape — the re-earning contract's open remainder (the ruled brief §4(iv)): the replacement grammar must recognize the family's real list dialects as lists (numbered lines, inline (1)(2)(3), PATCH N — / TASK-N / LEG N — headers, apply-all-N), count ITEMS never prose shards, and re-earn against the saved corpus — but the dialect coverage set, the shard-cure mechanism (the found-line law's \"densest true items\" selection), and whether cue-only floors survive at all (the profile's ≈690 floor-flip class, every flip cue-driven with pattern_ground finding nothing cueless) are the engine unit's ruling-owed design. Composition default: the contract whole, NO synthetic floors (the padded class measured empty in 3,206 fires), the census's missed dialects (PATCH N —, +bodies) recognized as measured misses. The checkpoint rules at the close.",
+      "status": "ruled",
+      "resolution": "RULED (the checkpoint, 2026-12-02): THE CONTRACT WHOLE, NO SYNTHETIC FLOORS — the family's real dialects recognized as lists (numbered lines, inline (1)(2)(3), PATCH N — / TASK-N / LEG N — headers, apply-all-N — the census's measured misses included), items counted never prose shards, the found-line law's densest-true-items shard cure; cue-only floors DEAD (the padded class measured empty in 3,206 fires; every floor-flip cue-driven, nothing cueless — the profile's ≈690 class). The grammar earns its place against the corpus re-fire, never by padding."
+    },
+    {
+      "id": "Q-release-repack",
+      "question": "The packaging one-act's width (the calculate form priced against the amendment-27 coupling): the ruled [project] table — name kepric-decomp, version 0.1.0 the fresh line, requires-python (the calculate >=3.11 floor the standing precedent, the CI matrix riding it), license MIT + license-files, authors, classifiers, urls the GitHub home, keywords, dependencies = [] present-and-empty (the zero-dependency law as identity), hatchling, both entry forms (the console script + python -m), py.typed, ONE dynamic version source, sdist tests/ + wheel never, .plans/.opencode/.github excluded — fires as ONE act with its named riders: the hook's invocation fix + ONE-act wiring (FR-MEM-0002+0005, amendment 27), the dev-extra carrying kepric-calculate + the wrapper's cross-project invocation resolving (FR-MEM-0008, amendment 29), the isort return via the convenor's patch.py regen then the select edit (FR-MEM-0001), the check-op widening (FR-MEM-0004). Weighed: the riders as the same act's legs or as its named first verify. Composition default: ONE act, the riders its named legs — the amendment-27 form whole. The checkpoint rules at the close.",
+      "status": "ruled",
+      "resolution": "RULED (the checkpoint, 2026-12-02): ONE ACT, THE RIDERS ITS NAMED LEGS — the [project] table lands with the hook's invocation fix + ONE-act wiring (FR-MEM-0002+0005, amendment 27), the dev-extra carrying kepric-calculate + the wrapper's cross-project invocation resolving (FR-MEM-0008, amendment 29), the isort return (the convenor's patch.py regen then the select edit, FR-MEM-0001), the check-op widening (FR-MEM-0004) — the amendment-27 form whole: one risk-window, one sitting, the deferred debts closing together."
+    },
+    {
+      "id": "Q-release-docs",
+      "question": "The README's honesty shape (moho's blind walk the input, every finding priced): the ruled goal line leads; the present tense EARNED at the release (moho's sourceless-tree finding — no capability sentence unbacked by shipped code); the install + quickstart + both CLI forms documented; the judge's law published (the grammar's dialects, MAX_P=2 the frozen policy ceiling, the exit law, the found-line law); an example refusal verbatim; the store contract (the three accept branches) + what \"the effort record\" is; the determinism claim UNCONDITIONAL (Q-determinism's ruling); the latency claim size-qualified at the two measured distributions (wired lane 100% under 0.5 ms mean 0.034 ms; prompt tier 87.0% under 1 ms max 8.45 ms — the profile's §7); the prompt sidecar's no-default-veto posture named honestly; the license stated in the README. The checkpoint rules at the close.",
+      "status": "ruled",
+      "resolution": "RULED (the checkpoint, 2026-12-02): EVERY WALK FINDING PRICED — the present tense earned at the release (no capability sentence unbacked by shipped code), install + quickstart + both CLI forms, the judge's law published (the dialects, MAX_P=2 frozen, the exit law, the found-line law), an example refusal verbatim, the store contract + what the effort record is, determinism UNCONDITIONAL, the latency claim size-qualified at the two measured distributions (wired 100% under 0.5 ms mean 0.034 ms; prompt tier 87.0% under 1 ms max 8.45 ms), the prompt sidecar's no-default-veto posture named, the license stated. The walk-gates-the-tag law holds: the docs whole before the tag."
+    },
+    {
+      "id": "Q-release-inversion-timing",
+      "question": "The inversion's boundary (the brief §7's amended choreography vs this route's close): the receipt gates the plan — no consumer row moves before the PyPI receipt. Weighed: the inversion as this route's own tail (a fifth stage's increments after the publish-gate's receipt) or as its own sitting composed after the receipt. Composition default: THIS ROUTE'S TAIL — the publish stage carries the choreography's rows as its named increments waiting on the receipt's green (hikari's row swap the first; tane's own act named never unilateral; the ONE clarity-workspace sitting with the import-sweep pre-act; the bounded pins at every row) — each row still its own sitting where its owner's law demands (tane's independence ruling), the route carrying the choreography's order. The alternative — a wholly separate post-release effort — priced and rejected: the choreography is one resolution-coupled plan (the brief §7), and a route that ends at the receipt leaves the family's inversion unowned. The checkpoint rules at the close.",
+      "status": "ruled",
+      "resolution": "RULED (the checkpoint, 2026-12-02): THIS ROUTE'S TAIL — the inversion rides the publish stage as its named increments waiting on the receipt's green (hikari's row swap first; tane's own act named never unilateral; the ONE clarity-workspace sitting with the import-sweep pre-act; the bounded pins at every row), each row still its own sitting where its owner's law demands. The separate-effort alternative priced and rejected: the choreography is one resolution-coupled plan; the route never ends at the receipt with the family's inversion unowned."
+    },
+    {
+      "id": "Q-release-registry",
+      "question": "The release's DISTRIBUTION TARGET — the fact-question the collaborator's correction opened (2026-12-02): the current kepric-decomp is hosted on the local network's Gitea package registry, not PyPI. What is the NEW package's distribution home: PyPI (public, the standing order's assumed form — trusted-publisher/OIDC, the pypi.org JSON receipt), the Gitea registry (family-local, the current package's own hosting — the receipt a Gitea package upload, the auth shape the registry's own), or BOTH (the public face + the family's fast lane)? The facts that price the ruling: the Gitea registry's URL/auth shape and the current package's actual install form (a hikari-side fact — the [[tool.uv.index]] kepric block's real target, the team's own install runs); whether \"public home\" means PyPI at all or the GitHub code home + the family registry; the docs' install instructions (which index the stranger is told to use); the inversion's index-retirement specifics (which block retires, what replaces it). The collaborator relays or a hikari sitting measures; the ruling lands before the docs unit composes (the install instructions are its first line).",
+      "status": "open"
+    },
+    {
+      "id": "Q-release-fixtures",
+      "question": "The public fixtures corpus + the user-evaluation surface (the collaborator's subject, amendment 41, full-team input ruled): the package needs real-task fixtures to establish and work toward a high-quality gate, under three binding constraints — (a) NO PERSONAL CONTENT (the measured corpus is the family's real work: paths, names, projects, rulings; never shippable), (b) NO CONTRIVED EXAMPLES (synthetic texts do not calibrate; realism is the quality bar), (c) USERS EVALUATE ON THEIR OWN DISPATCHES (the try-your-own-dispatch surface, the docs' first-class content). THE DESIGN SPACE the chain prices: the sanitization/abstraction discipline (redaction vs dialect-preserving abstraction vs synthesis from the corpus's measured dialect statistics); the public corpus's shape (a fixtures/ directory riding the sdist; the docs' examples; a contributed-corpus lane for users); the user-evaluation flow's form (the CLI's density ask made stranger-friendly — a walkthrough, an evaluation report shape); the boundary held (the private calibration corpus stays internal at hikari; the battery's synthetic fixtures are the test-instrument class, distinct by design). THE CHAIN: the evaluate-stage pattern at this store — the seats' ordered legs (tansa's what-exists over the corpus's personal-content classes; rikai's sanitization mechanism; shindan's quality diagnosis; keisan's dialect-statistics pricing; suisen's recommendation; togo's brief; hyoka's adversarial pass), one dispatch at a time, ungated; the checkpoint rules before the docs unit composes.",
+      "status": "open"
+    }
+  ],
+  "amendments": [
+    {
+      "what": "add-question {\"question\": \"Q-release-first\", \"text\": \"The release effort's opening question (the store's first engine-owned record): the rewrite-from-scratch begins at the golden battery authored fresh (suisen's recommendation, the birth store's tool-grants/probe-suisen) — but the battery's FIXTURE FORM is unpriced: are the 13 measured behaviors pinned as inline expected-output literals (the deterministic same-bytes law made visible at the test file), or as snapshot files (the family's measured form at kepric-calculate — READ-ONLY REFERENCE, never copied bytes)? The choice rides the no-poisoning law's floor and the CI's gate job shape. Keikaku's composition weighs it; the checkpoint rules.\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "shinko",
+      "timestamp": "2026-12-02T13:27:36Z",
+      "op": "add-question"
+    },
+    {
+      "what": "THE STORE'S BIRTH (shinko, the convenor, 2026-12-02): the shell (.junro/junro.json — id, title, status composed, instance 1, worktree, the empty containers) born by the convenor's patch, the engine's own refusal naming the form (\"Expected: an existing store (a directory containing .junro/junro.json)... no such path\") — the engine never births stores; the shell precedes the engine's ownership, and from this record on the engine owns every record within (the birth store's own precedent, 2026-12-01). The release-effort boundary held: this store is the release's own home, never inside the birth route (Q-arch's ruling). Q-release-first seeded open (the battery's fixture form).",
+      "ruled_at": "2026-12-02",
+      "why": "The standing order's beat — \"then the birth is done and the release effort composes at its own store\" — with the collaborator's ruling (2026-12-02): rest the birth, compose the release; the composition fires this session, keikaku's reserved seat."
+    },
+    {
+      "what": "add-question {\"question\": \"Q-release-grammar\", \"text\": \"The new grammar's design shape — the re-earning contract's open remainder (the ruled brief §4(iv)): the replacement grammar must recognize the family's real list dialects as lists (numbered lines, inline (1)(2)(3), PATCH N — / TASK-N / LEG N — headers, apply-all-N), count ITEMS never prose shards, and re-earn against the saved corpus — but the dialect coverage set, the shard-cure mechanism (the found-line law's \\\"densest true items\\\" selection), and whether cue-only floors survive at all (the profile's ≈690 floor-flip class, every flip cue-driven with pattern_ground finding nothing cueless) are the engine unit's ruling-owed design. Composition default: the contract whole, NO synthetic floors (the padded class measured empty in 3,206 fires), the census's missed dialects (PATCH N —, +bodies) recognized as measured misses. The checkpoint rules at the close.\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:38:15Z",
+      "op": "add-question"
+    },
+    {
+      "what": "compose-stage {\"entry_condition\": \"the collaborator's checkpoint ruling on this store's Q-sheet (Q-release-first's fixture form, Q-release-grammar's dialect shape, Q-release-repack's one-act width, Q-release-docs' honesty shape, Q-release-inversion-timing's boundary) — the composition's containers full, the first dispatch firing only on the checkpoint's green (the birth store's precedent: the plan ruled before any build byte lands)\", \"purpose\": \"THE GOLDEN BATTERY AUTHORED FRESH — suisen's recommendation (the birth store's tool-grants/probe-suisen), the release's first gated unit: the battery composed from the MEASURED behaviors alone (the census's §7 ten live pins: (1) MAX_P=2 the frozen policy ceiling; (2) numbered-list density → veto; (3) single imperative → pass; (4) empty inventory → pass; (7) inline-list floors count only under cues; (8) apply-all-N floors the count at N; (9) cues off by default on the plain preset; (10) explicit config env-proof; (11) kwarg > config > preset with frozen presets; (12) the check never writes the store, byte-proven) — the fixtures' text authored new, zero bytes from the old package's tests (the no-poisoning law absolute); candidates 5-6 absent (dead with the LLM lane per Q-determinism), candidate 13 absent (consumer-tier, kepric-meikai's own); the battery RED by construction at its birth (the engine absent — a legitimate first verification, suisen's caveat), green after the engine lands; the found-line law + hikari's exit law (exit 1 every refusal doctrine-shaped; exit 2 the check's own operational failure) priced into the fixtures' expected shapes; the lane field (task | prompt) in the verdict body per H11. The battery is THE CI gate job — everything downstream is gated on it.\", \"stage\": \"battery\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:38:28Z",
+      "op": "compose-stage"
+    },
+    {
+      "what": "compose-stage {\"entry_condition\": \"battery-gate green — the golden battery authored fresh under the no-poisoning floor, the ten live pins present, the ruled laws carried, the fixture form per the checkpoint's ruling on Q-release-first\", \"purpose\": \"THE ENGINE — the rewrite-from-scratch, Q-scope's CORE whole, zero-dependency: the density gate run_decomp(text, config, **overrides) — schema-compatible at the seam (the four consumed fields expected/found/next_action/exit_code + the exit semantics unchanged; the found content deliberately changed per the found-line law: the measured count + the dialects + the densest true items, never \\\"N subjects bundled\\\" from shards); the store-aware check_junro (the three accept branches: the effort dir, the .junro/ dir, the junro.json file — tane's live form named; doctrine-shaped refusals for every other form, never SystemExit(prose)); the presets env-proof (\\\"meikai\\\" renamed to a public word — the seam cost ≈ zero per H7), kwarg > config > preset with frozen-dataclass immutability; the CLI (no bare env-var defaults — TEXT/FILE/TASK/STORE die; the JunroArgumentParser form — usage errors exit 1 doctrine-shaped); py.typed ships; the import surface light (the FR-MEM-0168 class priced at placement); THE DEATHS whole (the LLM lane + the DEFINITIONS artifact + the exit-2 emit-fail lane + the solutions axis per Q-determinism; the τ arithmetic RETIRED never re-tuned; the typo lexicon; the hardcoded 17-verb list; the fixture-banner chrome; the O(n²) dedup; from_env's twelve-var surface; the internal jargon; the bare friction-handle citations; the never-set sidecar fields; the hand-synced version sources — ONE dynamic source); latency_ms exiled from the sidecar (the 0.14 ms-class nondeterminism priced); the new grammar per the re-earning contract (§4(iv)) — its design shape ruling-owed at Q-release-grammar. Authored TO the battery (the exact-task law: the battery is the composed spec).\", \"stage\": \"engine\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:38:28Z",
+      "op": "compose-stage"
+    },
+    {
+      "what": "compose-stage {\"entry_condition\": \"engine-gate green — the engine authored TO the battery (all ten pins green, the deaths whole, the no-poisoning floor green over the engine's source), the grammar's shape per Q-release-grammar's ruling\", \"purpose\": \"THE PACKAGING ONE-ACT + THE CORPUS RE-FIRE — the [project] table per the calculate form (v0.1.0 the fresh line, H9; the pins >=0.1.0,<0.2 by construction; the cycle broken: no [packet] extra, no clarity-core edge; dependencies = [] present-and-empty; both entry forms; py.typed; ONE dynamic version source; the sdist carries tests/, the wheel never; .plans/ .opencode/ .github/ excluded) firing as ONE act with its named riders per Q-release-repack's ruling: the hook's invocation fix + ONE-act wiring (FR-MEM-0002+0005, amendment 27), the dev-extra carrying kepric-calculate + the wrapper's cross-project invocation resolving (FR-MEM-0008, amendment 29), the isort return (FR-MEM-0001 — the convenor's patch.py regen, then the select edit), the check-op widening (FR-MEM-0004) — the deferred friction riders closing as the one act's legs. THE CORPUS RE-FIRE in the same stage, its own gated increment: the new grammar fired over the standing calibration instrument (hikari's worktree .scratch/decomp-corpus-profile.json, 2,156,428 B — cited by absolute path; the hikari wall may deny the read — the birth store's profile records the fallback), the old verdicts the baseline, the per-row \\\"problems\\\": [\\\"\\\"] display artifact normalized first; the false-fat/false-thin deltas the grade; the worst rows re-judged individually (the 47-shard composition plan; the 3,429-word fourteen-patch false-thin); the battery's synthetic fixtures re-judged (the pins that must survive). The re-fire's run needs the dev legs — its position after the one-act is the composition's weighed order (the frame grants the craft; pytest absent at the [project]-less tree is measured — moho's probe).\", \"stage\": \"repack\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:38:39Z",
+      "op": "compose-stage"
+    },
+    {
+      "what": "compose-stage {\"entry_condition\": \"refire-gate + repack-gate green — the grammar graded against the corpus, the packaging one-act whole (the dev legs live, the riders closed, the build contents ruled)\", \"purpose\": \"THE PUBLIC SURFACE — the docs leading with the ruled goal line (moho's blind walk the input, every finding priced per Q-release-docs's ruling: the present tense earned at the release, the install + quickstart, the judge's law published, an example refusal verbatim, the store contract + what the effort record is, the determinism claim UNCONDITIONAL, the latency claim size-qualified at the two measured distributions); the CI workflow per the calculate form (the matrix running the golden battery via pytest — THE gate job + the ruff job + the pyright job, 0/0/0; the battery green locally BEFORE the push; the push firing the workflow through the release route's land; the run's outcome read and priced at the store); the LICENSE confirmed (MIT, \\\"Copyright (c) 2026 Mark A Losey\\\" — already present, the family form); the public-name availability check (pypi.org/pypi/kepric-decomp/json — a 404 confirms the name free; no seat claims it free while the web leg is dark); then moho's blind walk at the INSTALLED surface (the built artifact's install the collaborator's hand, never a wrapper target): the walker unguided, both entry forms exercised end-to-end — a fat ask bounced doctrine-shaped (Expected/Found/Next-action teaching the route), a thin ask passed, the store check walked at a throwaway store byte-untouched, a refusal's evidence read as a count + dialects never shards; the walk log the evidence, findings filed at the ledger never silently absorbed; THE WALK-GATES-THE-TAG LAW — no tag preceding the walk's green.\", \"stage\": \"public\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:38:39Z",
+      "op": "compose-stage"
+    },
+    {
+      "what": "compose-stage {\"entry_condition\": \"walk-gate green — moho's walk closed at the installed surface, every finding filed or fixed, the walk-gates-the-tag law held (the walk's green IS the tag's precondition)\", \"purpose\": \"THE PUBLISH — the tag at the walk's green, one command at the collaborator's hand, firing the release chain (build → the wheel-tested suite → the publish), the trusted-publisher form (zero-secret OIDC, the calculate release-gate's standing shape); THE RECEIPT priced first-hand: pypi.org/pypi/kepric-decomp/json carrying version 0.1.0's files + metadata exactly as composed — read from the receipt itself, never guessed; the GitHub release present at the tag. THE INVERSION rides this stage per Q-release-inversion-timing's ruling: the receipt gates every consumer row — hikari's row swap (the bounded pin >=0.1.0,<0.2 replacing the unbounded floor; the [[tool.uv.index]] kepric block + [tool.uv.sources] retiring WHOLE — decomp the sources block's only member; the one-line battery edit at battery_packets.py:536 the named rider landing in the same sitting; the lock re-mint the collaborator's hand), tane's own act (named, never unilateral — the bounded pin, the index row retired, the heart-bridge call re-verified), the ONE clarity-workspace sitting (kepric-meikai's re-source + the sidecar glue re-authored into its own tree never byte-copied + the old member's removal + the root sources entry + clarity-core's declaration, the coverage-complete import sweep the PRE-ACT; the mirror battery's 10 tests the seam's proof), the bounded-pin discipline at every row.\", \"stage\": \"publish\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:38:39Z",
+      "op": "compose-stage"
+    },
+    {
+      "what": "add-question {\"question\": \"Q-release-repack\", \"text\": \"The packaging one-act's width (the calculate form priced against the amendment-27 coupling): the ruled [project] table — name kepric-decomp, version 0.1.0 the fresh line, requires-python (the calculate >=3.11 floor the standing precedent, the CI matrix riding it), license MIT + license-files, authors, classifiers, urls the GitHub home, keywords, dependencies = [] present-and-empty (the zero-dependency law as identity), hatchling, both entry forms (the console script + python -m), py.typed, ONE dynamic version source, sdist tests/ + wheel never, .plans/.opencode/.github excluded — fires as ONE act with its named riders: the hook's invocation fix + ONE-act wiring (FR-MEM-0002+0005, amendment 27), the dev-extra carrying kepric-calculate + the wrapper's cross-project invocation resolving (FR-MEM-0008, amendment 29), the isort return via the convenor's patch.py regen then the select edit (FR-MEM-0001), the check-op widening (FR-MEM-0004). Weighed: the riders as the same act's legs or as its named first verify. Composition default: ONE act, the riders its named legs — the amendment-27 form whole. The checkpoint rules at the close.\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:40:36Z",
+      "op": "add-question"
+    },
+    {
+      "what": "add-question {\"question\": \"Q-release-docs\", \"text\": \"The README's honesty shape (moho's blind walk the input, every finding priced): the ruled goal line leads; the present tense EARNED at the release (moho's sourceless-tree finding — no capability sentence unbacked by shipped code); the install + quickstart + both CLI forms documented; the judge's law published (the grammar's dialects, MAX_P=2 the frozen policy ceiling, the exit law, the found-line law); an example refusal verbatim; the store contract (the three accept branches) + what \\\"the effort record\\\" is; the determinism claim UNCONDITIONAL (Q-determinism's ruling); the latency claim size-qualified at the two measured distributions (wired lane 100% under 0.5 ms mean 0.034 ms; prompt tier 87.0% under 1 ms max 8.45 ms — the profile's §7); the prompt sidecar's no-default-veto posture named honestly; the license stated in the README. The checkpoint rules at the close.\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:40:43Z",
+      "op": "add-question"
+    },
+    {
+      "what": "add-question {\"question\": \"Q-release-inversion-timing\", \"text\": \"The inversion's boundary (the brief §7's amended choreography vs this route's close): the receipt gates the plan — no consumer row moves before the PyPI receipt. Weighed: the inversion as this route's own tail (a fifth stage's increments after the publish-gate's receipt) or as its own sitting composed after the receipt. Composition default: THIS ROUTE'S TAIL — the publish stage carries the choreography's rows as its named increments waiting on the receipt's green (hikari's row swap the first; tane's own act named never unilateral; the ONE clarity-workspace sitting with the import-sweep pre-act; the bounded pins at every row) — each row still its own sitting where its owner's law demands (tane's independence ruling), the route carrying the choreography's order. The alternative — a wholly separate post-release effort — priced and rejected: the choreography is one resolution-coupled plan (the brief §7), and a route that ends at the receipt leaves the family's inversion unowned. The checkpoint rules at the close.\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:40:50Z",
+      "op": "add-question"
+    },
+    {
+      "what": "THE COMPOSITION'S RECORD (keikaku, packet release/compose, 2026-12-02 — the route composed at this store from the ruled records read first-hand; the gates' and increments' mint honestly blocked by the born shell's malformed gates container, FR-MEM-0010): FIVE STAGES LANDED (battery → engine → repack → public → publish — their purposes + entry conditions at the structure; the entry conditions chained on the gates' greens; the battery stage's entry names the collaborator's checkpoint ruling as the first dispatch's precondition). THE Q-SHEET OPEN AT FIVE: Q-release-first (seeded — the battery's fixture form), Q-release-grammar (the new grammar's design shape), Q-release-repack (the packaging one-act's width), Q-release-docs (the README's honesty shape), Q-release-inversion-timing (the inversion's boundary) — each carrying its composition default; the collaborator rules at the checkpoint. EIGHT GATES COMPOSED, MINT BLOCKED (the add-gate refusal: \"Expected: an object at the route's gates (the gates map) / Found: list\"): battery-gate (deterministic-check — the ten live pins authored fresh, the no-poisoning floor's checks, the red-by-construction run, the found-line + exit laws priced, the fixture form per the ruling), engine-gate (assessment — Q-scope's CORE whole at zero deps, the seam schema-compatible per H2, the deaths whole, the battery GREEN, the grammar per the contract, the floor over the source), refire-gate (deterministic-check — the corpus re-fire fired over the standing calibration instrument with the old verdicts the baseline, the display artifact normalized first, the worst rows re-judged, the battery's fixtures re-judged, the grade recorded), repack-gate (deterministic-check — the [project] table per the calculate form field by field, the cycle broken by construction, the riders closed as the one act's legs (FR-MEM-0001/0002/0004/0005/0008), make check + typecheck + the battery green at the repacked tree), docs-gate (assessment — the README leads with the ruled goal line, every walk finding answered, every claim priced, the present tense earned, the CI's first run green on the workflow), walk-gate (assessment — the walk at the INSTALLED surface both entry forms, the cold needs whole, the findings filed never absorbed, the walk-gates-the-tag law held, the name-check receipt recorded), publish-gate (deterministic-check — the tag on the walk's green at the collaborator's hand, the release chain green, the PyPI receipt priced first-hand exactly as composed, the receipt gating the inversion), inversion-gate (assessment — hikari's row swap whole with the battery-edit rider, tane's own act, the ONE clarity-workspace sitting with the import-sweep pre-act, the bounded-pin discipline at every row). EIGHT INCREMENTS COMPOSED, LANDING BLOCKED (add-increment requires the gate to pre-exist): battery/author (jikko), engine/build (jikko), repack/package (jikko), repack/refire (shindan), public/docs (togo), public/walk (moho), public/publish (shinko), publish/inversion (shinko) — the steps composed in the report (reports/release/compose.md). THE COMPOSITION'S WEIGHED CHOICES: (1) the re-fire positioned AFTER the packaging one-act (the frame grants the order as craft; the re-fire's run needs the dev legs — pytest absent at the [project]-less tree is measured, moho's probe; the frame's literal order would split the re-fire's authorship from its run against the one-sized law); (2) the inversion composed as the publish stage's tail (Q-release-inversion-timing's default — the receipt the terminal gate, the rows named increments waiting on its green; the separate-effort alternative priced and rejected: the choreography is one resolution-coupled plan); (3) the battery authored red before the engine (suisen's recommendation — the battery is the spec's executable form; the no-poisoning floor constructively true from act one); (4) the golden battery's ten live pins (candidates 5-6 dead with the LLM lane, 13 consumer-tier); (5) the store's shell repair named as the unblocking act: the convenor's one-line patch (\"gates\": [] → \"gates\": {}) per the shell's own law (the store's birth amendment: the shell precedes the engine's ownership; the engine never births stores) — after which keikaku's follow-up dispatch re-fires add-gate ×8 + add-increment ×8 from the report's composed shape verbatim. THE FINDINGS FILED: FR-MEM-0010 (the shell's malformed gates container, high), FR-MEM-0011 (the concurrent-write lost-writes hazard, hidden — three parallel add-question writes lost with OK returns, re-fired sequentially and verified; the sequential-only law the measured mitigation).",
+      "ruled_at": "2026-12-02",
+      "why": "The composition's own provenance and the honest state of the route: the stages and the Q-sheet are engine records at the store; the gates and increments are composed and carried (the report) but cannot mint until the born shell's gates container is repaired to the engine's map form — the blocker named, the repair path named, never silently skipped; the composition's weighed choices (the re-fire's position, the inversion's tail, the battery-first order, the pins' set) recorded per the dispatch's own ask (\"the composition's reasoning where choices were weighed\")."
+    },
+    {
+      "what": "THE SHELL REPAIR LANDED (the collaborator's hand, 2026-12-02 — the bypass-only dramatic-correction channel exercised per the ruling): line 8 of the store's shell, \"gates\": [] → \"gates\": {} — verified byte-true from disk (tansa's fourth read on release/shell-read: exactly one difference from the prior reads, two bytes, lines 1-7 and 9-161 identical, the structure container's five stages untouched). FR-MEM-0010's blocker superseded; FR-MEM-0012's teaching recorded: future shell births carry the gates container as a MAP — the query's list rendering is a projection, never the storage schema; the engine never births stores and carries no shell-repair op, the born-protection is by design, and the ruling party's hand is the shell's one correction channel. NAMED, never silent: the compose packet's result milestone is recorded late (the FR-MEM-0003 convention's miss at shinko's seat — the return turn closed without the result event); the BLOCKED record below is the honest state at the packet's completion, and the mint re-fire carries the composition whole.",
+      "ruled_at": "2026-12-02",
+      "why": "The engine refused every add-gate mint against the list-formed container (FR-MEM-0010), the patch refused the store's mutation (born-then-protected), and the junro surface carries no shell-repair op (the help read whole) — the one-line type fix had exactly one legal lane: the ruling party's editor, the shell being infrastructure and never a record."
+    },
+    {
+      "what": "add-gate {\"conditions\": \"[\\\"the golden battery authored fresh: the test files present under tests/, every fixture's text authored new this effort — zero bytes from the old package's tests at kepric-clarity (READ-ONLY REFERENCE, never copied); the ten live pins composed from the census's §7 measured behaviors (1, 2, 3, 4, 7, 8, 9, 10, 11, 12), candidates 5-6 absent (dead with the LLM lane per Q-determinism), candidate 13 absent (consumer-tier, kepric-meikai's own) (kensho verifies)\\\", \\\"the no-poisoning floor's checks green at the battery's files (H10's form): no file byte-matches any old-package file; no old fixture text or old refusal string appears (a literal scan); the battery authored fresh — the fixtures' shapes named, their text new (kensho verifies)\\\", \\\"the battery runs and is RED by construction (the engine absent): pytest collects the battery and fails at the engine's absence, never at a fixture-authoring error — a legitimate first verification, its state recorded (kensho verifies)\\\", \\\"the found-line law + hikari's exit law priced into the fixtures' expected shapes: every expected refusal carries the measured count + the dialects as evidence (never \\\\\\\"N subjects bundled\\\\\\\" from shards); exit 1 every refusal doctrine-shaped, exit 2 the check's own operational failure; the lane field (task | prompt) per H11 (hyoka assesses)\\\", \\\"the fixture form true to the checkpoint's ruling on Q-release-first (inline expected-output literals vs snapshot files) — the battery's form matching the ruled form (hyoka assesses)\\\"]\", \"gate\": \"battery-gate\", \"type\": \"deterministic-check\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:56:20Z",
+      "op": "add-gate"
+    },
+    {
+      "what": "add-gate {\"conditions\": \"[\\\"the engine implements Q-scope's CORE whole at zero dependencies: the density gate run_decomp, the store-aware check_junro (the three accept branches — the effort dir, the .junro/ dir, the junro.json file; doctrine-shaped refusals for every other form, never SystemExit(prose)), the presets (env-proof; \\\\\\\"meikai\\\\\\\" renamed to a public word; kwarg > config > preset with frozen-dataclass immutability), the CLI (no bare env-var defaults; the JunroArgumentParser form), py.typed present, the import surface light (kensho verifies)\\\", \\\"the seam schema-compatible per H2: the four consumed fields' names/shapes (expected/found/next_action/exit_code) + the exit-code semantics unchanged — the found content deliberately changed per the found-line law; the lane field (task | prompt) in the verdict body (kensho verifies)\\\", \\\"THE DEATHS whole, verified surface by surface: no LLM lane, no DEFINITIONS artifact, no exit-2 emit-fail lane, no solutions axis, no τ arithmetic, no typo lexicon, no hardcoded verb list, no banner chrome, no O(n²) dedup, no from_env twelve-var surface, no internal jargon, no bare friction-handle citations, no never-set sidecar fields, ONE dynamic version source, latency_ms exiled (kensho verifies)\\\", \\\"the golden battery GREEN at the engine (all ten pins), the check never writes the store byte-proven, the determinism law held (same inputs → same bytes) (kensho verifies)\\\", \\\"the new grammar authored per the re-earning contract + Q-release-grammar's ruling: the family's real list dialects recognized as lists (numbered lines, inline (1)(2)(3), PATCH N — / TASK-N / LEG N — headers, apply-all-N), items counted never prose shards, no synthetic floors (hyoka assesses)\\\", \\\"the no-poisoning floor green over the engine's whole source: no byte-match, no old strings, the literal scan (hyoka assesses)\\\"]\", \"gate\": \"engine-gate\", \"type\": \"assessment\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:56:26Z",
+      "op": "add-gate"
+    },
+    {
+      "what": "add-gate {\"conditions\": \"[\\\"the corpus re-fire fired over the standing calibration instrument — hikari's worktree .scratch/decomp-corpus-profile.json (2,156,428 B, cited by absolute path; the hikari wall may deny the read — the birth store's profile records the fallback, the fallback named): the new grammar over the same 1,664 + 1,542 events, the old verdicts the baseline, the per-row \\\\\\\"problems\\\\\\\": [\\\\\\\"\\\\\\\"] display artifact normalized first (kensho verifies)\\\", \\\"the false-fat/false-thin deltas the grade, the worst rows re-judged individually — the 47-shard composition plan and the 3,429-word fourteen-patch false-thin, each verdict named with its dialect (kensho verifies)\\\", \\\"the battery's synthetic fixtures re-judged — numbered-list density → veto, single imperative → pass, empty inventory → pass — green under the new grammar (kensho verifies)\\\", \\\"the grade recorded at the store — the deltas' counts, the worst rows' verdicts, the grammar's quality named from measurement (hyoka assesses)\\\"]\", \"gate\": \"refire-gate\", \"type\": \"deterministic-check\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:56:31Z",
+      "op": "add-gate"
+    },
+    {
+      "what": "add-gate {\"conditions\": \"[\\\"the [project] table per the calculate form field by field (Q-release-repack's ruling carried; v0.1.0 the fresh line per H9; the ruled floor; the cycle broken by construction — no [packet] extra, no clarity-core edge; dependencies = [] present-and-empty; both entry forms; py.typed; ONE dynamic version source; the sdist carries tests/, the wheel never; .plans/ .opencode/ .github/ excluded) (kensho verifies)\\\", \\\"the riders closed as the one act's legs: the hook's invocation fix + ONE-act wiring live (a staged .py firing the pre-commit at the resolved pyright form; FR-MEM-0002+0005 closed), the dev-extra carrying kepric-calculate + the wrapper's cross-project invocation resolving (FR-MEM-0008 closed), the isort return (the convenor's patch.py regen + the select edit; FR-MEM-0001 closed), the check-op widening (FR-MEM-0004 closed) (kensho verifies)\\\", \\\"make check + make typecheck + the golden battery green at the repacked tree (0/0/0) (kensho verifies)\\\", \\\"the one-act's width true to the ruling, every rider's closure named at the ledger (hyoka assesses)\\\"]\", \"gate\": \"repack-gate\", \"type\": \"deterministic-check\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:56:36Z",
+      "op": "add-gate"
+    },
+    {
+      "what": "add-gate {\"conditions\": \"[\\\"the README leads with the ruled goal line byte-verbatim; every walk finding answered — the install + quickstart, both CLI forms, the judge's law published (the grammar's dialects, MAX_P=2 the frozen policy ceiling, the exit law, the found-line law), an example refusal verbatim, the store contract's three accept branches + what the effort record is, the license stated (hyoka assesses)\\\", \\\"every claim priced at the release's own instruments — the determinism claim UNCONDITIONAL (Q-determinism's ruling), the latency claim size-qualified at the two measured distributions (wired lane 100% under 0.5 ms mean 0.034 ms; prompt tier 87.0% under 1 ms max 8.45 ms — the profile §7), the prompt sidecar's no-default-veto posture named honestly, the zero-dependency law as identity (hyoka assesses)\\\", \\\"the present tense EARNED — no capability sentence unbacked by shipped code (moho's sourceless-tree finding cured by construction); the CI workflow per the calculate form (the battery THE gate job + the ruff job + the pyright job, 0/0/0) (kensho verifies)\\\", \\\"the CI's first run green on GitHub Actions — the push firing the workflow, the outcome read and priced at the store (kensho verifies)\\\"]\", \"gate\": \"docs-gate\", \"type\": \"assessment\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:56:41Z",
+      "op": "add-gate"
+    },
+    {
+      "what": "add-gate {\"conditions\": \"[\\\"moho's blind walk at the INSTALLED surface (the built artifact's install the collaborator's hand, never a wrapper target) — both entry forms end-to-end: a fat ask bounced doctrine-shaped, a thin ask passed, the store check byte-untouched at a throwaway store, a refusal's evidence a count + dialects never shards (kensho verifies)\\\", \\\"the walk log the evidence at the store; every finding filed at the ledger never silently absorbed, every gap fixed or named as a priced deferral (hyoka assesses)\\\", \\\"THE WALK-GATES-THE-TAG LAW held — no tag exists before the walk's green, verified at the tags' state (kensho verifies)\\\", \\\"the public-name availability check's receipt recorded (pypi.org/pypi/kepric-decomp/json — the 404 the name's freedom; no seat claims it free while the web leg is dark) (kensho verifies)\\\"]\", \"gate\": \"walk-gate\", \"type\": \"assessment\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:56:50Z",
+      "op": "add-gate"
+    },
+    {
+      "what": "add-gate {\"conditions\": \"[\\\"the tag fired on the walk's green, one command at the collaborator's hand; the release chain green (build → the wheel-tested suite → the publish, trusted-publisher, zero-secret OIDC) (kensho verifies)\\\", \\\"THE RECEIPT priced first-hand — pypi.org/pypi/kepric-decomp/json carrying 0.1.0's files + metadata exactly as composed, read from the receipt itself never guessed (kensho verifies)\\\", \\\"the GitHub release present at the tag, the artifacts matching (kensho verifies)\\\", \\\"the receipt gates the inversion — no consumer row moved before this gate's green, verified at every consumer's unchanged state (hyoka assesses)\\\"]\", \"gate\": \"publish-gate\", \"type\": \"deterministic-check\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:56:55Z",
+      "op": "add-gate"
+    },
+    {
+      "what": "add-gate {\"conditions\": \"[\\\"hikari's row swap landed — the bounded pin >=0.1.0,<0.2; the [[tool.uv.index]] kepric block + [tool.uv.sources] retired WHOLE (decomp the sources block's only member); the one-line battery edit (battery_packets.py:536, the found-line law's named rider) landed in the same sitting; the lock re-minted at the collaborator's hand; hikari's battery + the sizing probes green post-swap (kensho verifies)\\\", \\\"tane's own act complete (named, never unilateral) — re-sourced with a bounded pin, the index row retired, the heart-bridge call re-verified at the jump (kensho verifies)\\\", \\\"the ONE clarity-workspace sitting complete — the import sweep's receipt the PRE-ACT; kepric-meikai re-sourced + the glue re-authored in its own tree (never byte-copied); the old member removed from the workspace + the root sources entry + clarity-core's declaration resolved; the mirror battery (10 tests) green as the seam's proof (kensho verifies)\\\", \\\"the bounded-pin discipline at every row verified; the version-skew datum's jump priced at each consumer (hyoka assesses)\\\"]\", \"gate\": \"inversion-gate\", \"type\": \"assessment\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:57:00Z",
+      "op": "add-gate"
+    },
+    {
+      "what": "add-increment {\"gate\": \"battery-gate\", \"increment\": \"battery/author\", \"owner\": \"jikko\", \"stage\": \"battery\", \"steps\": \"[{\\\"id\\\": \\\"fixtures-author\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"jikko\\\", \\\"input\\\": \\\"the fixtures authored fresh from the ten live measured behaviors (the census's §7 — candidates 1, 2, 3, 4, 7, 8, 9, 10, 11, 12) — the found-line + exit laws priced into the expected shapes, the fixture text new (the no-poisoning law absolute, zero bytes from the old package's tests)\\\"}, {\\\"id\\\": \\\"battery-write\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\", \\\"input\\\": \\\"the battery's files landed under tests/ per Q-release-first's ruled form (inline expected-output literals vs snapshot files — the checkpoint's ruling, the composition's weigh the inline literals)\\\"}, {\\\"id\\\": \\\"battery-readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"jikko\\\", \\\"input\\\": \\\"the battery read back — the ten pins present, the expected shapes true to the ruled laws (the measured count + the dialects as evidence; exit 1 every refusal doctrine-shaped, exit 2 the check's own operational failure; the lane field per H11), the red-by-construction state named (the engine absent — a legitimate first verification)\\\"}]\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:57:13Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"engine-gate\", \"increment\": \"engine/build\", \"owner\": \"jikko\", \"stage\": \"engine\", \"steps\": \"[{\\\"id\\\": \\\"grammar-author\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"jikko\\\", \\\"input\\\": \\\"the new grammar authored per the re-earning contract + Q-release-grammar's ruling — the family's real list dialects recognized as lists (numbered lines, inline (1)(2)(3), PATCH N — / TASK-N / LEG N — headers, apply-all-N), items counted never prose shards, no synthetic floors\\\"}, {\\\"id\\\": \\\"engine-write\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\", \\\"input\\\": \\\"the engine authored TO the battery — the density gate run_decomp (schema-compatible at the seam per H2, the found content per the found-line law), the store check (the three accept branches, doctrine-shaped refusals never SystemExit(prose)), the presets (env-proof, \\\\\\\"meikai\\\\\\\" renamed to a public word, frozen-dataclass immutability), the CLI (no bare env-var defaults, the JunroArgumentParser form), py.typed, the light import surface, THE DEATHS whole, latency_ms exiled\\\"}, {\\\"id\\\": \\\"engine-green\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"test\\\", \\\"input\\\": \\\"the golden battery GREEN at the engine (all ten pins), the check never writes the store byte-proven, the determinism law held (same inputs → same bytes)\\\"}]\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:57:20Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"repack-gate\", \"increment\": \"repack/package\", \"owner\": \"jikko\", \"stage\": \"repack\", \"steps\": \"[{\\\"id\\\": \\\"project-write\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\", \\\"input\\\": \\\"the [project] table per the calculate form (v0.1.0 the fresh line per H9; the ruled floor; dependencies = [] present-and-empty; the cycle broken by construction — no [packet] extra, no clarity-core edge; both entry forms; py.typed; ONE dynamic version source; the sdist carries tests/, the wheel never; .plans/ .opencode/ .github/ excluded) + the riders as the one act's legs: the hook's invocation fix + ONE-act wiring (FR-MEM-0002+0005, amendment 27), the dev-extra carrying kepric-calculate (FR-MEM-0008, amendment 29), the isort select edit after the convenor's patch.py regen (FR-MEM-0001), the check-op widening (FR-MEM-0004)\\\"}, {\\\"id\\\": \\\"riders-verify\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"test\\\", \\\"input\\\": \\\"make check + make typecheck + the golden battery green at the repacked tree (0/0/0) — the battery's first GREEN run riding the one-act's dev legs (suisen's caveat); the hook live at the commit lane (a staged .py firing the pre-commit at the resolved pyright form); the calculate wrapper's cross-project invocation resolving\\\"}, {\\\"id\\\": \\\"pack-readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"jikko\\\", \\\"input\\\": \\\"the composition verified against the calculate form field by field — the cycle broken, the build's contents ruled (the build firing at the CI's release chain, never a seat's shell)\\\"}]\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:57:28Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"refire-gate\", \"increment\": \"repack/refire\", \"owner\": \"shindan\", \"stage\": \"repack\", \"steps\": \"[{\\\"id\\\": \\\"corpus-locate\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"shindan\\\", \\\"tool\\\": \\\"read\\\", \\\"input\\\": \\\"the standing calibration instrument read — hikari's worktree .scratch/decomp-corpus-profile.json (2,156,428 B, cited by absolute path; the hikari wall may deny the read — the birth store's profile records the fallback, the fallback named)\\\"}, {\\\"id\\\": \\\"refire-fire\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"shindan\\\", \\\"input\\\": \\\"the new grammar fired over the same 1,664 + 1,542 events — the per-row \\\\\\\"problems\\\\\\\": [\\\\\\\"\\\\\\\"] display artifact normalized first, the old verdicts the baseline\\\"}, {\\\"id\\\": \\\"refire-grade\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"shindan\\\", \\\"input\\\": \\\"the deltas the grade — the false-fat/false-thin counts, the worst rows re-judged individually (the 47-shard composition plan; the 3,429-word fourteen-patch false-thin), the battery's synthetic fixtures re-judged (numbered-list density → veto, single imperative → pass, empty inventory → pass), the grade recorded at the store\\\"}]\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:57:32Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"docs-gate\", \"increment\": \"public/docs\", \"owner\": \"togo\", \"stage\": \"public\", \"steps\": \"[{\\\"id\\\": \\\"readme-write\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"togo\\\", \\\"input\\\": \\\"the README composed per Q-release-docs's ruling — the ruled goal line leading byte-verbatim, moho's findings the input (the install + quickstart, both CLI forms, the judge's law published, an example refusal verbatim, the store contract's three accept branches + what the effort record is, the license stated), every claim priced at the release's own instruments, the present tense EARNED, the latency claim size-qualified at the two measured distributions\\\"}, {\\\"id\\\": \\\"ci-write\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"togo\\\", \\\"tool\\\": \\\"patch\\\", \\\"input\\\": \\\"the CI workflow per the calculate form (the matrix running the golden battery via pytest — THE gate job + the ruff job + the pyright job, 0/0/0; the battery green locally BEFORE the push); the LICENSE confirmed (MIT, \\\\\\\"Copyright (c) 2026 Mark A Losey\\\\\\\" — already present, the family form)\\\"}, {\\\"id\\\": \\\"docs-readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"togo\\\", \\\"input\\\": \\\"every claim quotable from the surface as written — no capability sentence unbacked by shipped code, the determinism claim UNCONDITIONAL, the prompt sidecar's no-default-veto posture named honestly\\\"}]\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:57:37Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"walk-gate\", \"increment\": \"public/walk\", \"owner\": \"moho\", \"stage\": \"public\", \"steps\": \"[{\\\"id\\\": \\\"install-hand\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"moho\\\", \\\"input\\\": \\\"the built artifact installed at the collaborator's hand, never a wrapper target — the walk's surface the installed wheel, both entry forms reachable (the console script + python -m)\\\"}, {\\\"id\\\": \\\"walk-fire\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"moho\\\", \\\"input\\\": \\\"the blind walk cold, unguided — both entry forms end-to-end: a fat ask bounced doctrine-shaped (Expected/Found/Next-action teaching the route), a thin ask passed, the store check walked at a throwaway store byte-untouched, a refusal's evidence read as a count + dialects never shards\\\"}, {\\\"id\\\": \\\"walk-file\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"moho\\\", \\\"input\\\": \\\"the walk log filed at the store; every finding filed at the ledger never silently absorbed — THE WALK-GATES-THE-TAG LAW: no tag before the walk's green\\\"}]\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:57:43Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"publish-gate\", \"increment\": \"public/publish\", \"owner\": \"shinko\", \"stage\": \"public\", \"steps\": \"[{\\\"id\\\": \\\"name-check\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"shinko\\\", \\\"tool\\\": \\\"read\\\", \\\"input\\\": \\\"the public-name availability check's receipt recorded (pypi.org/pypi/kepric-decomp/json — a 404 confirms the name free; no seat claims it free while the web leg is dark — the check the collaborator's hand, the receipt recorded at the store)\\\"}, {\\\"id\\\": \\\"tag-fire\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"shinko\\\", \\\"input\\\": \\\"the tag fired on the walk's green, one command at the collaborator's hand — the release chain firing (build → the wheel-tested suite → the publish, trusted-publisher, zero-secret OIDC); the seat's act the choreography + the receipts, never the command itself\\\"}, {\\\"id\\\": \\\"receipt-read\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"shinko\\\", \\\"tool\\\": \\\"read\\\", \\\"input\\\": \\\"THE RECEIPT priced first-hand — pypi.org/pypi/kepric-decomp/json carrying 0.1.0's files + metadata exactly as composed, read from the receipt itself never guessed; the receipt gating the inversion (no consumer row before this gate's green)\\\"}]\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:58:00Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"inversion-gate\", \"increment\": \"publish/inversion\", \"owner\": \"shinko\", \"stage\": \"publish\", \"steps\": \"[{\\\"id\\\": \\\"hikari-swap\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"shinko\\\", \\\"input\\\": \\\"hikari's row swap — the bounded pin >=0.1.0,<0.2 replacing the unbounded floor; the [[tool.uv.index]] kepric block + [tool.uv.sources] retired WHOLE (decomp the sources block's only member); the one-line battery edit (battery_packets.py:536, the found-line law's named rider) in the same sitting; the lock re-mint at the collaborator's hand; hikari's battery + the sizing probes green post-swap\\\"}, {\\\"id\\\": \\\"tane-own\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"shinko\\\", \\\"input\\\": \\\"tane's own act, named never unilateral — re-sourced with a bounded pin, the index row retired, the heart-bridge call re-verified at the jump (tane's independence ruling: the sitting is tane's own, this route carries the order)\\\"}, {\\\"id\\\": \\\"clarity-sitting\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"shinko\\\", \\\"input\\\": \\\"the ONE clarity-workspace sitting — the coverage-complete import sweep of clarity-core's source the PRE-ACT (the sweep's receipt pricing the declaration edit); kepric-meikai re-sourced + the sidecar glue re-authored in its own tree (never byte-copied); the old member removed from the workspace + the root sources entry + clarity-core's declaration resolved; the mirror battery (10 tests) green as the seam's proof\\\"}, {\\\"id\\\": \\\"inversion-record\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"shinko\\\", \\\"input\\\": \\\"every row's receipts recorded — the bounded-pin discipline verified at every row, the version-skew datum's jump priced at each consumer\\\"}]\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-12-02T13:58:07Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "set-question {\"question\": \"Q-release-first\", \"resolution\": \"RULED (the checkpoint, 2026-12-02): INLINE EXPECTED-OUTPUT LITERALS — the battery's fixtures authored as inline literals in the test file itself: the deterministic same-bytes law visible at the battery's own text, the no-poisoning floor constructively true (new prose, zero snapshot artifacts, zero byte-drift surfaces), the CI's gate job one file closer to the verdict.\", \"status\": \"ruled\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "shinko",
+      "timestamp": "2026-12-02T14:01:48Z",
+      "op": "set-question"
+    },
+    {
+      "what": "set-question {\"question\": \"Q-release-grammar\", \"resolution\": \"RULED (the checkpoint, 2026-12-02): THE CONTRACT WHOLE, NO SYNTHETIC FLOORS — the family's real dialects recognized as lists (numbered lines, inline (1)(2)(3), PATCH N — / TASK-N / LEG N — headers, apply-all-N — the census's measured misses included), items counted never prose shards, the found-line law's densest-true-items shard cure; cue-only floors DEAD (the padded class measured empty in 3,206 fires; every floor-flip cue-driven, nothing cueless — the profile's ≈690 class). The grammar earns its place against the corpus re-fire, never by padding.\", \"status\": \"ruled\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "shinko",
+      "timestamp": "2026-12-02T14:01:56Z",
+      "op": "set-question"
+    },
+    {
+      "what": "set-question {\"question\": \"Q-release-repack\", \"resolution\": \"RULED (the checkpoint, 2026-12-02): ONE ACT, THE RIDERS ITS NAMED LEGS — the [project] table lands with the hook's invocation fix + ONE-act wiring (FR-MEM-0002+0005, amendment 27), the dev-extra carrying kepric-calculate + the wrapper's cross-project invocation resolving (FR-MEM-0008, amendment 29), the isort return (the convenor's patch.py regen then the select edit, FR-MEM-0001), the check-op widening (FR-MEM-0004) — the amendment-27 form whole: one risk-window, one sitting, the deferred debts closing together.\", \"status\": \"ruled\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "shinko",
+      "timestamp": "2026-12-02T14:02:20Z",
+      "op": "set-question"
+    },
+    {
+      "what": "set-question {\"question\": \"Q-release-docs\", \"resolution\": \"RULED (the checkpoint, 2026-12-02): EVERY WALK FINDING PRICED — the present tense earned at the release (no capability sentence unbacked by shipped code), install + quickstart + both CLI forms, the judge's law published (the dialects, MAX_P=2 frozen, the exit law, the found-line law), an example refusal verbatim, the store contract + what the effort record is, determinism UNCONDITIONAL, the latency claim size-qualified at the two measured distributions (wired 100% under 0.5 ms mean 0.034 ms; prompt tier 87.0% under 1 ms max 8.45 ms), the prompt sidecar's no-default-veto posture named, the license stated. The walk-gates-the-tag law holds: the docs whole before the tag.\", \"status\": \"ruled\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "shinko",
+      "timestamp": "2026-12-02T14:02:36Z",
+      "op": "set-question"
+    },
+    {
+      "what": "set-question {\"question\": \"Q-release-inversion-timing\", \"resolution\": \"RULED (the checkpoint, 2026-12-02): THIS ROUTE'S TAIL — the inversion rides the publish stage as its named increments waiting on the receipt's green (hikari's row swap first; tane's own act named never unilateral; the ONE clarity-workspace sitting with the import-sweep pre-act; the bounded pins at every row), each row still its own sitting where its owner's law demands. The separate-effort alternative priced and rejected: the choreography is one resolution-coupled plan; the route never ends at the receipt with the family's inversion unowned.\", \"status\": \"ruled\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "shinko",
+      "timestamp": "2026-12-02T14:02:58Z",
+      "op": "set-question"
+    },
+    {
+      "what": "THE CHECKPOINT RULED (the collaborator, one sitting, 2026-12-02): all five Q-sheet questions ruled with the composition defaults adopted whole — Q-release-first (INLINE LITERALS: the battery's fixtures inline in the test file, the no-poisoning floor constructively true); Q-release-grammar (THE CONTRACT WHOLE, NO SYNTHETIC FLOORS: the family's real dialects recognized, items never shards, cue-only floors dead on the empty measurement); Q-release-repack (ONE ACT, THE RIDERS ITS NAMED LEGS: the [project] table + the hook fix/wiring + the dev-extra + the isort return + the check-op widening, one risk-window); Q-release-docs (EVERY WALK FINDING PRICED: the present tense earned, the judge's law published, the measured claims size-qualified); Q-release-inversion-timing (THIS ROUTE'S TAIL: the inversion rides the publish stage's increments, the receipt gating every row). THE BATTERY STAGE'S ENTRY CONDITION IS MET — the rewrite begins at the golden battery authored fresh.",
+      "ruled_at": "2026-12-02",
+      "why": "The composed route's first boundary: keikaku's composition banked the defaults, the checkpoint ruled them — the five rulings are the engine unit's spec (the grammar), the battery's form (inline literals), the repack's width (one act), the docs' bar (every finding), and the inversion's home (this route's tail). The route proceeds to executing."
+    },
+    {
+      "what": "set-route-status {\"from\": \"composed\", \"status\": \"executing\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "shinko",
+      "timestamp": "2026-12-02T14:03:19Z",
+      "op": "set-route-status"
+    },
+    {
+      "what": "THE RED RUN'S RUNTIME WORD DELIVERED (the ruling party's shell, 2026-12-02 — the battery-gate's condition 3 paid, the ephemeral form the ruled lane): \"uv run --with pytest pytest tests/ — collected 0 items / 1 error — ERROR collecting tests/test_golden_battery.py — ImportError while importing test module — tests/test_golden_battery.py:52: in <module> — from kepric_decomp import DecompConfig, check_junro, run_decomp — E ModuleNotFoundError: No module named 'kepric_decomp' — Interrupted: 1 error during collection — 1 error in 0.07s\". The run's shape is condition 3's exact demand: pytest COLLECTED the battery and failed at the ENGINE'S ABSENCE (the module-level seam import at :52), never at a fixture-authoring error (no test body reached). The battery is RED BY CONSTRUCTION, verified at the runtime — kensho's construction evidence (no engine files; pyright's 74 absent-import errors; src/ nonexistent) now carries its fourth and decisive instrument. The green is the engine unit's act.",
+      "ruled_at": "2026-12-02",
+      "why": "The composed condition demanded the run; pytest was absent at the [project]-less tree (the ruled shape, its costs named at the ledger — FR-MEM-0002/0008, moho's probe); the collaborator ruled the ephemeral lane (uv run --with pytest — no [project] touched, the repack one-act's coupling intact) and fired it at their shell, the one lane that reaches it (the guard-run precedent, amendment 28 at the birth)."
+    },
+    {
+      "what": "THE COLLABORATOR'S FACT-CORRECTION (2026-12-02, the sitting's pause at the battery-gate's close): the CURRENT kepric-decomp is hosted on the LOCAL NETWORK's GITEA PACKAGE REGISTRY, not PyPI — installation carries nuance the ruled plan never priced. MATERIAL TO: the publish stage (the standing order's \"PyPI publish, trusted-publisher\" — the trusted-publisher/OIDC mechanism is PyPI's own and may not exist on the Gitea registry; the receipt's shape differs: a Gitea package upload vs pypi.org's JSON); the docs unit (the install instructions: pip install kepric-decomp vs the Gitea index form); the inversion choreography (the brief §7's \"[[tool.uv.index]] kepric pin + [tool.uv.sources] retired\" — WHICH index that block actually names is a hikari-side fact, priced by the hikari team); \"public\" itself (the GitHub code home is real — origin is github.com/markalosey/kepric-decomp — but the DISTRIBUTION home is the open question: PyPI public, Gitea family-local, or both). NOT MATERIAL TO: the engine unit, the battery (green now), the grammar, the corpus re-fire, the [project] table — all registry-independent. THE MEASUREMENT LANE NAMED BY THE COLLABORATOR: \"we can get more info from the hikari team if necessary\" — the facts reach this tree through the collaborator's relay or a sitting at hikari's own harness (this tree's seats are walled from hikari's reads, measured at two probes). Q-release-registry opened for the ruling.",
+      "ruled_at": "2026-12-02",
+      "why": "The ruled plan's publish/inversion/docs assumptions were authored against PyPI because the standing order and the brief carried PyPI as the distribution home; the collaborator's fact corrects the premise — the current package's real hosting is the local Gitea registry, and the release's distribution target is a ruling-owed fact-question, never an assumption."
+    },
+    {
+      "what": "add-question {\"question\": \"Q-release-registry\", \"text\": \"The release's DISTRIBUTION TARGET — the fact-question the collaborator's correction opened (2026-12-02): the current kepric-decomp is hosted on the local network's Gitea package registry, not PyPI. What is the NEW package's distribution home: PyPI (public, the standing order's assumed form — trusted-publisher/OIDC, the pypi.org JSON receipt), the Gitea registry (family-local, the current package's own hosting — the receipt a Gitea package upload, the auth shape the registry's own), or BOTH (the public face + the family's fast lane)? The facts that price the ruling: the Gitea registry's URL/auth shape and the current package's actual install form (a hikari-side fact — the [[tool.uv.index]] kepric block's real target, the team's own install runs); whether \\\"public home\\\" means PyPI at all or the GitHub code home + the family registry; the docs' install instructions (which index the stranger is told to use); the inversion's index-retirement specifics (which block retires, what replaces it). The collaborator relays or a hikari sitting measures; the ruling lands before the docs unit composes (the install instructions are its first line).\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "shinko",
+      "timestamp": "2026-12-02T15:02:44Z",
+      "op": "add-question"
+    },
+    {
+      "what": "THE COLLABORATOR'S TWO RULINGS AT THE BATTERY-GATE'S PAUSE (2026-12-02): (1) THE ENGINE PROCEEDS AS COMPOSED — jikko authors src/kepric_decomp/ TO the battery in ONE sitting (the engine whole per Q-scope's CORE, the grammar per Q-release-grammar's ruling, the deaths absent), kensho gates the green, hyoka assesses; the collaborator's doubt on the empty-tree start priced and answered at the sitting (the two-effort boundary; the battery-first ruling; the gates' five catches; the one-dispatch shape). (2) Q-RELEASE-REGISTRY PRICES AT A HIKARI-SIDE SITTING — the collaborator convenes it at hikari's own harness; the sitting's measured asks: the [[tool.uv.index]] kepric block's REAL target, the current package's actual install form (the team's runs), the Gitea registry's URL/auth shape, trusted-publisher/OIDC's applicability there, the family's PyPI intent (public face vs family-local vs both). The ruling is OWED BEFORE THE DOCS UNIT COMPOSES (the install instructions are its first line); the engine/battery/grammar lanes proceed meanwhile — registry-independent by measurement.",
+      "ruled_at": "2026-12-02",
+      "why": "The collaborator's fact-correction (the Gitea hosting) opened a real question the ruled plan's PyPI assumption cannot answer; the hikari-side sitting is the measured lane (this tree's seats are walled from hikari's reads — priced at two probes), and the engine unit's independence from the registry means no lane holds while the measurement fires."
+    },
+    {
+      "what": "THE FIXTURES SUBJECT OPENED BY THE COLLABORATOR (2026-12-02, the full framing recorded): the package needs FIXTURES OF TASKS — real dispatch texts — to establish and work toward a high-quality decomposition gate, under three binding constraints: (a) the fixtures must carry NO PERSONAL CONTENT (the measured corpus — 3,206 real dispatches, 1,664+1,542 at the two consumers — is the family's real work: paths, names, projects, rulings; never shippable publicly); (b) CONTRIVED EXAMPLES WILL NOT BENEFIT THE PROJECT (synthetic texts do not calibrate — the corpus's whole value is real dispatches' measured behavior); (c) USERS WILL WANT TO EVALUATE ON DISPATCHES OF THEIR OWN before implementing in their projects (an evaluation surface the public package owes its strangers — the try-it-on-your-own-dispatch flow). THE RULING: FULL TEAM INPUT (the collaborator's word — the public release, the working-in-public posture, the high degree of quality AND functional); the chain composes at this store (the evaluate-stage pattern: the seats' ordered legs, ungated, one dispatch at a time), the checkpoint rules before the docs unit (the evaluation surface is its first-class content). Q-release-fixtures opened.",
+      "ruled_at": "2026-12-02",
+      "why": "The three constraints bound the solution space: real-not-personal vs not-contrived vs user-own-evaluation — a sanitization/abstraction discipline the family has never priced, a fixture corpus whose realism is the quality bar, and a user-facing evaluation flow the docs and CLI both carry. The public release's quality is the collaborator's stated bar; the full team's input is the ruled lane to it."
+    },
+    {
+      "what": "add-question {\"question\": \"Q-release-fixtures\", \"text\": \"The public fixtures corpus + the user-evaluation surface (the collaborator's subject, amendment 41, full-team input ruled): the package needs real-task fixtures to establish and work toward a high-quality gate, under three binding constraints — (a) NO PERSONAL CONTENT (the measured corpus is the family's real work: paths, names, projects, rulings; never shippable), (b) NO CONTRIVED EXAMPLES (synthetic texts do not calibrate; realism is the quality bar), (c) USERS EVALUATE ON THEIR OWN DISPATCHES (the try-your-own-dispatch surface, the docs' first-class content). THE DESIGN SPACE the chain prices: the sanitization/abstraction discipline (redaction vs dialect-preserving abstraction vs synthesis from the corpus's measured dialect statistics); the public corpus's shape (a fixtures/ directory riding the sdist; the docs' examples; a contributed-corpus lane for users); the user-evaluation flow's form (the CLI's density ask made stranger-friendly — a walkthrough, an evaluation report shape); the boundary held (the private calibration corpus stays internal at hikari; the battery's synthetic fixtures are the test-instrument class, distinct by design). THE CHAIN: the evaluate-stage pattern at this store — the seats' ordered legs (tansa's what-exists over the corpus's personal-content classes; rikai's sanitization mechanism; shindan's quality diagnosis; keisan's dialect-statistics pricing; suisen's recommendation; togo's brief; hyoka's adversarial pass), one dispatch at a time, ungated; the checkpoint rules before the docs unit composes.\"}",
+      "ruled_at": "2026-12-02",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "shinko",
+      "timestamp": "2026-12-02T15:26:51Z",
+      "op": "add-question"
+    },
+    {
+      "what": "THE BATTERY'S :119 CURE RULED (the collaborator, 2026-12-02): the golden battery's verdict-helper at tests/test_golden_battery.py:119 carries one structural pyright error (the bare-dict isinstance narrow producing dict[Unknown, Unknown] against the declared dict[str, object]); the ONE-LINE CURE — a type annotation, behavior-identical, the ten pins and every expected shape untouched — RULED TO LAND NOW (the battery is the gate-verified spec; the edit rides this ruling, never a unilateral hand). The cure's landing: jikko's session applies it with the read-back; the engine-gate's verify prices the structural class gone; the 8 pytest-environment errors ride repack's dev legs (their class priced at the battery-gate).",
+      "ruled_at": "2026-12-02",
+      "why": "The 0/0/0 bar is the family's law; a known one-line behavior-identical cure closes the battery's one structural hole now rather than carrying a priced exception through the gate; the ruling lane is the battery's own gate-verified status — spec bytes change by ruling, never silently."
+    },
+    {
+      "what": "THE BATTERY'S GREEN RUN DELIVERED (the ruling party's shell, 2026-12-02 — the engine-gate's condition-4 run leg paid, the ephemeral lane again): \"uv run --with pytest pytest tests/ — collected 15 items — tests/test_golden_battery.py ............... [100%] — 15 passed in 0.03s\". THE ENGINE-GATE'S RUNTIME WORD: the golden battery GREEN against the born engine at the runtime — the ten live pins, the H11 lane tests, the determinism test, all passing; the red run's ModuleNotFoundError (amendment 37) dissolved at src/kepric_decomp/'s birth. The run fired on the pre-cure battery; the :119 cure (amendment 43, behavior-identical — a type annotation) rides its own re-verify at the type tier plus one post-cure runtime word at the gate's close.",
+      "ruled_at": "2026-12-02",
+      "why": "The engine-gate's condition 4 demanded the runtime verdict; pytest is absent at the [project]-less tree (the dev legs ride repack); the ruling party's ephemeral uv lane is the ruled precedent (the battery-gate's red word, amendment 37; the guard-run precedent at the birth)."
+    },
+    {
+      "what": "THE POST-CURE RUNTIME WORD DELIVERED (the ruling party's shell, 2026-12-02 — the engine-gate's last owed word, amendment 44's own composition, paid): \"collected 15 items — tests/test_golden_battery.py ............... [100%] — 15 passed in 0.04s\" — the SAME fifteen, green at the runtime on the POST-CURE bytes (the :119 cure landed per amendment 43; kensho's by-construction extension — PEP 526's local-annotation inertness — now confirmed at the instrument). THE ENGINE-GATE'S LEDGER WHOLE: kensho's conditions 1-4 (the seam traced path:line; the pins walked; the fifteen greps' zero code matches; the run word paid twice — the red at amendment 37, the green at 44, the post-cure green here), hyoka's conditions 5-6 (the grammar's four ruled dialects at measure.py's bytes, the shard engine dead whole, no synthetic floors; the no-poisoning floor's scans zero across every named class, the byte-match leg priced at the constructive exclusion with the wall named). THE GATE CLOSES GREEN — the engine stage is done: the golden battery authored fresh, the engine authored TO it, the green twice-verified.",
+      "ruled_at": "2026-12-02",
+      "why": "The engine-gate's composed conditions named the runtime verdict; the ephemeral uv lane (the ruled precedent) delivered both runtime words at the ruling party's hand; the gate's six conditions now stand on first-hand evidence at three seats plus the runtime."
+    }
+  ],
+  "structure": [
+    {
+      "id": "battery",
+      "purpose": "THE GOLDEN BATTERY AUTHORED FRESH — suisen's recommendation (the birth store's tool-grants/probe-suisen), the release's first gated unit: the battery composed from the MEASURED behaviors alone (the census's §7 ten live pins: (1) MAX_P=2 the frozen policy ceiling; (2) numbered-list density → veto; (3) single imperative → pass; (4) empty inventory → pass; (7) inline-list floors count only under cues; (8) apply-all-N floors the count at N; (9) cues off by default on the plain preset; (10) explicit config env-proof; (11) kwarg > config > preset with frozen presets; (12) the check never writes the store, byte-proven) — the fixtures' text authored new, zero bytes from the old package's tests (the no-poisoning law absolute); candidates 5-6 absent (dead with the LLM lane per Q-determinism), candidate 13 absent (consumer-tier, kepric-meikai's own); the battery RED by construction at its birth (the engine absent — a legitimate first verification, suisen's caveat), green after the engine lands; the found-line law + hikari's exit law (exit 1 every refusal doctrine-shaped; exit 2 the check's own operational failure) priced into the fixtures' expected shapes; the lane field (task | prompt) in the verdict body per H11. The battery is THE CI gate job — everything downstream is gated on it.",
+      "entry_condition": "the collaborator's checkpoint ruling on this store's Q-sheet (Q-release-first's fixture form, Q-release-grammar's dialect shape, Q-release-repack's one-act width, Q-release-docs' honesty shape, Q-release-inversion-timing's boundary) — the composition's containers full, the first dispatch firing only on the checkpoint's green (the birth store's precedent: the plan ruled before any build byte lands)",
+      "increments": [
+        {
+          "id": "battery/author",
+          "owner": "jikko",
+          "gate": "battery-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "fixtures-author",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "jikko",
+              "input": "the fixtures authored fresh from the ten live measured behaviors (the census's §7 — candidates 1, 2, 3, 4, 7, 8, 9, 10, 11, 12) — the found-line + exit laws priced into the expected shapes, the fixture text new (the no-poisoning law absolute, zero bytes from the old package's tests)"
+            },
+            {
+              "id": "battery-write",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "jikko",
+              "tool": "patch",
+              "input": "the battery's files landed under tests/ per Q-release-first's ruled form (inline expected-output literals vs snapshot files — the checkpoint's ruling, the composition's weigh the inline literals)"
+            },
+            {
+              "id": "battery-readback",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "jikko",
+              "input": "the battery read back — the ten pins present, the expected shapes true to the ruled laws (the measured count + the dialects as evidence; exit 1 every refusal doctrine-shaped, exit 2 the check's own operational failure; the lane field per H11), the red-by-construction state named (the engine absent — a legitimate first verification)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engine",
+      "purpose": "THE ENGINE — the rewrite-from-scratch, Q-scope's CORE whole, zero-dependency: the density gate run_decomp(text, config, **overrides) — schema-compatible at the seam (the four consumed fields expected/found/next_action/exit_code + the exit semantics unchanged; the found content deliberately changed per the found-line law: the measured count + the dialects + the densest true items, never \"N subjects bundled\" from shards); the store-aware check_junro (the three accept branches: the effort dir, the .junro/ dir, the junro.json file — tane's live form named; doctrine-shaped refusals for every other form, never SystemExit(prose)); the presets env-proof (\"meikai\" renamed to a public word — the seam cost ≈ zero per H7), kwarg > config > preset with frozen-dataclass immutability; the CLI (no bare env-var defaults — TEXT/FILE/TASK/STORE die; the JunroArgumentParser form — usage errors exit 1 doctrine-shaped); py.typed ships; the import surface light (the FR-MEM-0168 class priced at placement); THE DEATHS whole (the LLM lane + the DEFINITIONS artifact + the exit-2 emit-fail lane + the solutions axis per Q-determinism; the τ arithmetic RETIRED never re-tuned; the typo lexicon; the hardcoded 17-verb list; the fixture-banner chrome; the O(n²) dedup; from_env's twelve-var surface; the internal jargon; the bare friction-handle citations; the never-set sidecar fields; the hand-synced version sources — ONE dynamic source); latency_ms exiled from the sidecar (the 0.14 ms-class nondeterminism priced); the new grammar per the re-earning contract (§4(iv)) — its design shape ruling-owed at Q-release-grammar. Authored TO the battery (the exact-task law: the battery is the composed spec).",
+      "entry_condition": "battery-gate green — the golden battery authored fresh under the no-poisoning floor, the ten live pins present, the ruled laws carried, the fixture form per the checkpoint's ruling on Q-release-first",
+      "increments": [
+        {
+          "id": "engine/build",
+          "owner": "jikko",
+          "gate": "engine-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "grammar-author",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "jikko",
+              "input": "the new grammar authored per the re-earning contract + Q-release-grammar's ruling — the family's real list dialects recognized as lists (numbered lines, inline (1)(2)(3), PATCH N — / TASK-N / LEG N — headers, apply-all-N), items counted never prose shards, no synthetic floors"
+            },
+            {
+              "id": "engine-write",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "jikko",
+              "tool": "patch",
+              "input": "the engine authored TO the battery — the density gate run_decomp (schema-compatible at the seam per H2, the found content per the found-line law), the store check (the three accept branches, doctrine-shaped refusals never SystemExit(prose)), the presets (env-proof, \"meikai\" renamed to a public word, frozen-dataclass immutability), the CLI (no bare env-var defaults, the JunroArgumentParser form), py.typed, the light import surface, THE DEATHS whole, latency_ms exiled"
+            },
+            {
+              "id": "engine-green",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "jikko",
+              "tool": "test",
+              "input": "the golden battery GREEN at the engine (all ten pins), the check never writes the store byte-proven, the determinism law held (same inputs → same bytes)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repack",
+      "purpose": "THE PACKAGING ONE-ACT + THE CORPUS RE-FIRE — the [project] table per the calculate form (v0.1.0 the fresh line, H9; the pins >=0.1.0,<0.2 by construction; the cycle broken: no [packet] extra, no clarity-core edge; dependencies = [] present-and-empty; both entry forms; py.typed; ONE dynamic version source; the sdist carries tests/, the wheel never; .plans/ .opencode/ .github/ excluded) firing as ONE act with its named riders per Q-release-repack's ruling: the hook's invocation fix + ONE-act wiring (FR-MEM-0002+0005, amendment 27), the dev-extra carrying kepric-calculate + the wrapper's cross-project invocation resolving (FR-MEM-0008, amendment 29), the isort return (FR-MEM-0001 — the convenor's patch.py regen, then the select edit), the check-op widening (FR-MEM-0004) — the deferred friction riders closing as the one act's legs. THE CORPUS RE-FIRE in the same stage, its own gated increment: the new grammar fired over the standing calibration instrument (hikari's worktree .scratch/decomp-corpus-profile.json, 2,156,428 B — cited by absolute path; the hikari wall may deny the read — the birth store's profile records the fallback), the old verdicts the baseline, the per-row \"problems\": [\"\"] display artifact normalized first; the false-fat/false-thin deltas the grade; the worst rows re-judged individually (the 47-shard composition plan; the 3,429-word fourteen-patch false-thin); the battery's synthetic fixtures re-judged (the pins that must survive). The re-fire's run needs the dev legs — its position after the one-act is the composition's weighed order (the frame grants the craft; pytest absent at the [project]-less tree is measured — moho's probe).",
+      "entry_condition": "engine-gate green — the engine authored TO the battery (all ten pins green, the deaths whole, the no-poisoning floor green over the engine's source), the grammar's shape per Q-release-grammar's ruling",
+      "increments": [
+        {
+          "id": "repack/package",
+          "owner": "jikko",
+          "gate": "repack-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "project-write",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "jikko",
+              "tool": "patch",
+              "input": "the [project] table per the calculate form (v0.1.0 the fresh line per H9; the ruled floor; dependencies = [] present-and-empty; the cycle broken by construction — no [packet] extra, no clarity-core edge; both entry forms; py.typed; ONE dynamic version source; the sdist carries tests/, the wheel never; .plans/ .opencode/ .github/ excluded) + the riders as the one act's legs: the hook's invocation fix + ONE-act wiring (FR-MEM-0002+0005, amendment 27), the dev-extra carrying kepric-calculate (FR-MEM-0008, amendment 29), the isort select edit after the convenor's patch.py regen (FR-MEM-0001), the check-op widening (FR-MEM-0004)"
+            },
+            {
+              "id": "riders-verify",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "jikko",
+              "tool": "test",
+              "input": "make check + make typecheck + the golden battery green at the repacked tree (0/0/0) — the battery's first GREEN run riding the one-act's dev legs (suisen's caveat); the hook live at the commit lane (a staged .py firing the pre-commit at the resolved pyright form); the calculate wrapper's cross-project invocation resolving"
+            },
+            {
+              "id": "pack-readback",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "jikko",
+              "input": "the composition verified against the calculate form field by field — the cycle broken, the build's contents ruled (the build firing at the CI's release chain, never a seat's shell)"
+            }
+          ]
+        },
+        {
+          "id": "repack/refire",
+          "owner": "shindan",
+          "gate": "refire-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "corpus-locate",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "shindan",
+              "tool": "read",
+              "input": "the standing calibration instrument read — hikari's worktree .scratch/decomp-corpus-profile.json (2,156,428 B, cited by absolute path; the hikari wall may deny the read — the birth store's profile records the fallback, the fallback named)"
+            },
+            {
+              "id": "refire-fire",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "shindan",
+              "input": "the new grammar fired over the same 1,664 + 1,542 events — the per-row \"problems\": [\"\"] display artifact normalized first, the old verdicts the baseline"
+            },
+            {
+              "id": "refire-grade",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "shindan",
+              "input": "the deltas the grade — the false-fat/false-thin counts, the worst rows re-judged individually (the 47-shard composition plan; the 3,429-word fourteen-patch false-thin), the battery's synthetic fixtures re-judged (numbered-list density → veto, single imperative → pass, empty inventory → pass), the grade recorded at the store"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "public",
+      "purpose": "THE PUBLIC SURFACE — the docs leading with the ruled goal line (moho's blind walk the input, every finding priced per Q-release-docs's ruling: the present tense earned at the release, the install + quickstart, the judge's law published, an example refusal verbatim, the store contract + what the effort record is, the determinism claim UNCONDITIONAL, the latency claim size-qualified at the two measured distributions); the CI workflow per the calculate form (the matrix running the golden battery via pytest — THE gate job + the ruff job + the pyright job, 0/0/0; the battery green locally BEFORE the push; the push firing the workflow through the release route's land; the run's outcome read and priced at the store); the LICENSE confirmed (MIT, \"Copyright (c) 2026 Mark A Losey\" — already present, the family form); the public-name availability check (pypi.org/pypi/kepric-decomp/json — a 404 confirms the name free; no seat claims it free while the web leg is dark); then moho's blind walk at the INSTALLED surface (the built artifact's install the collaborator's hand, never a wrapper target): the walker unguided, both entry forms exercised end-to-end — a fat ask bounced doctrine-shaped (Expected/Found/Next-action teaching the route), a thin ask passed, the store check walked at a throwaway store byte-untouched, a refusal's evidence read as a count + dialects never shards; the walk log the evidence, findings filed at the ledger never silently absorbed; THE WALK-GATES-THE-TAG LAW — no tag preceding the walk's green.",
+      "entry_condition": "refire-gate + repack-gate green — the grammar graded against the corpus, the packaging one-act whole (the dev legs live, the riders closed, the build contents ruled)",
+      "increments": [
+        {
+          "id": "public/docs",
+          "owner": "togo",
+          "gate": "docs-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "readme-write",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "togo",
+              "input": "the README composed per Q-release-docs's ruling — the ruled goal line leading byte-verbatim, moho's findings the input (the install + quickstart, both CLI forms, the judge's law published, an example refusal verbatim, the store contract's three accept branches + what the effort record is, the license stated), every claim priced at the release's own instruments, the present tense EARNED, the latency claim size-qualified at the two measured distributions"
+            },
+            {
+              "id": "ci-write",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "togo",
+              "tool": "patch",
+              "input": "the CI workflow per the calculate form (the matrix running the golden battery via pytest — THE gate job + the ruff job + the pyright job, 0/0/0; the battery green locally BEFORE the push); the LICENSE confirmed (MIT, \"Copyright (c) 2026 Mark A Losey\" — already present, the family form)"
+            },
+            {
+              "id": "docs-readback",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "togo",
+              "input": "every claim quotable from the surface as written — no capability sentence unbacked by shipped code, the determinism claim UNCONDITIONAL, the prompt sidecar's no-default-veto posture named honestly"
+            }
+          ]
+        },
+        {
+          "id": "public/walk",
+          "owner": "moho",
+          "gate": "walk-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "install-hand",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "moho",
+              "input": "the built artifact installed at the collaborator's hand, never a wrapper target — the walk's surface the installed wheel, both entry forms reachable (the console script + python -m)"
+            },
+            {
+              "id": "walk-fire",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "moho",
+              "input": "the blind walk cold, unguided — both entry forms end-to-end: a fat ask bounced doctrine-shaped (Expected/Found/Next-action teaching the route), a thin ask passed, the store check walked at a throwaway store byte-untouched, a refusal's evidence read as a count + dialects never shards"
+            },
+            {
+              "id": "walk-file",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "moho",
+              "input": "the walk log filed at the store; every finding filed at the ledger never silently absorbed — THE WALK-GATES-THE-TAG LAW: no tag before the walk's green"
+            }
+          ]
+        },
+        {
+          "id": "public/publish",
+          "owner": "shinko",
+          "gate": "publish-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "name-check",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "shinko",
+              "tool": "read",
+              "input": "the public-name availability check's receipt recorded (pypi.org/pypi/kepric-decomp/json — a 404 confirms the name free; no seat claims it free while the web leg is dark — the check the collaborator's hand, the receipt recorded at the store)"
+            },
+            {
+              "id": "tag-fire",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "shinko",
+              "input": "the tag fired on the walk's green, one command at the collaborator's hand — the release chain firing (build → the wheel-tested suite → the publish, trusted-publisher, zero-secret OIDC); the seat's act the choreography + the receipts, never the command itself"
+            },
+            {
+              "id": "receipt-read",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "shinko",
+              "tool": "read",
+              "input": "THE RECEIPT priced first-hand — pypi.org/pypi/kepric-decomp/json carrying 0.1.0's files + metadata exactly as composed, read from the receipt itself never guessed; the receipt gating the inversion (no consumer row before this gate's green)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "publish",
+      "purpose": "THE PUBLISH — the tag at the walk's green, one command at the collaborator's hand, firing the release chain (build → the wheel-tested suite → the publish), the trusted-publisher form (zero-secret OIDC, the calculate release-gate's standing shape); THE RECEIPT priced first-hand: pypi.org/pypi/kepric-decomp/json carrying version 0.1.0's files + metadata exactly as composed — read from the receipt itself, never guessed; the GitHub release present at the tag. THE INVERSION rides this stage per Q-release-inversion-timing's ruling: the receipt gates every consumer row — hikari's row swap (the bounded pin >=0.1.0,<0.2 replacing the unbounded floor; the [[tool.uv.index]] kepric block + [tool.uv.sources] retiring WHOLE — decomp the sources block's only member; the one-line battery edit at battery_packets.py:536 the named rider landing in the same sitting; the lock re-mint the collaborator's hand), tane's own act (named, never unilateral — the bounded pin, the index row retired, the heart-bridge call re-verified), the ONE clarity-workspace sitting (kepric-meikai's re-source + the sidecar glue re-authored into its own tree never byte-copied + the old member's removal + the root sources entry + clarity-core's declaration, the coverage-complete import sweep the PRE-ACT; the mirror battery's 10 tests the seam's proof), the bounded-pin discipline at every row.",
+      "entry_condition": "walk-gate green — moho's walk closed at the installed surface, every finding filed or fixed, the walk-gates-the-tag law held (the walk's green IS the tag's precondition)",
+      "increments": [
+        {
+          "id": "publish/inversion",
+          "owner": "shinko",
+          "gate": "inversion-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "hikari-swap",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "shinko",
+              "input": "hikari's row swap — the bounded pin >=0.1.0,<0.2 replacing the unbounded floor; the [[tool.uv.index]] kepric block + [tool.uv.sources] retired WHOLE (decomp the sources block's only member); the one-line battery edit (battery_packets.py:536, the found-line law's named rider) in the same sitting; the lock re-mint at the collaborator's hand; hikari's battery + the sizing probes green post-swap"
+            },
+            {
+              "id": "tane-own",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "shinko",
+              "input": "tane's own act, named never unilateral — re-sourced with a bounded pin, the index row retired, the heart-bridge call re-verified at the jump (tane's independence ruling: the sitting is tane's own, this route carries the order)"
+            },
+            {
+              "id": "clarity-sitting",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "shinko",
+              "input": "the ONE clarity-workspace sitting — the coverage-complete import sweep of clarity-core's source the PRE-ACT (the sweep's receipt pricing the declaration edit); kepric-meikai re-sourced + the sidecar glue re-authored in its own tree (never byte-copied); the old member removed from the workspace + the root sources entry + clarity-core's declaration resolved; the mirror battery (10 tests) green as the seam's proof"
+            },
+            {
+              "id": "inversion-record",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "shinko",
+              "input": "every row's receipts recorded — the bounded-pin discipline verified at every row, the version-skew datum's jump priced at each consumer"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

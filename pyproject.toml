@@ -17,3 +17,10 @@ src = ["src"]
 # sitting — the emission's generated patch.py carries an I001 today (cycle-
 # generated: never hand-edited, never suppressed; named for the regen).
 select = ["E4", "E7", "E9", "F"]
+
+[tool.pytest.ini_options]
+# The green's path — a TOOL table, legal at the [project]-less tree (the
+# same class as [tool.pyright]): pytest resolves the src-layout import
+# so the battery turns green at the runtime without an install. NO
+# [project] table is born here (that is the repack stage's act).
+pythonpath = ["src"]
