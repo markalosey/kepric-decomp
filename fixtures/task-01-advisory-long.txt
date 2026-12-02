@@ -1,0 +1,1 @@
+Refresh the release notes for the coming minor version: gather the changes merged since the last tag, group them under the familiar headings (added, fixed, changed), keep the wording plain and short; publish the single document with the tag — one pass, one artifact, no side files.

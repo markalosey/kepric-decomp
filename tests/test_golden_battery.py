@@ -6,10 +6,10 @@ Purpose:
     Q-determinism; candidate 13 is consumer-tier) — as inline
     expected-output literals against the not-yet-born seam, so the engine
     is authored TO this battery: run_decomp(text, config, **overrides) and
-    check_junro(store, task, config) return one verdict shape — a mapping
+    check_effort(store, task, config) return one verdict shape — a mapping
     carrying the four consumed fields expected / found / next_action /
     exit_code plus the lane field (task | prompt, per H11); DecompConfig
-    is a frozen dataclass whose presets are junro() (the dispatch preset,
+    is a frozen dataclass whose presets are cued() (the dispatch-cue preset,
     cue dialects on) and plain() — the meikai preset's public rename per
     the naming law, named for the first word of its act-statement: "Plain
     configures the single-ask checking preset — no dispatch cues, the
@@ -49,8 +49,7 @@ import pathlib
 
 import pytest
 
-from kepric_decomp import DecompConfig, check_junro, run_decomp
-
+from kepric_decomp import DecompConfig, check_effort, run_decomp
 
 # --- the fixtures: authored-fresh prose, the measured dialects' shapes ---
 
@@ -126,11 +125,11 @@ def _assert_doctrine(verdict: object) -> dict[str, object]:
 def test_pin_1_max_p_two_is_the_frozen_policy_ceiling() -> None:
     assert DecompConfig().max_p == 2
     assert DecompConfig.plain().max_p == 2
-    assert DecompConfig.junro().max_p == 2
-    fat = _assert_doctrine(run_decomp(THREE_ITEM_NUMBERED, DecompConfig.junro()))
+    assert DecompConfig.cued().max_p == 2
+    fat = _assert_doctrine(run_decomp(THREE_ITEM_NUMBERED, DecompConfig.cued()))
     assert fat["exit_code"] == 1
     assert fat["lane"] == "task"
-    thin = _assert_doctrine(run_decomp(TWO_ITEM_NUMBERED, DecompConfig.junro()))
+    thin = _assert_doctrine(run_decomp(TWO_ITEM_NUMBERED, DecompConfig.cued()))
     assert thin["exit_code"] == 0
     assert thin["lane"] == "task"
     assert thin["found"] == (
@@ -145,7 +144,7 @@ def test_pin_1_max_p_two_is_the_frozen_policy_ceiling() -> None:
 
 def test_pin_2_numbered_list_density_vetoes_doctrine_shaped() -> None:
     verdict = _assert_doctrine(
-        run_decomp(THREE_ITEM_NUMBERED, DecompConfig.junro())
+        run_decomp(THREE_ITEM_NUMBERED, DecompConfig.cued())
     )
     assert verdict["exit_code"] == 1
     assert verdict["ok"] is False
@@ -201,7 +200,7 @@ def test_pin_7_inline_lists_count_only_under_cues() -> None:
     assert uncued["exit_code"] == 0
     assert uncued["found"] == FOUND_EMPTY
     cued = _assert_doctrine(
-        run_decomp(INLINE_THREE, DecompConfig.junro())
+        run_decomp(INLINE_THREE, DecompConfig.cued())
     )
     assert cued["exit_code"] == 1
     assert cued["ok"] is False
@@ -223,7 +222,7 @@ def test_pin_8_apply_all_floors_the_count_at_n() -> None:
     assert uncued["exit_code"] == 0
     assert uncued["found"] == FOUND_EMPTY
     verdict = _assert_doctrine(
-        run_decomp(APPLY_ALL_SIX, DecompConfig.junro())
+        run_decomp(APPLY_ALL_SIX, DecompConfig.cued())
     )
     assert verdict["exit_code"] == 1
     assert verdict["ok"] is False
@@ -245,7 +244,7 @@ def test_pin_9_cues_off_by_default_on_the_plain_preset() -> None:
     assert plain.max_p == 2
     assert plain.lane == "task"
     assert DecompConfig() == plain
-    assert DecompConfig.junro().dispatch_cues is True
+    assert DecompConfig.cued().dispatch_cues is True
     # the bare call resolves to the default constructor: the two chat
     # forms are identical and cue-less (the rename's ≈-zero seam cost).
     assert run_decomp(SINGLE_IMPERATIVE) == run_decomp(SINGLE_IMPERATIVE, plain)
@@ -282,12 +281,12 @@ def test_pin_10_explicit_config_is_env_proof(
 ) -> None:
     for var in ENV_SURFACE:
         monkeypatch.delenv(var, raising=False)
-    clean = run_decomp(THREE_ITEM_NUMBERED, DecompConfig.junro())
+    clean = run_decomp(THREE_ITEM_NUMBERED, DecompConfig.cued())
     for var in ENV_SURFACE:
         monkeypatch.setenv(var, "1")
     monkeypatch.setenv("MAX_P", "9")
     monkeypatch.setenv("DECOMP_MAX_P", "9")
-    dirty = run_decomp(THREE_ITEM_NUMBERED, DecompConfig.junro())
+    dirty = run_decomp(THREE_ITEM_NUMBERED, DecompConfig.cued())
     assert dirty == clean
     bare = run_decomp(THREE_ITEM_NUMBERED)
     assert bare == run_decomp(THREE_ITEM_NUMBERED, DecompConfig.plain())
@@ -298,7 +297,7 @@ def test_pin_10_explicit_config_is_env_proof(
 
 
 def test_pin_11_kwarg_beats_config_beats_preset_presets_frozen() -> None:
-    preset = DecompConfig.junro()
+    preset = DecompConfig.cued()
     # kwarg > preset: the kwarg's max_p=1 refuses a two-item list.
     tightened = _assert_doctrine(
         run_decomp(TWO_ITEM_NUMBERED, preset, max_p=1)
@@ -340,9 +339,9 @@ STORE_SHELL = """{
       "purpose": "the fixture route's single stage",
       "entry_condition": "none",
       "increments": [
-        {"id": "build/pins", "gate": "pins-gate", "owner": "jikko", "steps": []},
-        {"id": "build/engine", "gate": "engine-gate", "owner": "jikko", "steps": []},
-        {"id": "build/refire", "gate": "refire-gate", "owner": "jikko", "steps": []}
+        {"id": "build/pins", "gate": "pins-gate", "owner": "author", "steps": []},
+        {"id": "build/engine", "gate": "engine-gate", "owner": "author", "steps": []},
+        {"id": "build/refire", "gate": "refire-gate", "owner": "author", "steps": []}
       ]
     }
   ]
@@ -350,8 +349,8 @@ STORE_SHELL = """{
 """
 
 STORE_LEDGER = (
-    '{"op": "dispatch", "packet": "build/pins", "member": "jikko", '
-    '"task": "the fixture ledger first probe", "actor": "shinko", '
+    '{"op": "dispatch", "packet": "build/pins", "member": "author", '
+    '"task": "the fixture ledger first probe", "actor": "coordinator", '
     '"timestamp": "2026-11-01T00:00:00Z"}\n'
 )
 
@@ -385,7 +384,7 @@ def _hash_tree(root: pathlib.Path) -> dict[str, str]:
     }
 
 
-def test_pin_12_check_junro_never_writes_the_store_byte_proven(
+def test_pin_12_check_effort_never_writes_the_store_byte_proven(
     tmp_path: pathlib.Path,
 ) -> None:
     effort = _born_store(tmp_path)
@@ -393,10 +392,10 @@ def test_pin_12_check_junro_never_writes_the_store_byte_proven(
     verdicts: list[dict[str, object]] = []
     for store in (effort, effort / ".junro", effort / ".junro" / "junro.json"):
         sizing = _assert_doctrine(
-            check_junro(
+            check_effort(
                 store=str(store),
                 task=THREE_ITEM_NUMBERED,
-                config=DecompConfig.junro(),
+                config=DecompConfig.cued(),
             )
         )
         assert sizing["lane"] == "task"
@@ -435,10 +434,10 @@ def test_pin_12_wrong_store_forms_refuse_doctrine_shaped_never_prose(
     )
     for store, found_line in wrong_forms:
         sizing = _assert_doctrine(
-            check_junro(
+            check_effort(
                 store=str(store),
                 task=SINGLE_IMPERATIVE,
-                config=DecompConfig.junro(),
+                config=DecompConfig.cued(),
             )
         )
         assert sizing["exit_code"] == 1
@@ -457,10 +456,10 @@ def test_pin_12_unreadable_record_is_the_operational_fail_open_lane(
     (heart / "junro.json").write_text("not json", encoding="utf-8")
     before = _hash_tree(effort)
     sizing = _assert_doctrine(
-        check_junro(
+        check_effort(
             store=str(effort),
             task=SINGLE_IMPERATIVE,
-            config=DecompConfig.junro(),
+            config=DecompConfig.cued(),
         )
     )
     assert sizing["exit_code"] == 2
@@ -480,10 +479,10 @@ def test_pin_12_thin_task_passes_at_the_store_byte_proven(
     effort = _born_store(tmp_path)
     before = _hash_tree(effort)
     sizing = _assert_doctrine(
-        check_junro(
+        check_effort(
             store=str(effort),
             task=SINGLE_IMPERATIVE,
-            config=DecompConfig.junro(),
+            config=DecompConfig.cued(),
         )
     )
     assert sizing["exit_code"] == 0
@@ -498,11 +497,11 @@ def test_pin_12_thin_task_passes_at_the_store_byte_proven(
 
 def test_the_lane_field_distinguishes_task_from_prompt() -> None:
     task_lane = _assert_doctrine(
-        run_decomp(THREE_ITEM_NUMBERED, DecompConfig.junro())
+        run_decomp(THREE_ITEM_NUMBERED, DecompConfig.cued())
     )
     assert task_lane["lane"] == "task"
     prompt_lane = _assert_doctrine(
-        run_decomp(THREE_ITEM_NUMBERED, DecompConfig.junro(), lane="prompt")
+        run_decomp(THREE_ITEM_NUMBERED, DecompConfig.cued(), lane="prompt")
     )
     assert prompt_lane["lane"] == "prompt"
     assert prompt_lane["exit_code"] == 0
@@ -516,6 +515,6 @@ def test_the_lane_field_distinguishes_task_from_prompt() -> None:
 
 
 def test_same_inputs_same_verdict() -> None:
-    first = run_decomp(THREE_ITEM_NUMBERED, DecompConfig.junro())
-    second = run_decomp(THREE_ITEM_NUMBERED, DecompConfig.junro())
+    first = run_decomp(THREE_ITEM_NUMBERED, DecompConfig.cued())
+    second = run_decomp(THREE_ITEM_NUMBERED, DecompConfig.cued())
     assert first == second

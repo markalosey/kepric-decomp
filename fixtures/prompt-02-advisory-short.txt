@@ -1,0 +1,1 @@
+THE QUESTION — advise on the nightly export's missing rows before the dashboards refresh: the counts drift only on weekends, the upstream feed swears its numbers whole, and the difference lands in one cold partition; say whether the gap belongs to the loader's window or the feed's schedule, and name the single query that settles it without touching the warm path.

@@ -2,8 +2,8 @@
 
 Purpose:
     Expose the public seam the battery pins: DecompConfig (the plain
-    and junro presets, a frozen dataclass), run_decomp (the density
-    verdict), and check_junro (the store-aware check) — one verdict
+    and cued presets, a frozen dataclass), run_decomp (the density
+    verdict), and check_effort (the store-aware check) — one verdict
     shape at both entry points, the four consumed fields (expected /
     found / next_action / exit_code) plus the lane field (task |
     prompt).
@@ -27,11 +27,11 @@ Provenance:
     tests/test_golden_battery.py, the seam exact.
 """
 
-from .check import check_junro
+from .check import check_effort
 from .configure import DecompConfig
 from .judge import run_decomp
 
-__all__ = ["DecompConfig", "check_junro", "run_decomp"]
+__all__ = ["DecompConfig", "check_effort", "run_decomp"]
 
 # The ONE dynamic version source — never hand-synced anywhere else.
 __version__ = "0.1.0"

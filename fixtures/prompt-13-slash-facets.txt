@@ -1,0 +1,9 @@
+ONE CHANGE — retire the flag parser's silent permissiveness before the next minor cut: the tool today accepts any prefix of any flag and answers with a guess; the guess has now eaten a production script's careful flag, and the incident's write-up names the permissiveness as the cause. The fix is one change and the change is one ask: exact matching at the parser's table, ambiguity refused with the candidates named in the refusal, the guess retired everywhere it lives. Its five faces ride one line because they are one change seen from five sides — parser/resolver/completion/docs/tests:
+
+the parser resolves a flag only at its whole, exact name — a prefix is a miss and a miss is refused;
+the resolver names the near-misses in the refusal so the operator corrects in one pass;
+the completion set is generated from the same table so the shell never suggests what the parser would refuse;
+the docs' flag list is generated from that same table too, one source, never two;
+the tests pin each face against the others' truths, one suite, five cases.
+
+Five facets, one change: the old grammar would have counted the slashes as five shards and called the one ask fat; the honest count is one — the faces are the same work wearing five names, prose all the way down, and no list ever fires on these bytes. The incident's author reviewed the five lines and called them one fix wearing five clothes; the count agrees with the author, not the slashes. Keep the change one commit: a prefix-accepting parser is a bug with a user interface, and the whole point of the fix is that the tool stops guessing; if the deprecation strands a script that leaned on the permissiveness, name the script in the change log and let its owner fix it — the honest refusal is the product, the migration is the cost, and both are priced in the open. Deliver the tool exact, the five faces pinned, and the minor cut's note carrying one line: the guess is gone.

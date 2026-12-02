@@ -1,0 +1,7 @@
+THE PLAN — rework the warehouse's freshness dashboard before the next quarterly review: the panel died with the old feed, the review still expects it, and the rework is agreed at three items and only three; everything the survey turned up beyond them is parked with its own name, its own sitting later. The work is dense and it is exactly three:
+
+1. rebuild the freshness query against the new catalog — the row grain matched to the feed's, the staleness flag derived once at the source, never recomputed per tile;
+2. rewire the panel's three tiles to the query's single view — each tile reading the same contract, the drill-through links carried forward, the dead filters retired at the config;
+3. pin the freshness law in a test that fails when a tile disagrees with the source — one suite, one nightly run, the disagreement named in the failure itself.
+
+Three items, one plan, the ceiling's refusal lives here: at three the count fires whole, and the numbered lines count with no cue, no gate, no help from the frame — that cuelessness is the point this page teaches by being it. Keep the rest out: the export's column drift and the legend's redesign are wishes, parked with their own sittings; a fourth item would not make the work richer, it would make the plan a lie. Deliver the panel green, the three items named in the change log as the three they are.

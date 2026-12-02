@@ -1,0 +1,87 @@
+THE ACT, one sitting: carry the caching layer for the public read path from proposal to landed state; every patch below is banked at composition — the details solved ahead of the hand, the proofs priced into each patch rather than owed after; apply the whole set through the one mutation verb, the order as written; the read-back proves the layer, the report names the green, nothing here waits on a later pass.
+
+THE SHAPE below: three legs, fourteen banked headers — the interface born, the two backends proved against it, the read and write paths wired, the hooks and the policy and the guard, the note, the harness, the naming law, the seam, the dependency check, and the close-out; each patch stands on the ones before it.
+
+PATCH 1 — THE CACHE INTERFACE, BORN
+The patch lands the layer's one contract and nothing else: a get that answers through the value, a put that takes a key and the bytes it names, an invalidate that retires one key on the word of the writer who knows it fell stale. The interface carries no storage opinion — an in-memory map and a disk-backed directory both satisfy it — and no timing promise beyond the one law the layer lives by: a hit must be indistinguishable from a fresh compute, byte for byte, latency apart. The types are named at the seam, the docstring states the law in one sentence, and the contract tests land with the interface so the shape is pinned before any backend exists to defend it. The interface is the layer's constitution: small enough to read in one pass, sharp enough that every later argument points at it.
++ the contract module: get, put, invalidate — three methods, zero storage opinions
++ the indistinguishability test: one hit, one fresh compute, compared whole
++ the seam named in the docstring, one sentence, no jargon
+
+PATCH 2 — THE IN-MEMORY BACKEND, FIRST
+The simplest honest implementation lands second: a plain map behind a lock, entries expiring on a stated clock, a size ceiling that keeps the map honest under load — the oldest entries step aside first, the policy named in one constant where a maintainer will actually find it. The backend answers every contract test unmodified, which is the entire point of the seam: the second implementation proves the first abstraction. No persistence, no recovery promises, no cleverness where plainness serves; the patch carries its own three tests — the hit path, the expiry path, the ceiling path — and each names its own fixture. The backend's office is to be the reference: when the disk-backed store lands and disagrees, the disagreement is resolved here, at the map, in the open.
++ the map behind a lock, one discipline, zero contention debate
++ the ceiling policy in one named constant, the oldest stepping aside first
++ the three paths pinned: hit, expiry, ceiling
+
+PATCH 3 — THE DISK-BACKED BACKEND, SECOND
+The same contract over a directory of small files: one file per key, the name hashed, the body the bytes, a side index carrying the expiry the map kept in memory. Startup tolerates the absent directory — it is born empty, never mourned — and a torn file is skipped and logged, never fatal; the reader's honesty is the patch's own law. The backend answers the same contract tests unmodified, then adds the three that are its own to answer: the restart path (what survives a cold start is exactly what the index says), the torn-file path (the reader reports, the process lives), and the sweep path (expired files leave the directory before the disk notices they stayed). Both backends now stand, and the contract has survived its second translation — the seam's first real proof, paid in the only currency that counts: tests that pass without an edit.
++ the directory born empty, the absent case no error at all
++ the torn file skipped, logged, and never fatal to the reader
++ the sweep riding the same clock the map rode, one policy twice
+
+TASK-4a — THE READ PATH, WIRED
+The public query route gains the layer in front of its compute: a hit short-circuits the heavy work and answers in the small constant, a miss computes, stores, and answers exactly as before — the route's own code barely knows the layer exists, which is the seam doing its work. The route's tests gain the two paths and one law pinned outright: a cached answer carries the same shape as a fresh one, down to the headers, and the caller cannot tell the difference — the test proves it by construction, comparing the two answers whole. The layer rides behind a flag while the numbers are watched, and the flag's default is not this patch's to flip; the flip is the close-out's own act. The route was chosen for the watch, not the weight: it is the page the traffic circles, which makes it the honest place to learn the layer's numbers.
++ the hit path: one miss, one store, one second look, one hit
++ the miss path unchanged in shape, the compute owning its own answer
++ the sameness test: hit against fresh, compared whole, headers and all
+
+TASK-4b — THE WRITE PATH, INVALIDATED
+Every mutation that touches the underlying data now names the keys it retires; the invalidation is explicit, never inferred — the writer says which family fell stale, the interface clears it, and nothing downstream guesses. The miss-on-write law is pinned in both backends: a write followed by a read always sees the write, at any tier, under any clock. The tests ride each mutation's own change rather than pooling after, because a stale cache is a lying cache and the lie is born exactly where the write lives; this patch adds the law's own harness and the two mutations the layer's first consumers actually perform. The two mutations are named in the patch's own tests, and a third mutation added later inherits the same law by construction — the writer declares, or the writer does not land.
++ the writer naming its stale family, one call, zero inference
++ the miss-on-write law: write, then read, the read sees the write
++ the invalidation counter wired where the hooks land, one call upstream
+
+LEG 5 — THE OBSERVABILITY HOOKS
+Three counters and one log line, nothing speculative: hits, misses, invalidations, each labeled by the backend that answered; the counters ride the existing status surface so no new endpoint is born for a number nobody has asked to see yet. The log line states the latency split — hit against miss — at a sampled rate, so the log itself stays cheap enough to keep on in the ordinary week. No dashboards, no alerts, no projections: the numbers exist to be read by eyes that know what they are looking for, and dressing them before anyone looks is the kind of cleverness this layer retires. The hooks land before the default flips, not after the complaints — numbers first, judgment second, the order itself a law.
++ the three counters labeled by backend, readable at the existing surface
++ the sampled latency line: hit, miss, and the split between them
++ the zero-speculation line: no dashboards, no alerts, none owed
+
+PATCH 6 — THE EXPIRY POLICY, NAMED
+The clock becomes two tiers and the boundary is a stated constant: short for the names the traffic actually circles, long for the ones it merely keeps. The policy lives in one place — both backends read it, neither hard-codes a duration, and a backend that drifts is a backend with a defect, not a flavor. The tests pin the boundary itself, one tick before and one tick after, so the suite enforces the policy instead of memory enforcing it; the constant carries its reason in a single sentence, because a number without a reason is the first step toward a policy nobody can defend. The two tiers are the whole vocabulary: nothing is configurable, because a policy with dials is a policy nobody has decided.
++ the two tiers in one module, the boundary one named constant
++ the boundary tests: one tick before passes, one tick after expires
++ the reason riding the constant, one sentence, never a guess
+
+PATCH 7 — THE STAMPEDE GUARD
+When a hot name expires, the crowd is held at a single recompute: the first reader through the door computes, the rest wait on the very answer that reader is producing, and nobody's duplicate work piles onto the backend. The guard is per-key and bounded in time — a stuck compute releases the waiters with a miss rather than a hang, the bound a stated constant beside the tier boundary it serves. The tests drive the crowd with the injected clock: many readers, one expiry, one compute, every answer correct; and the guard stays off for the cold tier by policy, the policy named where the tiers were named. A stampede is the failure mode nobody schedules for, which is exactly why it is pinned here rather than discovered later, at the worst hour, by the wrong person.
++ the single-flight door: one compute, many waiters, one shared answer
++ the bound stated beside the tier boundary, a hang never an option
++ the crowd test: many readers, one expiry, one compute, all correct
+
+TASK-8a — THE MIGRATION NOTE
+The change log carries one entry naming the layer, the flag, and the default; the upgrade is a sentence — nothing to move, nothing to rename, nothing to re-run — and the sentence is tested against the truth the same way any claim is. The flag's retirement is promised at the next minor, the promise written where the flag itself is documented so the two cannot drift apart; a note is part of the patch and not a rider, because a cache nobody can discover is a cache nobody can trust, and the note is where discovery starts. The note is written for the operator who never asked for a cache and now owns one — the layer's one concession to the future.
++ the one-entry change log: the layer, the flag, the default, the promise
++ the retirement promise living beside the flag it promises about
++ the upgrade sentence pinned by the test that reads it back
+
+LEG 9 — THE SOAK HARNESS
+A small driver pounds the read path against the in-memory backend for a stated duration and prints the three counters at the close; the harness lives beside the tests, runs by hand, and gates nothing — its office is the one question the suite cannot ask: does the ceiling hold across an hour, and does the expiry sweep keep the map honest while it does. The output is read by eyes before the default flips, and the reading is the act; a harness whose output nobody reads is a superstition, and this layer has retired superstition twice already. The numbers it prints are the ones the close-out records — the harness and the report share one vocabulary, so the reading travels whole.
++ the driver's duration a stated constant, one hour, never a guess
++ the three counters printed at the close, labeled by name
++ the harness gating nothing, read by eyes, flipped by judgment
+
+PATCH 10 — THE KEY-NAMING LAW
+Keys are derived at one function and constructed nowhere else: the type refuses to be born by hand, so a colliding key cannot be smuggled in by a tired Tuesday. The derivation is documented and tested — the same query always derives the same name, the changed query never does — and the collision test drives two near-identical queries through the function and proves their names differ. The law exists because a colliding key is the silent lie this whole layer exists to prevent; every other law above is decoration next to this one, and the patch says so plainly. The function is thirty lines and will not grow — its office is closure, and closure does not scale.
++ the deriving function the only constructor, the type sealed at birth
++ the sameness test: one query, two derivations, one name
++ the collision test: near-identical queries, different names, always
+
+TASK-11 — THE BACKEND SEAM TEST
+One suite, both backends, every test: the seam test parameterizes the whole contract over the two stores and demands the same answers of memory and disk alike — the interface's honesty made mechanical, run at every gate the suite already runs. A backend that cannot pass the seam test is not a backend, it is a wish; the patch adds the parameterization and nothing else, because the tests themselves live where they landed and the seam only runs them twice. The third backend, whenever it is born, inherits the whole suite on the day it lands — that inheritance is this patch's real office. The seam costs one line of parameterization and buys the layer its future — the cheapest honesty in the whole set.
++ the contract parameterized over both backends, one suite, twice run
++ the inheritance ready: a third store inherits the suite at birth
++ the seam green at every gate the suite already serves
+
+LEG 12 — THE DEPENDENCY CHECK
+The layer imports nothing new: the standard library's lock, the standard library's clock, the logging surface the service already owns. A guard test walks the module's imports and refuses any name outside the allowed list, and the refusal names the offender in the message so the next maintainer learns the law in one read. The check exists because a caching layer that grows a dependency has stopped being a caching layer and started being a project — and this layer retires projects; it does not adopt them. The list is short because the layer is small, and both facts are kept.
++ the allowed list short, stated, and guarded by a test
++ the offender named in the refusal, the law learned in one read
++ the zero-new-imports line held at every gate, forever
+
+PATCH 13 — THE CLOSE-OUT
+The flag flips in the config table, the retirement promise's line lands where the flag is documented, the soak's read numbers are recorded in the report, and the layer's own doc states its whole law in five sentences: what is cached, what invalidates it, what is never cached, where the numbers live, and who to ask. The sitting ends with the read-back over every patch above, in their written order, and the report names the green — nothing lands after the report but the verdict, and the verdict was never this layer's to fear. The green is the whole ask.
++ the default flipped once, in the table, in the light
++ the five-sentence law written once, read twice, kept honest
++ the report naming the green, the sitting closed whole

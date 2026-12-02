@@ -1,0 +1,1 @@
+Teach the diff printer to collapse runs of unchanged lines beyond five — the summary line carries the count; the full runs stay reachable behind a flag.

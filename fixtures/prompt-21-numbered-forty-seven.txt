@@ -1,0 +1,51 @@
+THE RETIREMENT OF THE PRICING CORE — the fee engine's oldest module gets one full rework: the rates, hard-coded years ago, the rounding split across four files, and the currency rules, hand-copied into every caller, no longer describe one core; the rework is agreed at forty-seven steps and only forty-seven, every step a real act, nothing padded; the list is the plan itself:
+
+1. Write the core's interface: compute, round, and settle, one contract module
+2. Pin the contract with tests before any implementation lands
+3. Move the rate table into one typed source file, the hand copies retired
+4. Derive every caller's rate from that one table, the local constants deleted
+5. Unify the four rounding routines into one rounding function
+6. Pin the rounding law, the half-even rule, one test per currency
+7. Extract the currency rules from the callers into the core's rule set
+8. Name each rule in a docstring, table and rule one read
+9. Rebuild the compute path over the interface, the old engine kept behind a flag
+10. Rebuild the round path beside it, both sharing one table
+11. Rebuild the settle path last, the writes idempotent by construction
+12. Wire the nightly job to the new compute path behind the flag
+13. Wire the billing screen to the new round path behind the flag
+14. Wire the settlement batch to the new settle path behind the flag
+15. Pin the idempotence law, settle twice landing one write
+16. Measure both engines on the auditors' sample, the diff published
+17. Explain every diff line in the note, zero unexplained bytes
+18. Add the currency switch test, the fee correct at the boundary
+19. Add the zero-amount test, rounding returns zero, never one cent
+20. Add the negative-amount test, refunds holding the same rounding
+21. Retire the first hard-coded rate file, its readers repointed
+22. Retire the second hard-coded rate file, the same repointing
+23. Retire the third hard-coded rate file, the copies now zero
+24. Retire the fourth rounding routine, its callers moved to the core
+25. Retire the fifth rounding routine, the last copy outside gone
+26. Fold the flag's read into one module, named where maintainers look
+27. Log every compute at the sampled rate, the rule ids in the line
+28. Log every settle at the same rate, the write's key in the line
+29. Add the migration for the rate table's schema, old rows carried forward
+30. Run the migration on staging, the row counts compared whole
+31. Run the migration on the mirror, the same comparison green
+32. Flip the nightly job to the new engine, that path's flag retired
+33. Flip the billing screen the same week, the diff watched one cycle
+34. Flip the settlement batch last, the auditors' sign-off in hand
+35. Delete the old engine's compute module, its tests moved to the core
+36. Delete the old engine's rounding modules, their tests retired with them
+37. Delete the old engine's settle module, the flag's other lane gone
+38. Merge the four test suites into one, the coverage bar held
+39. Raise the coverage bar to the auditors' line, the gaps closed
+40. Write the core's readme, the table, rules, and laws on one page
+41. Add the rate table's validator, a malformed row failing the build
+42. Add the rule set's linter, a hand-edited rule failing the lint
+43. Add the nightly sample re-run, the diff landing where the on-call reads
+44. Repoint the documentation's examples at the new interface
+45. Retire the old engine's readme, the history kept in the archive
+46. Record the measurement's close, one green run, the note published
+47. Flip the flag off, the new core the only engine, the rework landed
+
+Forty-seven steps, one rework, and the count is the plan's truth: every line names an act landing on the disk, the numbered lines fire with no cue and no gate, and the consumer whose ceiling is two will bounce this plan whole — the bounce the policy's verdict, never the plan's failure; a forty-eighth line would make the list a lie. Deliver the core green, the measurement published, and the old engine retired to the archive where it belongs.

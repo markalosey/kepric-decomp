@@ -24,7 +24,7 @@ Touches:
 
 Provenance:
     jikko (execute), packet engine/build, 2026-12-02 — the
-    JunroArgumentParser form per the engine contract; the
+    DoctrineArgumentParser form per the engine contract; the
     console-script entry point lands at repack, never this act.
 """
 
@@ -34,13 +34,13 @@ import sys
 from collections.abc import Sequence
 from typing import NoReturn
 
-from .check import check_junro
+from .check import check_effort
 from .configure import DecompConfig
 from .judge import run_decomp
 
 
-class JunroArgumentParser(argparse.ArgumentParser):
-    """Junro's own argument parser — usage errors exit 1
+class DoctrineArgumentParser(argparse.ArgumentParser):
+    """DoctrineArgumentParser parses the command line — usage errors exit 1
     doctrine-shaped (Expected / Found / Next-action), never
     argparse's exit-2 prose."""
 
@@ -56,9 +56,9 @@ class JunroArgumentParser(argparse.ArgumentParser):
         raise SystemExit(1)
 
 
-def _build_parser() -> JunroArgumentParser:
+def _build_parser() -> DoctrineArgumentParser:
     """Build the CLI surface — the two asks, no env-var defaults."""
-    parser = JunroArgumentParser(
+    parser = DoctrineArgumentParser(
         prog="kepric_decomp",
         description="The zero-dependency decomposition gate.",
     )
@@ -76,7 +76,7 @@ def _build_parser() -> JunroArgumentParser:
         "--max-p", type=int, help="override the policy ceiling"
     )
     parser.add_argument(
-        "--junro-cues",
+        "--cues",
         action="store_true",
         help="count the cue-gated dialects (the dispatch preset)",
     )
@@ -118,10 +118,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         overrides["max_p"] = args.max_p
     if args.lane is not None:
         overrides["lane"] = args.lane
-    config = DecompConfig.junro() if args.junro_cues else None
+    config = DecompConfig.cued() if args.cues else None
 
     if args.store is not None:
-        verdict = check_junro(args.store, text, config, **overrides)
+        verdict = check_effort(args.store, text, config, **overrides)
     else:
         verdict = run_decomp(text, config, **overrides)
 

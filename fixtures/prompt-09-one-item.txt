@@ -1,0 +1,5 @@
+ONE ITEM — advise on retiring the legacy dimension table before the next reporting cycle freezes its consumers: the table has been shadowed by the new model for two quarters, the dashboards read both, and nobody can say which one the finance deck trusts; the duplicates never disagree loudly, they disagree by a rounding rule nobody owns, and the disagreement surfaces only in the month-end variance note, where it is written down and then written around. The work is real and it is exactly one item:
+
+1. cut the legacy table's nightly refresh over to the new model's feed — the finance deck's queries repointed, the old writes parked behind a flag, the cut held until the variance note signs off clean.
+
+Nothing else rides this ask: no schema rewrite, no dashboard redesign, no renegotiating the feed's contract — the retirement is a cut-over, not a rebuild; if the consumer survey turns up more work than this one item, it lands as its own follow-up and never inside this frame. The long context here is the ask's setting, not a second ask; the boundary is the point, and the item is the work.

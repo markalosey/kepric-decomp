@@ -1,0 +1,6 @@
+TWO AT THE CEILING — the release branch's flaky tests get one ask, two items, nothing more: the failure is real, it reproduces on the schedule's cold path, and the two fixes are already known to the team that owns the pool; what was missing was the willingness to say the work is two items and stop there. The items:
+
+1. lift the retry loop out of the connection pool so a dropped socket cannot eat the pool's whole budget mid-shutdown, the pool's owners named in the test's comment;
+2. reseed the flaky test's clock fixture so the scheduled cold path runs on the same boundary every run, the seed pinned in the fixture file, not the runner.
+
+Two items, one ask, the boundary itself the lesson: at two the count fires, the work passes whole; a third borrowed item would refuse, and the refusal would be the ceiling teaching, not the ceiling failing. Keep the third out: the pool's metrics exporter is broken too, and it stays out of this frame, its own ask later; the ceiling is not a suggestion and this text is the ceiling's own shape. Deliver the branch green twice in a row, the two fixes named in the changelog as the two items they are.

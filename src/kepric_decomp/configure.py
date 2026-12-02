@@ -4,7 +4,7 @@ Purpose:
     Configure the checking policy: DecompConfig, a frozen dataclass
     (a mutation attempt refuses with FrozenInstanceError) whose bare
     constructor IS the plain preset (cues off), plain() naming it
-    and junro() turning the dispatch cues on — the ceiling max_p
+    and cued() turning the dispatch cues on — the ceiling max_p
     frozen at 2, the lane task by default. The explicit config is
     the only source: no environment variable is ever read
     (env-proof).
@@ -52,6 +52,6 @@ class DecompConfig:
         return cls()
 
     @classmethod
-    def junro(cls) -> "DecompConfig":
-        """Junro configures the dispatch preset — the cue-gated dialects on, the frozen ceiling unchanged."""
+    def cued(cls) -> "DecompConfig":
+        """Cued configures the dispatch-cue preset — the cue-gated dialects on, the frozen ceiling unchanged."""
         return cls(dispatch_cues=True)

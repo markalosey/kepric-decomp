@@ -1,0 +1,30 @@
+THE ACT, one landing: harden the deploy runbook's failing leg — seven banked tasks, every detail solved at composition; apply the set whole; the read-back walks the seven; the report names the green.
+
+TASK-1 — THE HEALTH PROBE, CORRECTED
+The probe checks a port the new gateway no longer opens; point it at the readiness endpoint — the one that answers only when the pool is warm — and pin both truths in the step's own test: a cold pool fails, a warm pool passes. The prose names the endpoint verbatim.
++ cold fails, warm passes, no middle state
+
+TASK-2 — THE DRAIN WINDOW, STATED
+The restart drops the work in flight today; the step gains a drain phase — signal, wait for the queue's depth to reach zero, then proceed — with the wait bounded: exceeded means stop and say so, never push on. The test drives a fake worker through both paths.
++ the bounded wait: exceeded means stop, named in the message
+
+TASK-3 — THE ROLLBACK LINE, MOVED
+The rollback block lives after the blast-radius table today; move it and its table to the first page — the escape is the first thing the eyes land on, the setup is what waits. The reading test pins the new home.
++ the block and its table, moved to the first page
+
+TASK-4 — THE CONFIG CHECK, ADDED
+A pre-flight step diffs the target's config against the shipped one and refuses the deploy on any drift, naming the drifted keys in the refusal; the operator fixes or aborts with the facts in hand. The test pins both shapes: clean passes in silence, dirty refuses with the names.
++ shipped against target, before anything moves
+
+TASK-5 — THE LOG LINE, TIMED
+Every step emits one line at its start and one at its end, both carrying the step's id and the clock; the bad-minute operator reads the log and sees where the time went. The test asserts the pairs, the ids, and the ordering — nothing decorative.
++ one line at the start, one at the end, no middle chirp
+
+TASK-6 — THE DRY-RUN FLAG
+The runbook gains a mode that walks every step and does nothing: the probe answered from a stub, the drain skipped, the diff reported without refusing; the rehearsal is the point — a runbook nobody has walked is a document, not a path. The test proves the target byte-untouched.
++ the stub named in the flag's help, one sentence
+
+TASK-7 — THE CLOSE-OUT
+The seven proofs gather under the runbook's test module, the version line advances, and the change log gains one entry naming the hardened leg; the sitting ends with the read-back over the seven in their landed order.
++ the proofs under one module, run with the suite
++ the version advanced, the entry one line

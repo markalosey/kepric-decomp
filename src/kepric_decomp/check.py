@@ -1,7 +1,7 @@
 """Check the store — the store-aware sizing, the record never written.
 
 Purpose:
-    Check a dispatch task against the effort record: check_junro(
+    Check a dispatch task against the effort record: check_effort(
     store, task, config, **overrides) accepts the store in one of
     three forms (the effort directory carrying .junro/, the .junro/
     directory itself, the junro.json file), reads the record to
@@ -88,7 +88,7 @@ def _collect_proposals(record: dict[str, Any]) -> list[str]:
     return proposals
 
 
-def check_junro(
+def check_effort(
     store: str | pathlib.Path,
     task: str,
     config: DecompConfig | None = None,

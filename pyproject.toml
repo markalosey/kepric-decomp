@@ -1,22 +1,96 @@
-# kepric-decomp — the birth pyproject (the tool legs of the 0/0/0 bar, §5(b)1).
+# kepric-decomp — the release pyproject (the packaging one-act, the
+# [project]-less era's end: the calculate form field by field per
+# Q-release-repack's ruling; amendment 55's broken-window cure — the
+# requires-python floor and the dev legs closing at this act).
 #
-# NO [project] table by ruling: the packaging fields are the release effort's
-# act (the calculate arc's law). This file carries ONLY the tool legs, with
-# zero suppressions — no ignores, no convenience excludes: a suppression is
-# a ruling, and there is none.
+# The wheel's lean law: the package only — src/kepric_decomp + py.typed,
+# never tests, never fixtures. The sdist carries the corpus (tests/ +
+# fixtures/) + the standing files + uv.lock; the harness's grants (.plans/,
+# .opencode/, .github/, opencode.json) never ship. Zero suppressions
+# anywhere: a suppression is a ruling, and there is none.
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kepric-decomp"
+dynamic = ["version"]
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Mark A Losey" },
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+keywords = ["decomposition", "dispatch", "gate", "density", "one-ask", "cli"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/markalosey/kepric-decomp"
+
+[project.scripts]
+kepric-decomp = "kepric_decomp.command:main"
+
+[project.optional-dependencies]
+dev = ["pytest", "pyright", "kepric-calculate>=0.2.0,<0.3"]
+
+[tool.hatch.version]
+path = "src/kepric_decomp/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kepric_decomp"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src",
+    "tests",
+    "fixtures",
+    "README.md",
+    "LICENSE",
+    "CONTINUATION.md",
+    "Makefile",
+    "pyproject.toml",
+    "uv.lock",
+]
+exclude = [
+    ".plans",
+    ".opencode",
+    ".github",
+    "opencode.json",
+    ".githooks",
+    ".venv",
+    ".ruff_cache",
+    ".pytest_cache",
+    "__pycache__",
+    ".env",
+    ".envrc",
+]
 
 [tool.pyright]
-include = ["src", "tests"]
+# "fixtures" joined at the corpus's close (sitting (e)): the gallery
+# runner typed clean under strict — the bar over the tree's Python whole.
+include = ["src", "tests", "fixtures"]
 typeCheckingMode = "strict"
 
 [tool.ruff]
 src = ["src"]
 
 [tool.ruff.lint]
-# The default composition at the birth; the isort rule (I) joins at the release
-# sitting — the emission's generated patch.py carries an I001 today (cycle-
-# generated: never hand-edited, never suppressed; named for the regen).
-select = ["E4", "E7", "E9", "F"]
+# The isort return (FR-MEM-0001's closure): the I rule joined at the
+# release sitting — patch.py's import block sorted, I001-compliant (the
+# regen's receipt 3a); the family's isort bar live over the whole tree.
+select = ["E4", "E7", "E9", "F", "I"]
 
 [tool.pytest.ini_options]
 # The green's path — a TOOL table, legal at the [project]-less tree (the

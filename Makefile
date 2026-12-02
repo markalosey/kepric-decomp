@@ -15,7 +15,7 @@ lint: ## ruff over the tree — the zero-findings bar's lint leg
 	uv run ruff check .
 
 typecheck: ## pyright (via uvx — not a project dep at the birth; NO [project] table) over the [tool.pyright] include set
-	uvx pyright
+	uv run pyright
 
 guard-plans: ## the .plans/ tracked-never-ignored guard — a named check, never the template's silence
 	@command -v git >/dev/null 2>&1 || { echo "guard-plans: FAIL — git is not available (the guard is a git check-ignore query)"; exit 1; }; \
