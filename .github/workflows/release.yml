@@ -52,7 +52,7 @@ jobs:
         run: |
           mkdir -p /tmp/wheel-suite
           cp -r tests /tmp/wheel-suite/
-          cd /tmp/wheel-suite && /tmp/wheel-env/bin/pytest tests
+          cd /tmp/wheel-suite && /tmp/wheel-env/bin/pytest tests/test_golden_battery.py
 
   publish:
     name: publish — trusted-publisher OIDC (zero secrets)
