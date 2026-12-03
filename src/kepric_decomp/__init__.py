@@ -25,6 +25,10 @@ Provenance:
     jikko (execute), packet engine/build, effort
     kepric-decomp-release, 2026-12-02 — authored TO
     tests/test_golden_battery.py, the seam exact.
+    jikko (execute), packet publish/rendered-face,
+    effort kepric-decomp-release, 2026-12-03 — the
+    version bump 0.1.0 → 0.1.1 (amendment 83's
+    release shape, the metadata cure's carrier).
 """
 
 from .check import check_effort
@@ -34,4 +38,4 @@ from .judge import run_decomp
 __all__ = ["DecompConfig", "check_effort", "run_decomp"]
 
 # The ONE dynamic version source — never hand-synced anywhere else.
-__version__ = "0.1.0"
+__version__ = "0.1.1"

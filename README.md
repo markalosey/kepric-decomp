@@ -2,6 +2,8 @@
 
 To keep every dispatch one-sized: a zero-dependency decomposition gate that counts the work items a text bundles, refuses the fat ones doctrine-shaped — Expected, Found, Next-action, the measured count and the list dialects that produced it named as evidence — reads the effort record but never writes a byte of it, and returns the same output for the same inputs, every time.
 
+[![PyPI](https://img.shields.io/pypi/v/kepric-decomp.svg)](https://pypi.org/project/kepric-decomp/) [![CI](https://github.com/markalosey/kepric-decomp/actions/workflows/ci.yml/badge.svg)](https://github.com/markalosey/kepric-decomp/actions/workflows/ci.yml) [![Python](https://img.shields.io/pypi/pyversions/kepric-decomp.svg)](https://pypi.org/project/kepric-decomp/) [![License](https://img.shields.io/pypi/l/kepric-decomp.svg)](https://github.com/markalosey/kepric-decomp/blob/main/LICENSE) [![Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)](https://pypi.org/project/kepric-decomp/)
+
 ## What it is
 
 A **dispatch** is the text you hand a worker — a person, a team, an agent — when you want work done: a task, a ticket, a prompt, a message. When one dispatch bundles several separate work items, the work goes badly: items get lost, sessions stall, half the ask ships. **kepric-decomp** is a gate over that text. It counts the work items the text bundles — by the list dialects the text is actually written in, never by guessing at meaning — and refuses the fat ones. A thin ask passes. A fat one bounces with its evidence attached, and the bounce teaches the fix: split the text into one-sized asks, one at a time.
