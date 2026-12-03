@@ -41,6 +41,11 @@ Provenance:
     seam), H7 (the rename's ≈-zero seam cost), H11 (the lane field),
     Q-release-first (inline literals), Q-release-grammar (no synthetic
     floors, items never prose shards).
+    jikko (execute), packet public/walk-fix, 2026-12-02 — the
+    unnamed-N pin rides amendment 76's spec-byte ruling (the
+    amendment-43 pattern): the dangling-colon edge the blind walk
+    caught at ASK 4f (dist/walk-log.txt:101), the empty citation
+    arm's omission pinned verbatim.
 """
 
 import dataclasses
@@ -84,6 +89,11 @@ APPLY_ALL_SIX = (
     "The register's fix list lands whole this sitting: apply all six items, "
     "starting with the parser split, the resolver guard, the exit-code "
     "merge, and the coverage sweep."
+)
+
+APPLY_ALL_EIGHT_UNNAMED = (
+    "The migration's tail lands as one act: apply all eight items "
+    "from the register's plan, every name staying in the plan itself."
 )
 
 
@@ -231,6 +241,34 @@ def test_pin_8_apply_all_floors_the_count_at_n() -> None:
         "6 work items counted from the apply-all declaration: "
         "the parser split; the resolver guard; the exit-code merge; "
         "the coverage sweep"
+    )
+    assert verdict["next_action"] == NEXT_ACTION_REFUSE_TWO
+
+
+# --- pin 8's unnamed-N edge: the declaration that names no items ---
+#
+# The blind walk caught this edge at ASK 4f (dist/walk-log.txt:101 —
+# the found line "8 work items counted from the apply-all
+# declaration: " with the citation arm empty, the colon dangling);
+# amendment 76's sitting 1 rules the arm omitted when empty. The
+# fixture's prose is authored new; the defect is the walk's measured
+# claim.
+
+
+def test_pin_8_unnamed_apply_all_omits_the_empty_citation_arm() -> None:
+    uncued = _assert_doctrine(
+        run_decomp(APPLY_ALL_EIGHT_UNNAMED, DecompConfig.plain())
+    )
+    assert uncued["exit_code"] == 0
+    assert uncued["found"] == FOUND_EMPTY
+    verdict = _assert_doctrine(
+        run_decomp(APPLY_ALL_EIGHT_UNNAMED, DecompConfig.cued())
+    )
+    assert verdict["exit_code"] == 1
+    assert verdict["ok"] is False
+    assert verdict["expected"] == EXPECTED_CEILING_TWO
+    assert verdict["found"] == (
+        "8 work items counted from the apply-all declaration"
     )
     assert verdict["next_action"] == NEXT_ACTION_REFUSE_TWO
 

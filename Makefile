@@ -1,20 +1,22 @@
-# kepric-decomp — the birth Makefile (§5(b)1): the lint wrapper's targets.
+# kepric-decomp — the lint wrapper's targets over a packaged, zero-dependency
+# Python tree. The targets, each named with its one-line truth:
 #
-# The 0/0/0 bar's legs: `make check` (ruff + the .plans/ tracked-never-ignored
-# guard) and `make typecheck` (pyright over the [tool.pyright] include set).
-# The lint wrapper invokes `make lint` and `make typecheck`; the foundations
-# gate runs `make check` and `make typecheck`. Zero suppressions anywhere:
-# with no package sources yet the legs pass clean by construction, never by
-# suppression.
+# check: the gate's check leg: ruff + the .plans/ tracked-never-ignored guard
+# lint: ruff over the tree — the zero-findings bar's lint leg
+# typecheck: pyright (a dev-dep at the [project] table's extra) over the [tool.pyright] include set
+# guard-plans: the .plans/ tracked-never-ignored guard — a named check, never the template's silence
+# walk: the tag-gate's one command — the fresh build, then the marker-gated walk test at the installed wheel
+#
+# Zero suppressions anywhere: a suppression is a ruling, and there is none.
 
-.PHONY: check lint typecheck guard-plans
+.PHONY: check lint typecheck guard-plans walk
 
 check: lint guard-plans ## the gate's check leg: ruff + the .plans/ tracked-never-ignored guard
 
 lint: ## ruff over the tree — the zero-findings bar's lint leg
 	uv run ruff check .
 
-typecheck: ## pyright (via uvx — not a project dep at the birth; NO [project] table) over the [tool.pyright] include set
+typecheck: ## pyright (a dev-dep at the [project] table's extra) over the [tool.pyright] include set
 	uv run pyright
 
 guard-plans: ## the .plans/ tracked-never-ignored guard — a named check, never the template's silence
@@ -41,3 +43,7 @@ guard-plans: ## the .plans/ tracked-never-ignored guard — a named check, never
 		echo "guard-plans: PASS — .plans/ is tracked-never-ignored; no broad generic .gitignore entry (lib/, env/venv/, parts/, var/, target/) swallows a real path"; \
 	fi; \
 	exit $$status
+
+walk: ## the tag-gate's one command — the fresh build, then the marker-gated walk test at the installed wheel
+	uv build
+	uv run pytest -m walk

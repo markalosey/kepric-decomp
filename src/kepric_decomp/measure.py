@@ -27,6 +27,10 @@ Provenance:
     set per Q-release-grammar's ruling (the contract whole, no
     synthetic floors), the header dialects the census's measured
     misses included.
+    jikko (execute), packet public/walk-fix, 2026-12-02 — the
+    citation arm omitted when the declaration names no items
+    (amendment 76's sitting 1: the dangling-colon edge the blind
+    walk caught at ASK 4f, dist/walk-log.txt).
 """
 
 import re
@@ -76,13 +80,17 @@ class Inventory:
     def render(self) -> str:
         """Render the inventory as the found line — the count, the
         dialects that produced it, the true items cited verbatim and
-        "; "-joined; the empty inventory names no dialects."""
+        "; "-joined; the citation arm omitted when no items are
+        named (a declaration that names none cites nothing — no
+        dangling colon); the empty inventory names no dialects."""
         if not self.dialects:
             return "0 work items counted (no list dialects counted)"
         names = " and ".join(name for name, _ in self.dialects)
         items = "; ".join(
             item for _, parts in self.dialects for item in parts
         )
+        if not items:
+            return f"{self.count} work items counted from {names}"
         return f"{self.count} work items counted from {names}: {items}"
 
 

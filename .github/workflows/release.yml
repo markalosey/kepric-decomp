@@ -5,7 +5,8 @@
 # battery pytested against it — the wheel's own proof), publish (the
 # trusted-publisher OIDC form — zero secrets; the names the PyPI declaration
 # carries: owner markalosey, repo kepric-decomp, workflow release.yml,
-# environment pypi).
+# environment pypi), release (the GitHub release present at the tag — the
+# built artifacts attached, softprops/action-gh-release).
 
 name: Release
 
@@ -66,3 +67,18 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+
+  release:
+    name: the GitHub release present at the tag
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
