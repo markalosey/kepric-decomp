@@ -1,0 +1,52 @@
+# kepric-decomp — the CI per the calculate form (amendment 68's ruling):
+# push and PR to main; the matrix over the floor's pythons (3.11, 3.12, 3.13 —
+# requires-python >=3.11's own range, 3.13 the measured runtime) running the
+# golden battery via pytest — THE gate job; the ruff job (the full select with
+# I live); the pyright job (0/0/0). uv's official action form: checkout,
+# setup-uv at the pinned version, uv sync --extra dev, the three jobs' runs.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  battery:
+    name: the golden battery — pytest (THE gate job)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.5"
+      - run: uv sync --extra dev --python ${{ matrix.python-version }}
+      - run: uv run pytest
+
+  ruff:
+    name: ruff — the full select, I live
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.5"
+      - run: uv sync --extra dev --python "3.13"
+      - run: uv run ruff check .
+
+  pyright:
+    name: pyright — 0 errors, 0 warnings, 0 informations
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.5"
+      - run: uv sync --extra dev --python "3.13"
+      - run: uv run pyright

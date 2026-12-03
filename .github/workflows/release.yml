@@ -1,0 +1,68 @@
+# kepric-decomp — the publish shape (amendment 68's ruling; landed for the
+# trusted-publisher setup window): never fires until the tag v* is pushed (the
+# walk-gates-the-tag law). The chain: build (uv build — the wheel + the sdist),
+# the wheel-tested suite (the built wheel installed into a fresh env, the
+# battery pytested against it — the wheel's own proof), publish (the
+# trusted-publisher OIDC form — zero secrets; the names the PyPI declaration
+# carries: owner markalosey, repo kepric-decomp, workflow release.yml,
+# environment pypi).
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    name: build — uv build (the wheel + the sdist)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.5"
+      - run: uv build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  wheel-test:
+    name: the wheel-tested suite — the built wheel's own proof
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.5"
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: install the built wheel into a fresh env
+        run: |
+          uv venv --python "3.13" /tmp/wheel-env
+          uv pip install --python /tmp/wheel-env dist/*.whl pytest
+      - name: pytest the battery against the installed wheel
+        run: |
+          mkdir -p /tmp/wheel-suite
+          cp -r tests /tmp/wheel-suite/
+          cd /tmp/wheel-suite && /tmp/wheel-env/bin/pytest tests
+
+  publish:
+    name: publish — trusted-publisher OIDC (zero secrets)
+    needs: wheel-test
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    environment: pypi
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

@@ -43,7 +43,7 @@ Homepage = "https://github.com/markalosey/kepric-decomp"
 kepric-decomp = "kepric_decomp.command:main"
 
 [project.optional-dependencies]
-dev = ["pytest", "pyright", "kepric-calculate>=0.2.0,<0.3"]
+dev = ["pytest", "pyright", "kepric-calculate>=0.2.0,<0.3", "ruff"]
 
 [tool.hatch.version]
 path = "src/kepric_decomp/__init__.py"
