@@ -556,3 +556,354 @@ def test_same_inputs_same_verdict() -> None:
     first = run_decomp(THREE_ITEM_NUMBERED, DecompConfig.cued())
     second = run_decomp(THREE_ITEM_NUMBERED, DecompConfig.cued())
     assert first == second
+# --- pins 17-37: the signal battery (the four rulings of 2026-12-11) ---
+#
+# Q-release-disjunction whole: either opens one decision item,
+# cue-gated and case-blind, an or-partner in the same sentence
+# required; one cluster is one item; the five measured exclusions
+# ship as named detector-exclusions (the census's false-positive
+# classes, reports/census-consolidation.md). The two lexicons and
+# the purity veto compose the resolution-state rule; the advisory
+# density rides the verdict body, lane-indexed, threshold-free.
+
+
+OFFLOADED_FORK = (
+    "Either the field serves a truthful value for bridge outputs or "
+    "it is absent from the bridge output shape (your design choice, "
+    "named in the report). Land the bridge output change with its "
+    "tests this sitting."
+)
+
+OFFLOAD_ENTRY_TWO = (
+    "Either the seat banks the cache or the ledger drains first: "
+    "the choice is yours, named in the report. Sweep the ledger "
+    "with the read-back whole."
+)
+
+CLUSTER_TEXT = (
+    "Either the resolver lands the pinned form or the shim carries "
+    "the load tonight."
+)
+
+PARTNERLESS_EITHER = "Either way, proceed with the release cut tonight."
+
+BARE_OR_JOIN = "Serve the index or the template tonight, one pass."
+
+HYPHENATED_BINARY_LANE = (
+    "The migration rides the fetch-or-file lane under the "
+    "revised-or-standing posture."
+)
+
+TOKEN_LIST_ROW = (
+    "The census's vocabulary row reads (EITHER / either / bare OR / "
+    "or / alternatively) as the anchor candidates."
+)
+
+NUMBERED_CHOICE_LINE = (
+    "Renew the bridge in one pass:\n"
+    "1. Either land the change or defer it, the tests whole\n"
+)
+
+PRICED_FORKS = (
+    "Either the staging tier rides Valkey or SQLite serves; banked "
+    "with defaults, the cost named per fork."
+)
+
+RESOLVED_BY_DEFAULT = (
+    "Either the wrap adopts the MIME lane or the raw lane serves; "
+    "DEFAULT: the raw lane, the cost named. Apply the ruled form."
+)
+
+GRANTED_CHOICE = (
+    "File the report through the report op or in-message; your "
+    "call, both lawful."
+)
+
+NEGATED_DECIDE = (
+    "The fence stands at this seat: you decide nothing; the ruled "
+    "form governs, never a repair."
+)
+
+PURE_DECISION = (
+    "Recommend the persistence pair for the staging tier, and name "
+    "which option serves the queue depth best."
+)
+
+MIXED_MARK_ONLY = (
+    "The staging tier needs its persistence pair priced (Valkey vs "
+    "SQLite, the default banked) and the compose file updated with "
+    "the ruled volume."
+)
+
+PRE_ADJUDICATED_SPEC = (
+    "Execute the banked spec verbatim: default v7 at the first "
+    "expansion landing; the fallback is the re-dispatch, never a "
+    "repair at your seat; DEFAULT: decline the wrap."
+)
+
+NOMINALIZED_DEFAULT = (
+    "DEFAULT: YES on the wrap adoption; the banked default carries "
+    "its cost; NO decisions are yours; apply the ruled form."
+)
+
+EXPECTED_PURITY = (
+    "one kind per dispatch: a decision dispatch or an action "
+    "dispatch (an offloaded choice is a decision dispatch's work "
+    "inside an action dispatch - the purity law)"
+)
+
+NEXT_ACTION_CLASS_SPLIT = (
+    "decompose into the decision dispatch (route the choice to the "
+    "ruling party, one ruling sought) and the action dispatches "
+    "(one sized ask each)"
+)
+
+ADVISORY_KEYS = ("imperative_initial", "choice_verbs", "decision_nouns")
+
+
+# --- pin 17: the cluster dialect - either opens one decision item ---
+
+
+def test_pin_17_either_opener_counts_one_decision_item() -> None:
+    verdict = _assert_doctrine(run_decomp(CLUSTER_TEXT, DecompConfig.cued()))
+    assert verdict["exit_code"] == 0
+    assert verdict["found"] == (
+        "1 work item counted from the unresolved choice: Either the "
+        "resolver lands the pinned form or the shim carries the load "
+        "tonight"
+    )
+
+
+# --- pin 18: the partnerless either counts nothing ---
+
+
+def test_pin_18_partnerless_either_counts_no_item() -> None:
+    verdict = _assert_doctrine(
+        run_decomp(PARTNERLESS_EITHER, DecompConfig.cued())
+    )
+    assert verdict["exit_code"] == 0
+    assert verdict["found"] == FOUND_EMPTY
+
+
+# --- pin 19: the bare or never opens a cluster ---
+
+
+def test_pin_19_bare_or_never_opens_a_cluster() -> None:
+    verdict = _assert_doctrine(run_decomp(BARE_OR_JOIN, DecompConfig.cued()))
+    assert verdict["exit_code"] == 0
+    assert verdict["found"] == FOUND_EMPTY
+
+
+# --- pin 20: the hyphenated binaries are naming forms ---
+
+
+def test_pin_20_hyphenated_binaries_are_naming_forms() -> None:
+    verdict = _assert_doctrine(
+        run_decomp(HYPHENATED_BINARY_LANE, DecompConfig.cued())
+    )
+    assert verdict["exit_code"] == 0
+    assert verdict["found"] == FOUND_EMPTY
+
+
+# --- pin 21: the token-list adjacency is excluded ---
+
+
+def test_pin_21_token_list_adjacency_is_excluded() -> None:
+    verdict = _assert_doctrine(run_decomp(TOKEN_LIST_ROW, DecompConfig.cued()))
+    assert verdict["exit_code"] == 0
+    assert verdict["found"] == FOUND_EMPTY
+
+
+# --- pin 22: a claimed numbered line composes, never double-counts ---
+
+
+def test_pin_22_claimed_line_composes_never_double_counts() -> None:
+    verdict = _assert_doctrine(
+        run_decomp(NUMBERED_CHOICE_LINE, DecompConfig.cued())
+    )
+    assert verdict["exit_code"] == 0
+    assert verdict["found"] == (
+        "1 work item counted from numbered lines: Either land the "
+        "change or defer it, the tests whole"
+    )
+
+
+# --- pin 23: the cluster dialect is cue-gated ---
+
+
+def test_pin_23_the_cluster_dialect_is_cue_gated() -> None:
+    verdict = _assert_doctrine(run_decomp(CLUSTER_TEXT, DecompConfig.plain()))
+    assert verdict["exit_code"] == 0
+    assert verdict["found"] == FOUND_EMPTY
+
+
+# --- pin 24: the offload lexicon's second entry fires the purity veto ---
+
+
+def test_pin_24_offload_entry_two_fires_the_purity_veto() -> None:
+    verdict = _assert_doctrine(
+        run_decomp(OFFLOAD_ENTRY_TWO, DecompConfig.cued())
+    )
+    assert verdict["exit_code"] == 1
+    assert verdict["ok"] is False
+    assert verdict["expected"] == EXPECTED_PURITY
+    assert verdict["found"] == (
+        '1 work item counted from the unresolved choice: Either the '
+        'seat banks the cache or the ledger drains first; the offload '
+        'phrase "the choice is yours" names the state unresolved'
+    )
+    assert verdict["next_action"] == NEXT_ACTION_CLASS_SPLIT
+
+
+# --- pin 25: the banked-default family demotes the fork ---
+
+
+def test_pin_25_banked_defaults_demote_the_fork() -> None:
+    verdict = _assert_doctrine(run_decomp(PRICED_FORKS, DecompConfig.cued()))
+    assert verdict["exit_code"] == 0
+    assert verdict["found"] == (
+        "0 work items counted (the choice resolved in text: banked "
+        "with defaults)"
+    )
+
+
+# --- pin 26: the DEFAULT form demotes the fork ---
+
+
+def test_pin_26_the_default_form_demotes_the_fork() -> None:
+    verdict = _assert_doctrine(
+        run_decomp(RESOLVED_BY_DEFAULT, DecompConfig.cued())
+    )
+    assert verdict["exit_code"] == 0
+    assert verdict["found"] == (
+        "0 work items counted (the choice resolved in text: DEFAULT)"
+    )
+
+
+# --- pin 27: the granted-choice family demotes the fork ---
+
+
+def test_pin_27_the_granted_choice_demotes_the_fork() -> None:
+    verdict = _assert_doctrine(
+        run_decomp(GRANTED_CHOICE, DecompConfig.cued())
+    )
+    assert verdict["exit_code"] == 0
+    assert verdict["found"] == (
+        "0 work items counted (the choice resolved in text: your "
+        "call, both lawful)"
+    )
+
+
+# --- pin 28: the negated-decide class passes - the bare phrase never fires ---
+
+
+def test_pin_28_the_negated_decide_class_passes() -> None:
+    verdict = _assert_doctrine(run_decomp(NEGATED_DECIDE, DecompConfig.cued()))
+    assert verdict["exit_code"] == 0
+    assert verdict["found"] == FOUND_EMPTY
+
+
+# --- pin 29: the offloaded fork plus action language refuses ---
+
+
+def test_pin_29_the_offloaded_fork_plus_action_refuses() -> None:
+    verdict = _assert_doctrine(run_decomp(OFFLOADED_FORK, DecompConfig.cued()))
+    assert verdict["exit_code"] == 1
+    assert verdict["ok"] is False
+    assert verdict["expected"] == EXPECTED_PURITY
+    assert verdict["found"] == (
+        '1 work item counted from the unresolved choice: Either the '
+        'field serves a truthful value for bridge outputs or it is '
+        'absent from the bridge output shape; the offload phrase '
+        '"your design choice" names the state unresolved'
+    )
+    assert verdict["next_action"] == NEXT_ACTION_CLASS_SPLIT
+
+
+# --- pin 30: the pure decision dispatch passes (advice sought) ---
+
+
+def test_pin_30_the_pure_decision_dispatch_passes() -> None:
+    verdict = _assert_doctrine(run_decomp(PURE_DECISION, DecompConfig.cued()))
+    assert verdict["exit_code"] == 0
+    assert verdict["found"] == FOUND_EMPTY
+
+
+# --- pin 31: the mixed mark alone never fires (the measured inversion) ---
+
+
+def test_pin_31_the_mixed_mark_alone_never_fires() -> None:
+    verdict = _assert_doctrine(run_decomp(MIXED_MARK_ONLY, DecompConfig.cued()))
+    assert verdict["exit_code"] == 0
+    assert verdict["found"] == FOUND_EMPTY
+
+
+# --- pin 32: the pre-adjudicated style passes (the NO-OR form) ---
+
+
+def test_pin_32_the_pre_adjudicated_style_passes() -> None:
+    verdict = _assert_doctrine(
+        run_decomp(PRE_ADJUDICATED_SPEC, DecompConfig.cued())
+    )
+    assert verdict["exit_code"] == 0
+    assert verdict["found"] == FOUND_EMPTY
+
+
+# --- pin 33: the nominalized-default style passes ---
+
+
+def test_pin_33_the_nominalized_default_style_passes() -> None:
+    verdict = _assert_doctrine(
+        run_decomp(NOMINALIZED_DEFAULT, DecompConfig.cued())
+    )
+    assert verdict["exit_code"] == 0
+    assert verdict["found"] == FOUND_EMPTY
+
+
+# --- pin 34: the advisory density rides the verdict body ---
+
+
+def test_pin_34_the_advisory_density_rides_the_verdict() -> None:
+    verdict = _assert_doctrine(run_decomp(MIXED_MARK_ONLY, DecompConfig.cued()))
+    advisory = verdict["advisory"]
+    assert isinstance(advisory, dict)
+    for key in ADVISORY_KEYS:
+        assert key in advisory, f"the advisory report must carry {key!r}"
+        assert isinstance(advisory[key], int)
+        assert advisory[key] >= 0
+
+
+# --- pin 35: the prompt lane measures, never refuses ---
+
+
+def test_pin_35_the_prompt_lane_measures_never_refuses() -> None:
+    verdict = _assert_doctrine(
+        run_decomp(OFFLOADED_FORK, DecompConfig.cued(), lane="prompt")
+    )
+    assert verdict["exit_code"] == 0
+    assert verdict["lane"] == "prompt"
+    assert verdict["next_action"] == NEXT_ACTION_PROMPT_LANE
+
+
+# --- pin 36: the determinism law holds for the new dialect ---
+
+
+def test_pin_36_same_inputs_same_verdict_with_the_cluster() -> None:
+    first = run_decomp(CLUSTER_TEXT, DecompConfig.cued())
+    second = run_decomp(CLUSTER_TEXT, DecompConfig.cued())
+    assert first == second
+
+
+# --- pin 37: the advisory report is lane-indexed ---
+
+
+def test_pin_37_the_advisory_report_is_lane_indexed() -> None:
+    verdict = _assert_doctrine(
+        run_decomp(MIXED_MARK_ONLY, DecompConfig.cued(), lane="prompt")
+    )
+    advisory = verdict["advisory"]
+    assert isinstance(advisory, dict)
+    for key in ADVISORY_KEYS:
+        assert key in advisory, f"the advisory report must carry {key!r}"
+        assert isinstance(advisory[key], int)
+        assert advisory[key] >= 0

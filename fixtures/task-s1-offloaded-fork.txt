@@ -1,0 +1,1 @@
+Either the field serves a truthful value for bridge outputs or it is absent from the bridge output shape (your design choice, named in the report). Land the bridge output change with its tests this sitting.

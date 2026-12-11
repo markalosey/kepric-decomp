@@ -1,0 +1,48 @@
+<!-- regen: uv run python scripts/generation/kumi_views.py -->
+# Packet Report — discovery/ledger-mine
+
+**Route:** kepric-decomp-release (executing) | **Events:** 2 | **Reports:** 1
+
+## The packet's chain (ledger order)
+
+| # | Op | Actor | Timestamp |
+|---|---|---|---|
+| 1 | dispatch | shinko | 2026-12-10T19:33:45Z |
+| 2 | report | tansa | 2026-12-10T19:45:29Z |
+## Reported by tansa — 2026-12-10T19:45:29Z
+
+# TANSA — THE LEDGER DEEP-MINE (packet `discovery/ledger-mine`, 2026-12-10)
+
+Read-only held throughout: file reads only — zero writes, zero creates. [Filed by the convenor from the member's verbatim return — shinko]
+
+**Instruments:** TREE = /Users/marklosey/projects/kepric/kepric-decomp/.plans/state/friction-ledger.jsonl (36 lines = 22 friction entries + 14 triage lines; the only instrument carrying verbatim fields). MAIN = /Users/marklosey/.local/share/opencode/tool-output/tool_26164c390001c7O930RYF8htcq (hikari's main ledger pull: 698 rendered entries; 646 FR-MEM + 52 FR-CL). TWIN = .../tool_26164c38f001ML9Y1VhT03qZGN (the worktree twin: 662 entries). kepric-input: measured EMPTY (0 entries), named.
+
+## §1 THE TWIN-DEDUPE
+
+The twin is main's line-identical prefix through entry 662; MAIN's 36-entry delta is the post-fork block FR-MEM-0574..0609. Dedupe by handle ⇒ one corpus = MAIN's 698-entry rendering. **36 same-handle collision pairs** (4 fork-collision pairs — 0062/0063, 0133/0134 — plus 32 same-file both-kept doubles); unique handles ≈ 662. The class is self-recorded: FR-MEM-0553 ("the intra-ledger duplicate handles, found at tansa's census"), FR-MEM-0008, FR-MEM-0532; disposition "duplicates-stand-as-history" (the CONTINUATION render's 0133 → by-design).
+
+## §2 THE DISPATCH-SHAPE CENSUS — 185 entries whose surface names a dispatch/prompt/composition/delegation text (178 MAIN + 7 TREE)
+
+- **A. "The task/delegation channel" — the named family (11):** 0036, 0037, 0040, 0044, **0047 [FAT] "three subjects bundled"**, **0049 [FAT] "the 18-item ruling bundled"**, **0051 [FAT]**, **0066 [FAT] "the sizing gate passed what the session could not carry"**, 0069, 0075, 0338.
+- **B. Delegation/dispatch-protocol texts (9):** 0001, 0011, 0016 ("delegation scoping vs the micro-packet rule"), 0018, 0019 ("the envelope arithmetic error"), 0020, FR-CL-0004, FR-CL-0006, 0032.
+- **C. Task-dispatch instructions/premises (40):** the instruction-shape spine — 0052 "the first-action tool instruction", 0118 "the first-action reflect instruction", 0083 ("a WRITER, not a searcher"), 0116, 0132, 0186a, 0188b "the unexecutable-instruction class", 0192, 0228, 0252b/0253b ("you carry the write op"), 0257, **0269 [FAT] "the three-member bundled execution list vs the ask's true size"**, **0356 "the open-set prompt with a wrong exemplar"** (the purest choice-offloading phrase), the deliverable-landing septet 0357/0358/0360/0361/0362/0377/0378, 0365, 0369, 0372, 0142, 0363, 0500, 0512, 0531a, 0537, 0544, 0565, 0570, 0581, 0585/0586, 0596, 0597 ("the founding directive's letter"), 0598.
+- **D. Dispatch-template/stage-setting — the dispatch-target-gap family (17):** 0171 (the staged dispatch-target-gap mode), 0207, 0209 ("the prompt-shape class FR-MEM-0171 was born from"), 0202b ("the dispatches' unnamed store instructions"), 0212, 0215 ("the tree-unqualified dispatch path"), 0255 ("the lane named, the tree not"), 0262 ("the discipline named, the literal --store path not"), 0421a/0422, 0432b, 0454b ("the store's identity absent from the task prompt"), 0521 ("the convenor's dispatch ceremony"), 0601, 0603/0604, 0606.
+- **E. Dispatch text/clause/premise citations (55):** 0091, 0128, 0135/0138, the exposure-b quartet 0218/0219/0223/0224 ("the exact-task fence + the survey clause"), 0233, 0236, the brief-input trio 0256/0259/0260, 0286, 0296, 0301/0302, 0310, 0349, 0367, 0383, 0387/0390/0398/0402, 0391, 0392, 0394, 0395, 0399, 0400, 0410, 0413/0414/0415, 0428, 0429, 0426b, 0431 ("the HONEST-COUNT FORM"), 0435, 0437, 0438, 0439, 0444a/0444b, 0446/0455, 0454a, 0470, 0483, 0525, 0540a, 0545, 0582, 0599.
+- **F. Composition at the coordinator seat (6):** 0217, 0468, 0556, 0558, 0566/0567.
+- **G. The dispatch/return channel — the silent-stall surfaces (35).** **P. The parallel-batch composition (5):** 0054, 0143 ("four concurrent add-ruling calls raced; three rulings silently lost despite OK read-backs"), 0417, 0536a, 0584.
+- **H. THIS TREE's seven clues with full verbatim fields:** 0003 (the ask-wording steer: "the members-return/shinko-records convention lived in the loop's rhythm, not in any prompt's bytes"), 0009 (the return-before-deliverable shape), 0011 (the parallel batch), 0014 (the fattest dispatch of the release arc: "TWO empty returns... the corpus act stalled whole across two sessions"), 0015 (the threshold data: 3-4 heavy texts per sitting), 0021 (the hidden enumeration), 0022 (the type specimen).
+
+## §3 THE LABELED-FAT CLASS ROSTERS
+
+**FAT CLASS 1 — the multi-subject bundle (8 members + 2 adjacent):** 0047 (three subjects bundled), 0049 (the 18-item ruling bundled — "The dispatch's SIZE and AMBIGUITY are the correlates... 'the brief is the spec' delegating spec-to-code translation to the execution seat — out of grammar for a mechanical seat... The empty return is the seat's failure shape under that load"), 0051, 0066 (the gate green, the session broken), 0269 (the bundle stalled the ask), 0498 (the ten-op final band over the ≤8 dispatch law), 0014 (the corpus act stalled whole across two sessions), 0022 (the type specimen — class-mixing fat invisible to the grammar). Adjacent: 0016 (the micro-packet rule violated), 0112 (content-bearing prompts with nested fences and heredocs).
+
+**FAT CLASS 2 — the silent-stall family (the dispatch-session death class):** the numbered instance series — 1st 0107 ("composition-from-spec dies, zero fragments"), 2nd 0131 (the class RECORD: "completed + empty + zero trace"), 3rd cited-only, 4th 0150, 5th 0160 ("a severe cluster: three instances in one lane within the hour"), 6th 0172 ("the ~800-word fat prompt" — the fat-prompt death), 7th 0173 (the COUNTER-DATUM: "the LAWFUL ~150-word explicit-pin form, the dispatch-size law held" — size is not the only correlate). Cause/correction core: 0179a/b, **0180 ("the coordinator's dispatch-shape cause named per the collaborator's ruling")**, **0181 ("the stall is the one-shot composition of the whole artifact (the ~6-minute thought), never the reads")**, 0182 ("not truncation but generative re-typing; the channel is an LLM context, not a byte pipe"). Later recurrences (14): 0187b (confabulated-complete), 0195b (double-empty dead-session), 0210, 0238 ("the brief's §1-§4 lost at the persistence boundary"), 0407a/0408, 0524 (the SSE return death at a partially-landed state — lawful-sized, the transport class), 0531a, 0543b, 0573, 0576 (the system crash class), 0587 (the pure form: empty-return-with-completed), 0589, 0596. Control datum: 0607 (the empty-return class striking independent of dispatch composition). Corruption subclasses: 0608/0609. Precursors: 0061, 0063a, 0069/0075, 0059. **29 entries carry the silent-stall mode in MAIN (grep-verified).** The cures the family purchased: THE EXACT-TASK LAW (amendment 4), THE PIECEWISE PROTOCOL, THE APPLY BYPASS (amendment 5) — the cost→law arc.
+
+## §4 THE VOCABULARY (choice-marking/branching in the verbatim fields)
+
+- **"the ask"** — the family's unit of dispatch instruction. **The implicit-convention gap:** "the convention lived in the loop's rhythm, not in any prompt's bytes" (0003); "the seat treated the reads as the deliverable, or the harness truncated the turn" (0009 — the honest disjunctive); "Experiment over doc-trust" (0021). **The batch license:** "make all of the independent calls in the same block" applied to store writes → three OK-returned writes ABSENT → "strictly sequentially" (0011). **The decomposition liturgy:** "one-sized sittings... each a single primary act at a fresh session"; "the split: c1 (3 texts) + c2 (4) + c3 (3)" (0014/0015); "the dispatch should have been staged... three one-sized dispatches" (0022).
+- **From hikari's surfaces:** "the open-set prompt with a wrong exemplar" (0356 — the purest choice-offloading phrase); "the perception-ask placement" (0051); "the first-action tool instruction" (0052); "the unexecutable-instruction class" (0188b); target ambiguity — "the lane named, the tree not" (0255), "the discipline named, the literal --store path not" (0262), "the store's identity absent from the task prompt" (0454b); fat words — "bundled" (×3), "the ask's true size", "the ~800-word fat prompt", "the LAWFUL ~150-word explicit-pin form", "the one-shot composition of the whole artifact", "the fattest dispatch", "obese"/"an entire project in a single dispatch"/"class-mixing fat"; fence/boundary words — "the exact-task fence", "the red-list fence", "the 7-file fence", "the dispatch boundary".
+
+## §5 THE READ-BACK
+
+TREE 22 entries (grep-recounted ✓); MAIN 698 (header + line arithmetic ✓); TWIN 662, sampled zones line-identical, delta 36 = MAIN L666–701 ✓; silent-stall mode 29 grep-verified ✓; bundled ×3 ✓; task/delegation channel 11 ✓; collision samples double-line ✓; vocabulary greps ✓. **The corpus's one-line shape:** the family's ledger is dispatch-shaped to the bone — 185 of 727 mined entries name a dispatch, prompt, composition, or delegation text as the friction's surface; the two fat classes account for the labeled damage — session deaths, empty returns, lost briefs, silent write-loss, and two measured gate blind spots — and the ledger's own vocabulary names the cure every time: one ask, one session, one dispatch.

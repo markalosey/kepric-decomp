@@ -30,6 +30,7 @@ Provenance:
 """
 
 import dataclasses
+import re
 
 from .configure import DecompConfig
 from .measure import measure
@@ -39,6 +40,59 @@ _NEXT_ACTION_PROMPT = (
     "proceed with the dispatch (the prompt tier measures; a veto is "
     "the consumer's policy)"
 )
+_EXPECTED_PURITY = (
+    "one kind per dispatch: a decision dispatch or an action "
+    "dispatch (an offloaded choice is a decision dispatch's work "
+    "inside an action dispatch - the purity law)"
+)
+_NEXT_ACTION_CLASS_SPLIT = (
+    "decompose into the decision dispatch (route the choice to the "
+    "ruling party, one ruling sought) and the action dispatches "
+    "(one sized ask each)"
+)
+
+_IMPERATIVE_INITIAL = (
+    "read",
+    "apply",
+    "file",
+    "return",
+    "fire",
+    "compose",
+    "recommend",
+)
+_CHOICE_VERBS = (
+    "decide", "decides", "decided", "deciding",
+    "choose", "chooses", "chose", "chosen", "choosing",
+    "evaluate", "evaluates", "evaluated", "evaluating",
+    "recommend", "recommends", "recommended", "recommending",
+)
+_DECISION_NOUNS = (
+    "candidate", "candidates", "decision", "decisions",
+    "default", "defaults", "option", "options",
+    "verdict", "verdicts", "ruling", "rulings",
+)
+_SENTENCE_LEAD = re.compile(r"(?:^|[.!?]\s+|\n)([a-z]+)")
+_WORD = re.compile(r"[a-z]+")
+
+
+def _advisory(text: str) -> dict[str, int]:
+    """The three-class choice-language density — advisory, never
+    items, never vetoes (Q-release-verbs' ruling: the signal
+    separates lanes and styles, never fat from thin)."""
+    lowered = text.lower()
+    leads = _SENTENCE_LEAD.findall(lowered)
+    words = _WORD.findall(lowered)
+    return {
+        "imperative_initial": sum(
+            1 for lead in leads if lead in _IMPERATIVE_INITIAL
+        ),
+        "choice_verbs": sum(
+            1 for word in words if word in _CHOICE_VERBS
+        ),
+        "decision_nouns": sum(
+            1 for word in words if word in _DECISION_NOUNS
+        ),
+    }
 
 
 def resolve(
@@ -78,6 +132,7 @@ def run_decomp(
         f"(the policy ceiling, max_p={resolved.max_p})"
     )
     found = inventory.render()
+    advisory = _advisory(text)
     if resolved.lane == "prompt":
         return {
             "expected": expected,
@@ -86,6 +141,17 @@ def run_decomp(
             "exit_code": 0,
             "ok": True,
             "lane": "prompt",
+            "advisory": advisory,
+        }
+    if inventory.offload:
+        return {
+            "expected": _EXPECTED_PURITY,
+            "found": found,
+            "next_action": _NEXT_ACTION_CLASS_SPLIT,
+            "exit_code": 1,
+            "ok": False,
+            "lane": "task",
+            "advisory": advisory,
         }
     if inventory.count > resolved.max_p:
         return {
@@ -99,6 +165,7 @@ def run_decomp(
             "exit_code": 1,
             "ok": False,
             "lane": "task",
+            "advisory": advisory,
         }
     return {
         "expected": expected,
@@ -107,4 +174,5 @@ def run_decomp(
         "exit_code": 0,
         "ok": True,
         "lane": "task",
+        "advisory": advisory,
     }

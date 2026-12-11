@@ -46,6 +46,25 @@ _HEADERS = re.compile(
 _INLINE = re.compile(r"\((\d+)\)\s*(.+?)\s*(?=\(\d+\)|$)", re.MULTILINE)
 _APPLY_ALL = re.compile(r"apply all (\w+) items", re.IGNORECASE)
 _STARTING_WITH = re.compile(r"starting with (.+)", re.IGNORECASE)
+_EITHER = re.compile(r"\beither\b", re.IGNORECASE)
+_OR_PARTNER = re.compile(r"\bor\b", re.IGNORECASE)
+_CHOICE_STOP = re.compile(r"[.;:(!?\n]")
+_SENTENCE_END = re.compile(r"[.!?](?:\s|$)|\n")
+
+_OFFLOAD_PHRASES = (
+    "your design choice",
+    "the choice is yours",
+)
+
+_RESOLUTION_MARKERS = (
+    ("banked with defaults", "banked with defaults"),
+    ("DEFAULT:", "DEFAULT"),
+    ("your call, both lawful", "your call, both lawful"),
+    ("NO decisions are yours", "NO decisions are yours"),
+    ("you decide nothing", "you decide nothing"),
+    ("never decided at your seat", "never decided at your seat"),
+    ("whichever", "whichever"),
+)
 
 _WORD_NUMBERS = {
     "two": 2,
@@ -72,26 +91,45 @@ _WORD_NUMBERS = {
 
 @dataclass(frozen=True)
 class Inventory:
-    """Inventory carries a measurement — the count and its dialects."""
+    """Inventory carries a measurement — the count, its dialects,
+    and the choice state the resolution rule determined."""
 
     count: int
     dialects: tuple[tuple[str, tuple[str, ...]], ...]
+    offload: tuple[str, ...] = ()
+    resolved: str | None = None
 
     def render(self) -> str:
         """Render the inventory as the found line — the count, the
         dialects that produced it, the true items cited verbatim and
-        "; "-joined; the citation arm omitted when no items are
-        named (a declaration that names none cites nothing — no
-        dangling colon); the empty inventory names no dialects."""
+        "; "-joined; the singular at one; the demoted choice named
+        as resolved in text; the offload phrases named as the
+        unresolved state's witnesses; the empty inventory names no
+        dialects."""
         if not self.dialects:
+            if self.resolved is not None:
+                return (
+                    "0 work items counted (the choice resolved in "
+                    f"text: {self.resolved})"
+                )
             return "0 work items counted (no list dialects counted)"
+        unit = "work item" if self.count == 1 else "work items"
         names = " and ".join(name for name, _ in self.dialects)
         items = "; ".join(
             item for _, parts in self.dialects for item in parts
         )
         if not items:
-            return f"{self.count} work items counted from {names}"
-        return f"{self.count} work items counted from {names}: {items}"
+            base = f"{self.count} {unit} counted from {names}"
+        else:
+            base = f"{self.count} {unit} counted from {names}: {items}"
+        for phrase in self.offload:
+            base += (
+                f'; the offload phrase "{phrase}" names the state '
+                "unresolved"
+            )
+        if self.resolved is not None:
+            base += f"; the choice resolved in text: {self.resolved}"
+        return base
 
 
 def _convert_word(token: str) -> int:
@@ -122,34 +160,139 @@ def _collect_named_items(text: str) -> tuple[str, ...]:
     return tuple(named)
 
 
+def _valid_or(text: str, start: int, end: int) -> bool:
+    """True when the or token is a live fork token — never the
+    hyphenated binaries (fetch-or-file) and never the slash-adjacent
+    token lists (the census's measured exclusion classes)."""
+    head = text[:start].rstrip()
+    tail = text[end:].lstrip()
+    before = text[start - 1] if start else ""
+    after = text[end] if end < len(text) else ""
+    if head.endswith("/") or tail.startswith("/"):
+        return False
+    return before != "-" and after != "-"
+
+
+def _has_partner(cluster: str) -> bool:
+    """True when the cluster carries a live or-partner."""
+    return any(
+        _valid_or(cluster, match.start(), match.end())
+        for match in _OR_PARTNER.finditer(cluster)
+    )
+
+
+def _sentence_of(text: str, start: int) -> str:
+    """The sentence from the anchor to its terminal — the state
+    determination's scope."""
+    stop = _SENTENCE_END.search(text, start + 1)
+    return text[start : stop.start() if stop is not None else len(text)]
+
+
+def _sentence_start(text: str, position: int) -> int:
+    """The sentence's first character at or before position."""
+    index = position
+    while index > 0 and text[index - 1] not in ".!?\n":
+        index -= 1
+    return index
+
+
+def _state_of(sentence: str) -> tuple[str, str]:
+    """Determine the fork's state within its sentence — the offload
+    phrase marks unresolved, the resolution marker marks resolved,
+    no marker prices the fork (never a fire)."""
+    for phrase in _OFFLOAD_PHRASES:
+        if phrase in sentence:
+            return phrase, ""
+    for marker, name in _RESOLUTION_MARKERS:
+        if marker in sentence:
+            return "", name
+    return "", ""
+
+
+def _find_forks(
+    text: str, claimed: tuple[tuple[int, int], ...]
+) -> tuple[tuple[bool, str, str, str], ...]:
+    """Find the forks — the either-anchored clusters (choice items
+    when unresolved, one item per cluster) and the bare-or joins
+    (witnesses for the state determination, never items); the
+    claimed spans excluded; each fork carries (is_item, cluster,
+    offload_phrase, resolution_name)."""
+    forks: list[tuple[bool, str, str, str]] = []
+    for anchor in _EITHER.finditer(text):
+        start = anchor.start()
+        if any(a <= start < b for a, b in claimed):
+            continue
+        stop = _CHOICE_STOP.search(text, start + 1)
+        end = stop.start() if stop is not None else len(text)
+        cluster = text[start:end].rstrip(".;:!?").strip()
+        if not _has_partner(cluster):
+            continue
+        sentence = _sentence_of(text, start)
+        offload, resolution = _state_of(sentence)
+        forks.append((not resolution, cluster, offload, resolution))
+    for match in _OR_PARTNER.finditer(text):
+        start = match.start()
+        if any(a <= start < b for a, b in claimed):
+            continue
+        if not _valid_or(text, match.start(), match.end()):
+            continue
+        sent_start = _sentence_start(text, start)
+        sentence = _sentence_of(text, sent_start)
+        if _EITHER.search(sentence):
+            continue
+        offload, resolution = _state_of(sentence)
+        forks.append((False, sentence.strip(), offload, resolution))
+    return tuple(forks)
+
+
 def measure(text: str, config: DecompConfig) -> Inventory:
     """Measure the text's work items — the dialects recognized as
     lists, the cue-gated pair counted only under the dispatch cues,
-    the apply-all declaration flooring the count at its named N."""
+    the apply-all declaration flooring the count at its named N;
+    the unresolved choices counted under the cues, the resolution
+    rule demoting the resolved forks and naming the offloads."""
     dialects: list[tuple[str, tuple[str, ...]]] = []
     total = 0
+    claimed: list[tuple[int, int]] = []
 
-    numbered = tuple(match.group(1) for match in _NUMBERED.finditer(text))
+    numbered_matches = tuple(_NUMBERED.finditer(text))
+    claimed.extend(match.span() for match in numbered_matches)
+    numbered = tuple(match.group(1) for match in numbered_matches)
     if numbered:
         dialects.append(("numbered lines", numbered))
         total += len(numbered)
 
+    header_matches = tuple(_HEADERS.finditer(text))
+    claimed.extend(match.span() for match in header_matches)
     headers = tuple(
         (match.group(1).strip() or match.group(0).strip())
-        for match in _HEADERS.finditer(text)
+        for match in header_matches
     )
     if headers:
         dialects.append(("patch/task/leg headers", headers))
         total += len(headers)
 
     floor = 0
+    offload: tuple[str, ...] = ()
+    resolved: str | None = None
     if config.dispatch_cues:
-        inline = tuple(match.group(2) for match in _INLINE.finditer(text))
+        inline_matches = tuple(_INLINE.finditer(text))
+        claimed.extend(match.span() for match in inline_matches)
+        inline = tuple(match.group(2) for match in inline_matches)
         if inline:
             dialects.append(("inline markers", inline))
             total += len(inline)
         for match in _APPLY_ALL.finditer(text):
             floor = max(floor, _convert_word(match.group(1)))
+        forks = _find_forks(text, tuple(claimed))
+        choices = tuple(fork[1] for fork in forks if fork[0])
+        if choices:
+            dialects.append(("the unresolved choice", choices))
+            total += len(choices)
+        offload = tuple(fork[2] for fork in forks if fork[2])
+        resolutions = [fork[3] for fork in forks if fork[3]]
+        if resolutions:
+            resolved = resolutions[0]
 
     if floor > 0:
         named: tuple[str, ...] = (
@@ -158,4 +301,9 @@ def measure(text: str, config: DecompConfig) -> Inventory:
         dialects.append(("the apply-all declaration", named))
     if floor > total:
         total = floor
-    return Inventory(count=total, dialects=tuple(dialects))
+    return Inventory(
+        count=total,
+        dialects=tuple(dialects),
+        offload=offload,
+        resolved=resolved,
+    )
