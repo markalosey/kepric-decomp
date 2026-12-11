@@ -6,7 +6,7 @@ Purpose:
     verdict), and check_effort (the store-aware check) — one verdict
     shape at both entry points, the four consumed fields (expected /
     found / next_action / exit_code) plus the lane field (task |
-    prompt).
+    prompt) and the advisory report (the choice-language density).
 
 Refuses when:
     Nothing here refuses — this module binds the seam; the refusing
@@ -29,6 +29,10 @@ Provenance:
     effort kepric-decomp-release, 2026-12-03 — the
     version bump 0.1.0 → 0.1.1 (amendment 83's
     release shape, the metadata cure's carrier).
+    shinko (convenor), the signal-arc release, 2026-12-11 — the
+    version bump 0.1.1 → 0.2.0 (the signal arc whole: the cluster
+    dialect, the two lexicons, the purity veto, the advisory
+    report — amendment 106's build, the four rulings' carrier).
 """
 
 from .check import check_effort
@@ -38,4 +42,4 @@ from .judge import run_decomp
 __all__ = ["DecompConfig", "check_effort", "run_decomp"]
 
 # The ONE dynamic version source — never hand-synced anywhere else.
-__version__ = "0.1.1"
+__version__ = "0.2.0"

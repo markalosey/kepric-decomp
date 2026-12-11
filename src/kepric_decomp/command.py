@@ -26,6 +26,9 @@ Provenance:
     jikko (execute), packet engine/build, 2026-12-02 — the
     DoctrineArgumentParser form per the engine contract; the
     console-script entry point lands at repack, never this act.
+    shinko (convenor), the release-fixes act, 2026-12-11 — the
+    --version flag authored and the --cues help taught the purity
+    arm (the docs census's CLI debt, FR-MEM-0030).
 """
 
 import argparse
@@ -34,6 +37,7 @@ import sys
 from collections.abc import Sequence
 from typing import NoReturn
 
+from . import __version__
 from .check import check_effort
 from .configure import DecompConfig
 from .judge import run_decomp
@@ -78,12 +82,21 @@ def _build_parser() -> DoctrineArgumentParser:
     parser.add_argument(
         "--cues",
         action="store_true",
-        help="count the cue-gated dialects (the dispatch preset)",
+        help=(
+            "count the cue-gated dialects and arm the purity refusal "
+            "(the dispatch preset)"
+        ),
     )
     parser.add_argument(
         "--lane",
         choices=["task", "prompt"],
         help="the verdict's lane (task refuses; prompt measures)",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"{parser.prog} {__version__}",
+        help="print the version and exit",
     )
     return parser
 

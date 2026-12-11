@@ -1,8 +1,8 @@
 """The golden battery — the release's first artifact, the engine's spec.
 
 Purpose:
-    Pin the ten live measured behaviors — census §7 candidates 1, 2, 3, 4,
-    7, 8, 9, 10, 11, 12 (candidates 5-6 died with the LLM lane per
+    Pin the live measured behaviors — the ten census §7 pins (candidates
+    1, 2, 3, 4, 7, 8, 9, 10, 11, 12; 5-6 died with the LLM lane per
     Q-determinism; candidate 13 is consumer-tier) — as inline
     expected-output literals against the not-yet-born seam, so the engine
     is authored TO this battery: run_decomp(text, config, **overrides) and
@@ -46,6 +46,11 @@ Provenance:
     amendment-43 pattern): the dangling-colon edge the blind walk
     caught at ASK 4f (dist/walk-log.txt:101), the empty citation
     arm's omission pinned verbatim.
+    shinko (convenor), packet battery/signals, 2026-12-11 — pins
+    17-37, the signal battery: the four rulings of 2026-12-11 as
+    behaviors (the cluster dialect, the two lexicons, the purity
+    veto, the advisory fields), authored RED by the exact-task
+    apply, greened by the engine build (amendment 106).
 """
 
 import dataclasses

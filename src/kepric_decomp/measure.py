@@ -9,6 +9,11 @@ Purpose:
     count at its named N (a measured declaration, never a padded
     statement); prose with no list dialect grounds to the empty
     inventory (semicolon clauses are prose, never shards).
+    Under the cues, the unresolved choice counts: an either-or
+    cluster with its partner in the same sentence, one decision
+    item per cluster, the five measured exclusions honored; the
+    resolution rule demotes forks resolved in text and the render
+    names the offload phrases as the unresolved witnesses.
 
 Refuses when:
     Nothing — a pure measurer; the empty inventory is a measurement,
@@ -31,6 +36,11 @@ Provenance:
     citation arm omitted when the declaration names no items
     (amendment 76's sitting 1: the dangling-colon edge the blind
     walk caught at ASK 4f, dist/walk-log.txt).
+    shinko (convenor), the signal-arc release, 2026-12-11 — the
+    choice dialects per the four rulings of 2026-12-11: the
+    unresolved-choice cluster (either opens, one item per cluster,
+    the five measured exclusions), the two state lexicons, the
+    resolution rule, and the render's singular + offload note.
 """
 
 import re

@@ -1,12 +1,12 @@
 {
   "corpus": {
     "name": "the kepric-decomp public fixtures corpus",
-    "n": 24,
-    "shape": "3 task-tier texts + 21 prompt-tier texts",
-    "status": "frozen 2026-12-02 — the register-balance judgment delivered green at reports/fixtures/judgment.md (hyoka, packet fixtures/judgment: the balance holds, the five corrections applied); the manifest the ruled spec from here — post-freeze edits ride rulings, never hands; re-opened by ruling once, 2026-12-02: Q-release-identity's generic rename (jikko, packet identity/rename) — the six cue-preset rows' preset value renamed to cued, their commands' cue flag renamed to --cues",
+    "n": 30,
+    "shape": "9 task-tier texts (3 density + 6 signal) + 21 prompt-tier texts",
+    "status": "frozen 2026-12-02 — the register-balance judgment delivered green at reports/fixtures/judgment.md (hyoka, packet fixtures/judgment: the balance holds, the five corrections applied); the manifest the ruled spec from here — post-freeze edits ride rulings, never hands; re-opened by ruling twice: 2026-12-02 Q-release-identity's generic rename (jikko, packet identity/rename) — the six cue-preset rows' preset value renamed to cued, their commands' cue flag renamed to --cues; 2026-12-11 the 0.2.0 signal ruling (shinko, packet battery/signals) — the six s-rows added under Q-release-disjunction's resolution-state signal (the purity law's must-fire and must-not-fire classes), their expectations frozen with the battery's pins 17-37",
     "provenance": "authored at-tree for v0.1.0 under dialect-preserving abstraction: the measured envelope (the count pairs, never the rounded shares) the instrument, the anatomy classes named per row, never the private corpus's content; the texture is a named approximation — measured at the marginals, the within-band shapes (lengths, dialect frequencies, register texture) are authored, the record's own resolution limit; the prose register is the authors' own working style, published by informed choice; the corpus teaches density shape and dialect anatomy, never 'real dispatches look like this'",
     "semantics": "each row carries both labels: 'band' names the measured marginal class the text's anatomy abstracts; 'expected_count' and 'expected_exit_code' name the shipped engine's fired verdict for the authored text; the cure-flips (the retired grammar's false-fat and false-thin classes) are named per row in 'note'",
-    "exit_law": "the task lane refuses fat dispatches doctrine-shaped (exit 1 at a count over max_p=2); the prompt tier measures and never refuses (exit 0 — a veto is the consumer's policy; 'expected_would_bounce' names that policy verdict at a count over the ceiling); exit 2 is the check's own operational failure; no corpus row expects a refusal: the task tier abstracts the measured lattice (zero task-lane vetoes in 1,664 measured fires, n_p>=2 never touched) and the prompt tier never refuses by design",
+    "exit_law": "the task lane refuses doctrine-shaped on two ruled classes (exit 1): a fat dispatch (a count over max_p=2) and, under the cues since 0.2.0, an offloaded choice (the purity law — a live fork plus an offload phrase in its sentence); the prompt tier measures and never refuses (exit 0 — a veto is the consumer's policy; 'expected_would_bounce' names that policy verdict at a count over the ceiling); exit 2 is the check's own operational failure; the 24 density rows expect no refusal (the task tier abstracts the measured lattice: zero task-lane vetoes in 1,664 measured fires, n_p>=2 never touched; the prompt tier never refuses by design); the six signal rows are the exception by design: task-s1 expects the purity refusal (exit 1 — the must-fire class), task-s2 through task-s6 expect silence (the healthy styles, must-not-fire)",
     "discipline": "one producer (dialect-preserving abstraction — generic subjects, the house register's grammar, never the private content), one envelope (the measured count pairs), two verifiers in order (the eleven-class scan, then the local fire — a flipped verdict is a broken transplant); the metadata/text boundary held: identity in the package's own metadata is public-by-design, the same names inside fixture texts are personal content",
     "rotation": "subject-domain rotation across the corpus — eight domains landed (docs, code, infra, web, data, tooling, testing, release-ops); the ruled allocation's own shape: code recurs at 6 and data at 4 (the dense and upper bands' anatomy classes the envelope's own arithmetic — never a rotation failure, the re-domaining rejected at the judgment); no private product direction recoverable in aggregate; the task tier's three texts begin it (docs, code, infra); every later sitting carries the rotation forward",
     "drift_law": "the corpus re-fires at every release (release-scoped, never the CI gate): the manifest's expected verdicts the baseline, deltas graded at the effort record; a stale fixture is a miscalibrated teacher",
@@ -14,7 +14,7 @@
     "words_note": "the rows carry the landed texts' word counts; the within-long placement designed, never measured"
   },
   "allocation": {
-    "shape": "3 task + 21 prompt = 24",
+    "shape": "3 task (density) + 6 task (signal) + 21 prompt = 30",
     "task_tier": {
       "rows": 3,
       "bands": [
@@ -54,7 +54,8 @@
     {"deviation": "the 47-shard row's length is authored (~700 words): the measured extreme-count class and the extreme-length class name different rows — their joint is unpublished", "named_against": "the 2/1,542 top rung and the 3,429-word flagship"},
     {"deviation": "the false-fat cure class carries two specimens (the slash-facet shape and the semicolon-shard shape — the two named measured anatomies); a third named instance (a 508-word prompt at n_p 13, in the flip list) is not carried: its class is the same cure, its count-variance adds no dialect", "named_against": "the flip class (approximately 690 of 802 measured vetoes)"},
     {"deviation": "the prompt-lane one-item rung's dialect is authored (a single numbered line): the measured two-row class's own dialect is unpublished", "named_against": "2/1,542"},
-    {"deviation": "the task-lane fat-signal share is never quoted at 66.8%: the count pair 1,110/1,664 = 66.71% governs (the record's own mis-round — the count-pairs-over-shares law)", "named_against": "1,110/1,664"}
+    {"deviation": "the task-lane fat-signal share is never quoted at 66.8%: the count pair 1,110/1,664 = 66.71% governs (the record's own mis-round — the count-pairs-over-shares law)", "named_against": "1,110/1,664"},
+    {"deviation": "the six signal rows are not density-gallery members: they abstract no measured marginal — they are the purity law's own teaching set (the offloaded fork's verbatim shape and the five healthy resolution states), added at 0.2.0 by ruling; their bands name composition styles, never count classes, and no measured share governs them", "named_against": "the 0.2.0 signal ruling (Q-release-disjunction, 2026-12-11)"}
   ],
   "fixtures": [
     {

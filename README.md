@@ -45,11 +45,12 @@ The gate counts **work items** by recognizing **list dialects** — the forms a 
 | Patch / task / leg headers | `PATCH 3 — the retry fix` · `TASK-7 — the migration` · `LEG 2 — the docs pass` | always |
 | Inline markers | `(1) survey the pins (2) draft the shape (3) record the map` | only under the dispatch cues |
 | The apply-all declaration | `apply all eight items` | only under the cues — the count floors at the named N |
+| The unresolved choice | `either the field serves a truthful value or it is absent (your design choice)` | only under the cues — one valid cluster is one decision item |
 
 - **The ceiling: `max_p=2`.** At most two work items per dispatch. The default is frozen policy, not a tuned threshold — a count over two is a refusal in the task lane. Override it per call (`--max-p`, `max_p=`); the shipped default is the ceiling.
-- **The cues.** Numbered lines and the header dialects count on their own. The inline markers and the apply-all declaration count only when the dispatch cues are on — `--cues` on the command line, `DecompConfig.cued()` in Python. Cues are off by default.
+- **The cues.** Numbered lines and the header dialects count on their own. The inline markers, the apply-all declaration, and the unresolved choice count only when the dispatch cues are on — `--cues` on the command line, `DecompConfig.cued()` in Python. Cues are off by default.
 - **The found line.** A verdict's `Found` line carries evidence, never a bare number: the measured count, the dialects that produced it, and the true items cited verbatim.
-- **The exit law.** `0` — the dispatch passes. `1` — a refusal, always doctrine-shaped: a fat dispatch, a malformed command line, a store in a wrong form. `2` — the check's own operational failure: an unreadable file, an unparseable record. The gate fails loudly, never silently.
+- **The exit law.** `0` — the dispatch passes. `1` — a refusal, always doctrine-shaped: a fat dispatch, an offloaded choice (the purity law, under the cues), a malformed command line, a store in a wrong form. `2` — the check's own operational failure: an unreadable file, an unparseable record. The gate fails loudly, never silently.
 
 ## A refusal, verbatim
 
@@ -73,6 +74,21 @@ Exit: 1
 
 Every refusal carries the same three parts and nothing else — **Expected** (the law the text broke), **Found** (the evidence: the count, the dialects, the items), **Next-action** (the teaching: how the fat text decomposes into one-sized asks).
 
+## The purity law: one kind per dispatch
+
+The ceiling counts **work items**; the purity law counts **kinds**. A dispatch is one kind — a decision dispatch (a ruling sought) or an action dispatch (work to execute) — and the two belong in separate texts. Under the cues, the task lane refuses a text that hands an unresolved choice to its reader: a live fork (an `either … or …` with its partner in the same sentence) plus an offload phrase in that sentence (`your design choice`, `the choice is yours`). The refusal teaches the split:
+
+```
+Expected: one kind per dispatch: a decision dispatch or an action dispatch (an offloaded choice is a decision dispatch's work inside an action dispatch - the purity law)
+Found: 1 work item counted from the unresolved choice: Either the field serves a truthful value for bridge outputs or it is absent from the bridge output shape; the offload phrase "your design choice" names the state unresolved
+Next-action: decompose into the decision dispatch (route the choice to the ruling party, one ruling sought) and the action dispatches (one sized ask each)
+Exit: 1
+```
+
+A choice resolved before the reader arrives passes silent: a fork banked with defaults, a `DEFAULT:` line, a granted choice (`your call, both lawful`), a fence (`NO decisions are yours`), an in-text resolver (`whichever`), a ruled form — the healthy composition styles all share this property, and the corpus refire holds them green. A pure decision dispatch — advice sought (`Recommend …`, `which option serves …`) — passes too: the law refuses the *offloaded* choice, never the asking one.
+
+The **prompt lane never refuses** — and that boundary is deliberate. The choice language real dispatches carry rides prompt-shaped text; the prompt lane's found line names the offload as a measurement (the render's own note), never a veto. The veto governs the task lane. The mixed mark alone never fires: a text dense with decision language passes — what the law catches is the fork left unresolved and handed down.
+
 ## The two lanes
 
 - **Task lane** (the default): the refusing lane. A count over the ceiling is a refusal, exit 1.
@@ -84,7 +100,7 @@ The prompt lane's never-refuse posture is deliberate, not an omission: whether a
 
     from kepric_decomp import DecompConfig, check_effort, run_decomp
 
-- **`run_decomp(text, config=None, **overrides)`** — the density verdict: a mapping carrying `expected`, `found`, `next_action`, `exit_code`, `ok`, `lane`.
+- **`run_decomp(text, config=None, **overrides)`** — the density verdict: a mapping carrying `expected`, `found`, `next_action`, `exit_code`, `ok`, `lane`, and `advisory` — the three-class choice-language density report (`imperative_initial`, `choice_verbs`, `decision_nouns`; lane-indexed, threshold-free, never a veto).
 - **`check_effort(store, task, config=None, **overrides)`** — the store check (below): the same verdict plus `proposals`.
 - **`DecompConfig`** — a frozen dataclass: `plain()` is the bare preset (cues off), `cued()` turns the dispatch cues on; `max_p` is 2, `lane` is `"task"`, and a mutation attempt raises `FrozenInstanceError`.
 
@@ -94,7 +110,8 @@ Precedence is `kwarg > config > preset`; an unknown override raises `TypeError`;
     # {'expected': 'at most 2 work items per dispatch (the policy ceiling, max_p=2)',
     #  'found': '2 work items counted from numbered lines: add the login page; wire the form',
     #  'next_action': 'proceed with the dispatch (one sized ask)',
-    #  'exit_code': 0, 'ok': True, 'lane': 'task'}
+    #  'exit_code': 0, 'ok': True, 'lane': 'task',
+    #  'advisory': {'imperative_initial': 0, 'choice_verbs': 0, 'decision_nouns': 0}}
 
 The CLI mirrors the API one for one: the text argument or `--file PATH` for the density ask, `--store STORE` for the store check, and `--cues`, `--lane {task,prompt}`, `--max-p` as the per-call overrides. Usage errors exit 1 doctrine-shaped — never argparse's prose.
 
@@ -116,11 +133,11 @@ When the record carries a plan, the verdict also returns `proposals` — the pla
 
 ## Try your own dispatch
 
-The repository ships a teaching corpus — [fixtures/](fixtures/) — twenty-four texts (three task-tier, twenty-one prompt-tier), hand-authored for the gate's density and dialect shapes. Each row in the [manifest](fixtures/manifest.json) carries its lane, preset, expected verdict, and a copy-paste command; the corpus's own [README](fixtures/README.md) is the gallery's home. The corpus rides the repository and the sdist — **an installed wheel carries no `fixtures/` directory**, so clone or download the source to walk it.
+The repository ships a teaching corpus — [fixtures/](fixtures/) — thirty texts (nine task-tier, twenty-one prompt-tier), hand-authored for the gate's density, dialect, and choice shapes. Six of the nine task-tier texts are the signal series: `task-s1` the labeled offloaded fork (refused, exit 1 — the purity law's must-fire class) and `task-s2` through `task-s6` the healthy choice styles (priced, pre-adjudicated, granted, fenced — all passing, the must-not-fire classes). Each row in the [manifest](fixtures/manifest.json) carries its lane, preset, expected verdict, and a copy-paste command; the corpus's own [README](fixtures/README.md) is the gallery's home. The corpus rides the repository and the sdist — **an installed wheel carries no `fixtures/` directory**, so clone or download the source to walk it.
 
 The corpus is a **named approximation, not a sample**: it teaches density and dialect shape — what a numbered list looks like when it fires, what an inline marker costs under the cues, what a semicolon chain is worth (nothing, and why) — and never "real dispatches look like this". The manifest's ten-entry curation table names every deviation from the measured baseline; read it before quoting any share the corpus appears to teach.
 
-Three of the twenty-four, quoted:
+Three of the thirty, quoted:
 
 **The single imperative** — `task-03-imperative.txt`, 12 words; fires 0, passes:
 
@@ -151,7 +168,7 @@ Every row's expected verdict is verifiable locally, no trust asked — the corpu
 
     python fixtures/run_gallery.py
 
-walks the manifest, fires the engine over all twenty-four texts, and prints one `PASS` or `FLIP` line per row — exit 0 whole, exit 1 at any flip.
+walks the manifest, fires the engine over all thirty texts, and prints one `PASS` or `FLIP` line per row — exit 0 whole, exit 1 at any flip.
 
 ## Determinism, unconditional
 
@@ -159,12 +176,19 @@ The same inputs return the same output bytes, every time — no exceptions claim
 
 ## Speed, size-qualified
 
-The gate is a few regular-expression passes over the text. The speed claim is stated as measured, size-qualified at the two measured input distributions (a saved 3,206-fire dispatch corpus: 1,664 task-tier texts, 1,542 prompt-tier texts):
+The gate is a few regular-expression passes over the text — plus, under the cues, a per-sentence scan for the choice dialects. The claim is stated as measured: the 0.2.0 corpus refire (`make refire`, the instrument shipping in this repository) walks 56 live stores' ledgers and fires the engine over both presets and both lanes — ~1,559 task texts and ~1,371 prompt texts, over 5,800 verdicts — in about 1.3 seconds end to end, the ledger reads included. Per verdict that is a few hundred microseconds at the mean, both registers.
 
-- **Task-tier texts** — the short, imperative register: 100% of fires under 0.5 ms, mean 0.034 ms.
-- **Prompt-tier texts** — the long, plan register, the largest running to thousands of words: 87.0% of fires under 1 ms, max 8.45 ms, none above 10 ms.
+No universal number is claimed — the cost scales with the text; the instrument re-fires at any release and its receipt carries the current measurement.
 
-No universal number is claimed — the cost scales with the text. At task sizes the decision is sub-millisecond every time; at the largest prompt sizes one fire in eight crosses a millisecond, and none crosses ten.
+## What changed in 0.2.0
+
+One additive surface and two behavior changes, both confined to the cued preset:
+
+- **Added:** the `advisory` field — every verdict carries a three-class choice-language density report (`imperative_initial`, `choice_verbs`, `decision_nouns`), lane-indexed, threshold-free. A style classifier's input, never a veto.
+- **Changed (cued preset):** a fifth list dialect — the unresolved choice. An `either … or …` cluster with its partner in the same sentence counts one decision item, with five measured exclusions (hyphenated binaries, token-list adjacencies, claimed spans, data-payload classes, slash and pipe forms).
+- **Changed (cued preset, task lane):** a second refusal class — the purity law. A live fork plus an offload phrase in its sentence refuses with the class split as the next action; a choice resolved in text passes silent; the prompt lane measures, never refuses.
+
+The plain preset's behavior is unchanged from 0.1.1 — the corpus refire's plain run is its proof. See [CHANGELOG.md](CHANGELOG.md) for the full history.
 
 ## License
 

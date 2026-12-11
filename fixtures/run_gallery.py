@@ -19,13 +19,18 @@ Re-run:
     bytes, the same engine, the same lines, every time.
 
 Touches:
-    fixtures/run_gallery.py alone; reads manifest.json and the 24
+    fixtures/run_gallery.py alone; reads manifest.json and the 30
     texts, writes nothing.
 
 Provenance:
     jikko (execute), packet fixtures/author-e, effort
     kepric-decomp-release, 2026-12-02 — the local fire made
     mechanical per the sitting (e) dispatch.
+    shinko (convenor), the release-fixes act, 2026-12-11 — the
+    would-bounce predicate cured to fire the task-lane verdict (the
+    purity veto modeled by the engine itself, never re-derived in
+    the instrument — FR-MEM-0030's census cure); the corpus count
+    re-truthed (30 texts).
 """
 
 import json
@@ -65,7 +70,6 @@ def main() -> int:
         Manifest,
         json.loads((here / "manifest.json").read_text(encoding="utf-8")),
     )
-    ceiling = DecompConfig().max_p
     flips = 0
     for row in manifest["fixtures"]:
         text = (here.parent / row["file"]).read_text(encoding="utf-8")
@@ -75,8 +79,9 @@ def main() -> int:
             else DecompConfig.plain()
         )
         verdict = run_decomp(text, config, lane=row["lane"])
+        task_verdict = run_decomp(text, config, lane="task")
         count = int(str(verdict["found"]).split(" ", 1)[0])
-        fired_bounce = count > ceiling
+        fired_bounce = task_verdict["exit_code"] == 1
         ok = (
             count == row["expected_count"]
             and verdict["exit_code"] == row["expected_exit_code"]

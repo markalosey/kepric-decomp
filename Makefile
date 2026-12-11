@@ -6,10 +6,13 @@
 # typecheck: pyright (a dev-dep at the [project] table's extra) over the [tool.pyright] include set
 # guard-plans: the .plans/ tracked-never-ignored guard — a named check, never the template's silence
 # walk: the tag-gate's one command — the fresh build, then the marker-gated walk test at the installed wheel
+# refire: the corpus re-fire at the release gate — the marker-gated suite over the union's dispatch texts
+#
+# gallery: the corpus's own local fire — the manifest's rows over the engine, the acceptance instrument
 #
 # Zero suppressions anywhere: a suppression is a ruling, and there is none.
 
-.PHONY: check lint typecheck guard-plans walk
+.PHONY: check lint typecheck guard-plans walk refire gallery
 
 check: lint guard-plans ## the gate's check leg: ruff + the .plans/ tracked-never-ignored guard
 
@@ -47,3 +50,7 @@ guard-plans: ## the .plans/ tracked-never-ignored guard — a named check, never
 walk: ## the tag-gate's one command — the fresh build, then the marker-gated walk test at the installed wheel
 	uv build
 	uv run pytest -m walk
+refire: ## the corpus re-fire at the release gate — the marker-gated suite over the union's dispatch texts
+	uv run pytest -m refire
+gallery: ## the corpus's own local fire — the manifest's rows over the engine, the acceptance instrument
+	uv run python fixtures/run_gallery.py

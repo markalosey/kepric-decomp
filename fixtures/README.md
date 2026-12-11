@@ -1,8 +1,13 @@
 # The kepric-decomp fixtures corpus
 
-Twenty-four texts — three task-tier, twenty-one prompt-tier — plus the
+Thirty texts — nine task-tier, twenty-one prompt-tier — plus the
 manifest that names them and the runner that re-fires them: a small,
 dense, hand-authored teaching gallery for the decomposition gate.
+Six of the nine task-tier texts are the signal series, added at 0.2.0
+with the purity law: `task-s1` the labeled offloaded fork (the one
+row the gate refuses, exit 1), and `task-s2` through `task-s6` the
+healthy choice styles (priced, pre-adjudicated, granted, fenced) —
+the must-not-fire classes, all passing.
 
 ## The named approximation
 
@@ -55,7 +60,7 @@ command, no trust asked — the fire is local:
 
     python fixtures/run_gallery.py
 
-The runner walks the manifest, fires the engine over all twenty-four
+The runner walks the manifest, fires the engine over all thirty
 texts, and prints one line per fixture — PASS or FLIP — exiting 0
 whole and 1 at any flip. The CI gate never touches this corpus (a
 stale fixture is a miscalibrated teacher, priced at the release); the

@@ -145,6 +145,30 @@ APPLY_ALL_FIXED_RENDER = (
     + "Exit: 1\n"
 )
 
+# the purity refusal — the signal arc's second refusal class (the
+# resolution-state rule, Q-release-accumulator's ruling): the
+# offloaded choice refused under the cues, the class split named.
+PURITY_TEXT = (
+    "Either the field serves a truthful value for bridge outputs or "
+    "it is absent from the bridge output shape (your design choice, "
+    "named in the report). Land the bridge output change with its "
+    "tests this sitting."
+)
+
+PURITY_REFUSAL = (
+    "Expected: one kind per dispatch: a decision dispatch or an "
+    "action dispatch (an offloaded choice is a decision dispatch's "
+    "work inside an action dispatch - the purity law)\n"
+    + 'Found: 1 work item counted from the unresolved choice: '
+    + 'Either the field serves a truthful value for bridge outputs '
+    + 'or it is absent from the bridge output shape; the offload '
+    + 'phrase "your design choice" names the state unresolved\n'
+    + "Next-action: decompose into the decision dispatch (route the "
+    + "choice to the ruling party, one ruling sought) and the "
+    + "action dispatches (one sized ask each)\n"
+    + "Exit: 1\n"
+)
+
 USAGE_REFUSAL = (
     "Expected: a well-formed ask — the text argument, or --file "
     "PATH, or --store STORE with the task\n"
@@ -413,6 +437,18 @@ def test_ask_4f_the_apply_all_floor_the_fixed_render(
     )
     assert fired.returncode == 1
     assert fired.stdout == APPLY_ALL_FIXED_RENDER
+
+
+def test_ask_5_the_offloaded_choice_refused(walk_lane: Walklane) -> None:
+    """Ask 5 — the purity law: the offloaded choice refused under
+    the cues, the class split named (the signal arc's walk ask,
+    amendment 106's build)."""
+    fired = walk_lane.ask(
+        "ASK 5 — the offloaded choice under the cues",
+        [walk_lane.console, "--cues", PURITY_TEXT],
+    )
+    assert fired.returncode == 1
+    assert fired.stdout == PURITY_REFUSAL
 
 
 def test_pin_doc_drift_at_the_quickstarts_command(

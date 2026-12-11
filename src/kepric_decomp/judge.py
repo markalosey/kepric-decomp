@@ -5,15 +5,21 @@ Purpose:
     **overrides) measures the text — the kwarg > config > preset
     precedence — and returns the verdict mapping, the four consumed
     fields (expected / found / next_action / exit_code) plus the
-    lane field and ok. The task lane refuses fat dispatches
-    doctrine-shaped (exit 1); the prompt tier measures and never
-    refuses (exit 0 — a veto is the consumer's policy).
+    lane field, ok, and the advisory report (the choice-language
+    density, lane-indexed, threshold-free). The task lane refuses
+    doctrine-shaped on two ruled classes — fat dispatches and,
+    under the cues, offloaded choices (exit 1); the prompt tier
+    measures and never refuses (exit 0 — a veto is the
+    consumer's policy).
 
 Refuses when:
     The task lane's measured count exceeds the ceiling — exit 1, the
     Found line carrying the measured count + the dialects that
     produced it + the true items (the found-line law); an unknown or
     wrongly-typed override raises TypeError.
+    Under the cues, the second refusal class: an offloaded choice
+    (a live fork plus an offload phrase in its sentence — the
+    purity law), exit 1 with the class split as the next action.
 
 Re-run:
     Deterministic: the same inputs produce the same verdict every
@@ -27,6 +33,10 @@ Provenance:
     jikko (execute), packet engine/build, 2026-12-02 — the seam
     schema-compatible per H2 (the four consumed fields unchanged),
     the lane field per H11.
+    shinko (convenor), the signal-arc release, 2026-12-11 — the
+    purity veto between the prompt lane and the ceiling (the
+    resolution-state rule, Q-release-accumulator's ruling), the
+    advisory report at every verdict (Q-release-verbs' ruling).
 """
 
 import dataclasses
