@@ -100,7 +100,7 @@ The prompt lane's never-refuse posture is deliberate, not an omission: whether a
 
     from kepric_decomp import DecompConfig, check_effort, run_decomp
 
-- **`run_decomp(text, config=None, **overrides)`** — the density verdict: a mapping carrying `expected`, `found`, `next_action`, `exit_code`, `ok`, `lane`, and `advisory` — the three-class choice-language density report (`imperative_initial`, `choice_verbs`, `decision_nouns`; lane-indexed, threshold-free, never a veto).
+- **`run_decomp(text, config=None, **overrides)`** — the density verdict: a mapping carrying `expected`, `found`, `next_action`, `exit_code`, `ok`, `lane`, and `advisory` — the choice-language density report: the three classes (`imperative_initial`, `choice_verbs`, `decision_nouns`) plus the two fork-state counts (`offloaded_forks`, `resolved_forks`) — lane-indexed, threshold-free, never a veto; the counts' measurement is always on at both presets (the detection cueless; the refusal and the counting stay cue-gated).
 - **`check_effort(store, task, config=None, **overrides)`** — the store check (below): the same verdict plus `proposals`.
 - **`DecompConfig`** — a frozen dataclass: `plain()` is the bare preset (cues off), `cued()` turns the dispatch cues on; `max_p` is 2, `lane` is `"task"`, and a mutation attempt raises `FrozenInstanceError`.
 
@@ -111,7 +111,7 @@ Precedence is `kwarg > config > preset`; an unknown override raises `TypeError`;
     #  'found': '2 work items counted from numbered lines: add the login page; wire the form',
     #  'next_action': 'proceed with the dispatch (one sized ask)',
     #  'exit_code': 0, 'ok': True, 'lane': 'task',
-    #  'advisory': {'imperative_initial': 0, 'choice_verbs': 0, 'decision_nouns': 0}}
+    #  'advisory': {'imperative_initial': 0, 'choice_verbs': 0, 'decision_nouns': 0, 'offloaded_forks': 0, 'resolved_forks': 0}}
 
 The CLI mirrors the API one for one: the text argument or `--file PATH` for the density ask, `--store STORE` for the store check, and `--cues`, `--lane {task,prompt}`, `--max-p` as the per-call overrides. Usage errors exit 1 doctrine-shaped — never argparse's prose.
 

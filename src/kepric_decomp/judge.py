@@ -143,6 +143,8 @@ def run_decomp(
     )
     found = inventory.render()
     advisory = _advisory(text)
+    advisory["offloaded_forks"] = inventory.offloaded_forks
+    advisory["resolved_forks"] = inventory.resolved_forks
     if resolved.lane == "prompt":
         return {
             "expected": expected,

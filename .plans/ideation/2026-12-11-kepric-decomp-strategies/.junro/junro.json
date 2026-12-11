@@ -1,0 +1,992 @@
+{
+  "junro": {
+    "schema_version": "0.2",
+    "id": "strategies",
+    "title": "The kepric-decomp strategy surface — offloaded_forks (the 0.2.x warm-up leg), the strategy renderer, and the qwen4/GBNF harness (the floor-model evaluation)",
+    "type": "build_route",
+    "methodology": "MPIR",
+    "instance": 1,
+    "status": "validated",
+    "worktree": "main (the kepric-decomp repo)",
+    "inputs": [
+      "The strategy surface ruled (Q-release-strategies, 2026-12-11): FOUR strategies keyed to the measured signal mixes — the class split (the offloaded mix), the per-decision split (the multi-fork mix), the per-item split (the counted-list mix), the staging discipline (the size/stall mix); the healthy styles pass silent (the silence the design); branch-first deferred (no labeled positives, no strategy).",
+      "The queued cure ruled first (Q-release-0.2.0's disposition, 2026-12-11): the offloaded_forks advisory field — 0.2.x's first act, through the full discipline (pin, build, matrix, refire), never a rider — the lane discovery's machine-readable form (the labeled forms ride the prompt field; detection is the corpus-scale measurement).",
+      "The qwen4/GBNF harness ruled in design (Q-release-strategies, 2026-12-11): the must-fire battery (the 10-28 offloaded band's 300 live forks + the ledger's bundle family 8+2 + the stall family 29, each carrying measured cost) against the named must-not-fire stores (the L-series, macro-expansion, ouncemcp, junro-upgrades, binding-unification, brave-web-engine, api-mcp, universal-report-op); the metric the stall family's own signals made countable (empty-return rate, re-dispatch/rework count, step-skips, verdict agreement — token/step economy NEVER a metric); the GBNF grammar {strategy: enum(the four), items: list, reason: string} pinning the strategy output closed (mechanical scoring, a closed inventory the model cannot invent past, determinism's boundary held); the floor-model principle: qwen4 (llama.cpp, thinking on) the calibration floor — strategies that measurably improve clarity at the floor tier are inherited by every smarter model; the greenfield note: no qwen4/GBNF surface in the tree (verified 2026-12-11), the labeled battery the test corpus.",
+      "The golden-goose doctrine (amendment 94, 2026-12-10): the effort's telos — per-step clarity, never step-count compression; step-count optimization a named failure mode in the LLM world.",
+      "The composition laws bind this arc's own dispatches: the purity law (Q-release-disjunction's rulings — one kind per text, the choices routed to the ruling party) and the pre-flight law (amendment 124) — now converged with the wired 0.2.0 gate (amendment 125): every dispatch pre-flighted by the [sizing] line itself."
+    ],
+    "composition_factors": {
+      "complexity": "full"
+    },
+    "members": {
+      "lead": "shinko",
+      "discover": "tansa",
+      "profile": "shindan",
+      "understand": "rikai",
+      "synthesize": "togo",
+      "assess": "hyoka",
+      "execute": "jikko",
+      "verify": "kensho",
+      "probe": "moho"
+    },
+    "structure": [
+      {
+        "id": "the-warmup",
+        "purpose": "THE WARM-UP LEG — offloaded_forks shipped at 0.2.1 through the full discipline (the queued cure, Q-release-0.2.0's disposition): the ruling on the four sub-questions (suisen's recommendation first — the full team's recommend seat), the battery pins RED (tansa's anatomy read feeding jikko's exact-task authoring, kensho's read-back), the engine to the battery, the measurement re-fired (keisan's matrix, shindan's honest-state diagnosis, the hand's make refire), and the release (togo's docs riders, the walk, the tag+publish, the hikari pin receipt — the window open at >=0.2.0,<0.3)",
+        "entry_condition": "the birth complete; Q-warmup-field open at the store",
+        "increments": [
+          {
+            "id": "the-warmup/ruling",
+            "owner": "shinko",
+            "gate": "G-WARMUP-RULING",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "recommend",
+                "member": "suisen",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "rule",
+                "member": "shinko",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "the-warmup/battery",
+            "owner": "jikko",
+            "gate": "G-WARMUP-BATTERY",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "read",
+                "member": "tansa",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "pin",
+                "member": "jikko",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "readback",
+                "member": "kensho",
+                "verification": "assessment"
+              }
+            ]
+          },
+          {
+            "id": "the-warmup/engine",
+            "owner": "jikko",
+            "gate": "G-WARMUP-ENGINE",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "compose",
+                "member": "shinko",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "apply",
+                "member": "jikko",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "green",
+                "member": "kensho",
+                "verification": "assessment"
+              }
+            ]
+          },
+          {
+            "id": "the-warmup/measurement",
+            "owner": "keisan",
+            "gate": "G-WARMUP-MEASUREMENT",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "matrix",
+                "member": "keisan",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "diagnose",
+                "member": "shindan",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "refire",
+                "member": "shinko",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "the-warmup/release",
+            "owner": "shinko",
+            "gate": "G-WARMUP-RELEASE",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "docs",
+                "member": "togo",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "walk",
+                "member": "shinko",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "publish",
+                "member": "shinko",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "pin",
+                "member": "shinko",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "the-renderer",
+        "purpose": "THE STRATEGY RENDERER — the four ruled strategies as a callable surface (Q-release-strategies' ruling): the veto generalized into a prescription, the verdict's advisory report keying the signal mix, the renderer emitting the ruled strategy (the class split, the per-decision split, the per-item split, the staging discipline), the healthy styles passing silent. THE FULL PIPELINE at full granularity: tansa's fixture census and rikai's mechanism read ride ungated; keikaku's plan (the API surface decomposed, the build units named), togo's brief (the keying map, the deterministic shape), suisen's recommendations, hyoka's adversarial pass (the gaming surface named), the collaborator's design ruling, then the battery RED and the engine green — the battery-first law held throughout",
+        "entry_condition": "the warm-up's 0.2.1 shipped, its gates green — the offloaded_forks field the renderer's keying input",
+        "increments": [
+          {
+            "id": "the-renderer/plan",
+            "owner": "keikaku",
+            "gate": "G-RENDERER-PLAN",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "census",
+                "member": "tansa",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "mechanism",
+                "member": "rikai",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "plan",
+                "member": "keikaku",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "the-renderer/brief",
+            "owner": "togo",
+            "gate": "G-RENDERER-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "brief",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "the-renderer/review",
+            "owner": "hyoka",
+            "gate": "G-RENDERER-REVIEW",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "recommend",
+                "member": "suisen",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "adversarial",
+                "member": "hyoka",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "rule",
+                "member": "shinko",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "the-renderer/battery",
+            "owner": "jikko",
+            "gate": "G-RENDERER-BATTERY",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "read",
+                "member": "tansa",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "pin",
+                "member": "jikko",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "readback",
+                "member": "kensho",
+                "verification": "assessment"
+              }
+            ]
+          },
+          {
+            "id": "the-renderer/engine",
+            "owner": "jikko",
+            "gate": "G-RENDERER-ENGINE",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "compose",
+                "member": "shinko",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "apply",
+                "member": "jikko",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "verify",
+                "member": "kensho",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "the-harness",
+        "purpose": "THE QWEN4/GBNF HARNESS — the floor-model evaluation (Q-release-strategies' ruled design): the labeled battery fired whole vs decomposed at qwen4 (llama.cpp, thinking on), the GBNF grammar pinning the strategy output closed ({strategy: enum(the four), items: list, reason: string}), the stall family's own signals the metric (empty-return rate, rework count, step-skips, verdict agreement — token/step economy NEVER a metric). THE FULL PIPELINE at full granularity: tansa's corpus census (the labeled battery's final form — the must-fire texts, the must-not-fire samples, the whole/decomposed pairs) and rikai's mechanism read (the serve path, the GBNF constraint's behavior at the served model) ungated; keikaku's harness plan, togo's brief, suisen's recommendations, hyoka's adversarial pass (the metric's gaming surface), the ruling; jikko's build with kensho's service verification and moho's blind walk; the collaborator's hand firing the battery (the make target); keisan's grade ITERATING (the loop: fire, grade, adjust per the stop conditions, re-fire); shindan's honest-state diagnosis of the fires; hansei's debrief (what the grade teaches); the close (the strategies' fate per the stop conditions — re-ruled, retired, or iterated, never padded)",
+        "entry_condition": "the renderer green and its refire receipt standing — the strategies callable, the keying measured",
+        "increments": [
+          {
+            "id": "the-harness/plan",
+            "owner": "keikaku",
+            "gate": "G-HARNESS-PLAN",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "census",
+                "member": "tansa",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "mechanism",
+                "member": "rikai",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "plan",
+                "member": "keikaku",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "the-harness/brief",
+            "owner": "togo",
+            "gate": "G-HARNESS-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "brief",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "the-harness/review",
+            "owner": "hyoka",
+            "gate": "G-HARNESS-REVIEW",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "recommend",
+                "member": "suisen",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "adversarial",
+                "member": "hyoka",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "rule",
+                "member": "shinko",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "the-harness/build",
+            "owner": "jikko",
+            "gate": "G-HARNESS-BUILD",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "build",
+                "member": "jikko",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "verify",
+                "member": "kensho",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "walk",
+                "member": "moho",
+                "verification": "assessment"
+              }
+            ]
+          },
+          {
+            "id": "the-harness/fire",
+            "owner": "shinko",
+            "gate": "G-HARNESS-FIRE",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "fire",
+                "member": "shinko",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "retain",
+                "member": "shinko",
+                "verification": "assessment"
+              }
+            ]
+          },
+          {
+            "id": "the-harness/grade",
+            "owner": "keisan",
+            "gate": "G-HARNESS-GRADE",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "grade",
+                "member": "keisan",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "diagnose",
+                "member": "shindan",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "iterate",
+                "member": "shinko",
+                "verification": "assessment"
+              }
+            ],
+            "loop": {
+              "max_iterations": 4
+            }
+          },
+          {
+            "id": "the-harness/debrief",
+            "owner": "hansei",
+            "gate": "G-HARNESS-DEBRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "debrief",
+                "member": "hansei",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "the-harness/close",
+            "owner": "shinko",
+            "gate": "G-HARNESS-CLOSE",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "rule",
+                "member": "shinko",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "gates": {
+      "G-WARMUP-RULING": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "Q-warmup-field ruled by the collaborator: the field's shape (bare count or structured), the resolution state's ride (one field or two), the preset scope, the ship shape — suisen's recommendation dispatched and filed first (the pre-flight law's [sizing] line riding the dispatch: the convergence's first live proof)"
+        ]
+      },
+      "G-WARMUP-BATTERY": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the offloaded_forks pins RED by construction: the advisory pins extended (the field asserted at every verdict, both lanes); the labeled texts' expectations counted (OFFLOADED_FORK and OFFLOAD_ENTRY_TWO); the healthy texts' zeros (the six pass-class fixtures); the plain preset's behavior unchanged; the pins' provenance citing the ruling and the lane discovery"
+        ]
+      },
+      "G-WARMUP-ENGINE": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the offloaded_forks field green at the engine; the battery whole green (37+ pins); ruff+pyright clean at the touched files; the exact-task form held (composition solved at the convenor's seat, the act reduced to apply-then-verify — FR-MEM-0028's validated law)"
+        ]
+      },
+      "G-WARMUP-MEASUREMENT": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the confusion matrix re-fired with the field (keisan's calculate traces; the labeled positives' field counts); the refire suite's labeled_detected assertion migrated to the field; make refire re-fired at the hand (4/4, the labeled band's prompt-field detections counted in the field); shindan's honest-state diagnosis filed"
+        ]
+      },
+      "G-WARMUP-RELEASE": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "0.2.1 at the one source; the docs riders landed (togo: the README's advisory bullet extended, the CHANGELOG line, the census surfaces current); make walk green at 0.2.1 (the wheel named, the 12 asks whole); the tag's publish receipt priced first-hand; the hikari pin act's receipt owed back (the window >=0.2.0,<0.3)"
+        ]
+      },
+      "G-RENDERER-PLAN": {
+        "type": "assessment",
+        "conditions": [
+          "keikaku's plan green: the renderer's API surface decomposed (the ruled sub-question carried — a strategy field at the verdict, a compose op, or both), the build units named, the battery-first order held; tansa's fixture census and rikai's mechanism read (the keying's composition with the dialects — the cue-gating and claimed-span interactions) filed ungated before the plan"
+        ]
+      },
+      "G-RENDERER-BRIEF": {
+        "type": "assessment",
+        "conditions": [
+          "togo's brief green: the four strategies' keying map (the signal mix -> the strategy, each keyed to its measured basis), the deterministic renderer shape, the healthy-silent law carried, the build units' briefs composed for the battery-first order"
+        ]
+      },
+      "G-RENDERER-REVIEW": {
+        "type": "assessment",
+        "conditions": [
+          "suisen's recommendations filed over the brief (each paired with reasoning, against-instinct named plainly); hyoka's adversarial pass filed (the gaming surface: what a renderer could fake, the closed-inventory law's enforcement); the collaborator's design ruling recorded (the API surface, the keying map, the ship shape)"
+        ]
+      },
+      "G-RENDERER-BATTERY": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the renderer's pins RED by construction: each strategy fired at its mix fixture (the class split at the offloaded text; the per-decision split at the multi-fork; the per-item split at the counted list; the staging discipline at the size band); the healthy silent; the determinism pin (same inputs, same strategy bytes); the provenance citing the rulings and the census"
+        ]
+      },
+      "G-RENDERER-ENGINE": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the renderer green at the engine; the battery whole green; the corpus refire re-fired at the hand (the strategies advisory at the union — the tripwires silent, the labeled band keyed); ruff+pyright clean; the exact-task form held"
+        ]
+      },
+      "G-HARNESS-PLAN": {
+        "type": "assessment",
+        "conditions": [
+          "keikaku's harness plan green: the runner's shape, the GBNF grammar file, the metric instruments (the stall family's signals made countable), the whole-vs-decomposed pairing, the fire form (the make target at the collaborator's hand — the gated-instrument law); tansa's corpus census and rikai's mechanism read filed ungated before the plan"
+        ]
+      },
+      "G-HARNESS-BRIEF": {
+        "type": "assessment",
+        "conditions": [
+          "togo's brief green: the harness's build units, the floor-model principle carried (qwen4 the calibration floor — clarity at the floor tier inherited by every smarter model), the metric's honest bounds named (the Wilson lesson composed: small-sample perfects never oversold)"
+        ]
+      },
+      "G-HARNESS-REVIEW": {
+        "type": "assessment",
+        "conditions": [
+          "suisen's recommendations and hyoka's adversarial pass filed (the metric's gaming surface: what a strategy could fake at the fired model — the GBNF's closed inventory the enforcement); the collaborator's harness ruling recorded (the metric set, the pairing, the iteration bound)"
+        ]
+      },
+      "G-HARNESS-BUILD": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the harness authored in the family's instrument form: the runner + the GBNF grammar + the labeled battery's texts at the corpus home, all in the linted tree (the instrument-placement law); ruff+pyright clean; kensho's verification at the local llama.cpp service green; moho's blind walk at the harness filed (the unguided walk — what breaks when nobody helps)"
+        ]
+      },
+      "G-HARNESS-FIRE": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "the battery fired at the collaborator's hand (the harness's make target — the gated-instrument law): whole vs decomposed, qwen4's thinking on, the GBNF grammar pinned; the run's raw receipts retained at the corpus home (the walk-log precedent)"
+        ]
+      },
+      "G-HARNESS-GRADE": {
+        "type": "deterministic-check",
+        "conditions": [
+          "keisan's grade recorded: the whole-vs-decomposed deltas per signal (empty-return rate, rework count, step-skips, verdict agreement), the significance named (the calculate pack's traces), the floor receipt whole; shindan's honest-state diagnosis of the fires filed; THE LOOP PRICED — the grade iterates (fire, grade, adjust per the stop conditions, re-fire) with the two-consecutive-battery stop condition carried"
+        ]
+      },
+      "G-HARNESS-DEBRIEF": {
+        "type": "assessment",
+        "conditions": [
+          "hansei's debrief delivered blamelessly whole: what the grade teaches (the integration no single episode contains), the strategy arcs' fate framed for the ruling, the corrective actions named — the loop's own learning recorded"
+        ]
+      },
+      "G-HARNESS-CLOSE": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "the collaborator's close recorded: the strategies' fate per the ruled stop conditions (a strategy failing to improve clarity at the floor tier across two consecutive batteries — re-ruled or retired, never padded); the route's status the collaborator's word; the deferred lanes named at the close (the growth lanes, the lexicon admission lanes, the next strategy candidates if the grade earns them)"
+        ]
+      }
+    },
+    "checkpoints": [],
+    "protocol": "v2.1",
+    "amendments": [
+      {
+        "what": "THE BIRTH: the store minted from the birth template — The kepric-decomp strategy surface — offloaded_forks (the 0.2.x warm-up leg), the strategy renderer, and the qwen4/GBNF harness (the floor-model evaluation)",
+        "ruled_at": "2026-12-11",
+        "why": "the birth record — the founding directives and the founding data on the record before any leg fires",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:42:16Z",
+        "op": "store-birth"
+      },
+      {
+        "what": "add-question {\"question\": \"Q-warmup-field\", \"text\": \"The ruled queue's first act (Q-release-0.2.0's disposition, 2026-12-11 — the queued cure; the arc's founding directive two): THE OFFLOADED_FORKS ADVISORY FIELD — 0.2.1's first act, through the full discipline (pin, build, matrix, refire), never a rider. The shape: the advisory report (Q-release-verbs' three-class density, threshold-free, lane-indexed, never a veto) gains its fourth class — machine-readable offload detection, the lane discovery's string-match measurement (the refire suite's labeled_detected, matching \\\"unresolved\\\" in the found line) becoming a first-class field every consumer can key on. THE MEASURED BASIS: the lane discovery (the refire diagnosis, packet refire-diagnosis) — the family's offloaded choices ride the PROMPT field of dispatch events (0 of 18 labeled task texts carries an offload form; 2 of 2 occurrences in prompts, the full compositions), where the ruled doctrine holds measure-only; the engine's found line already names the offload there (the render's note); the field turns that string evidence into structure. OPEN SUB-QUESTIONS NEEDING THE COLLABORATOR'S RULING: (1) THE FIELD'S SHAPE — a bare count (int, the ADVISORY_KEYS pattern: \\\"offloaded_forks\\\": N) or a structured report (each fork's text + state, the resolution-state signal machine-readable)? (2) THE RESOLUTION STATE RIDES TOO — one field (offloaded forks only) or two (offloaded_forks + resolved_forks, the demotions countable — the strategy surface's keying input: the class split fires on offloaded, the healthy styles show resolved)? (3) THE PRESET SCOPE — the fork detection is cue-gated today (the counting dialect); the advisory is preset-independent — does the field report at both presets (the detection running cue-gated, the field riding whatever was measured) or cue-gated whole (the advisory carrying the field only under the cues)? (4) THE SHIP SHAPE — 0.2.1: the pin authored RED (the battery's advisory pins extend: the field present, the labeled texts' expectations counted, the healthy texts' zeros), the engine to the battery, the matrix re-fired, the refire re-fired (the labeled band's prompt-field detections counted in the field — the suite's labeled_detected assertion migrating to the field), the version at the one source, the docs riders (the README's advisory bullet, the CHANGELOG line), the standing gates (repack, walk at 0.2.1, publish, the hikari pin — the window now open at >=0.2.0,<0.3).\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:43:20Z",
+        "op": "add-question"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"the birth complete; Q-warmup-field open at the store\", \"purpose\": \"THE WARM-UP LEG — offloaded_forks shipped at 0.2.1 through the full discipline (the queued cure, Q-release-0.2.0's disposition): the ruling on the four sub-questions (suisen's recommendation first — the full team's recommend seat), the battery pins RED (tansa's anatomy read feeding jikko's exact-task authoring, kensho's read-back), the engine to the battery, the measurement re-fired (keisan's matrix, shindan's honest-state diagnosis, the hand's make refire), and the release (togo's docs riders, the walk, the tag+publish, the hikari pin receipt — the window open at >=0.2.0,<0.3)\", \"stage\": \"the-warmup\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:45:32Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"Q-warmup-field ruled by the collaborator: the field's shape (bare count or structured), the resolution state's ride (one field or two), the preset scope, the ship shape — suisen's recommendation dispatched and filed first (the pre-flight law's [sizing] line riding the dispatch: the convergence's first live proof)\\\"]\", \"gate\": \"G-WARMUP-RULING\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:45:50Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-WARMUP-RULING\", \"increment\": \"the-warmup/ruling\", \"owner\": \"shinko\", \"stage\": \"the-warmup\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"recommend\\\", \\\"member\\\": \\\"suisen\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"rule\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:46:31Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the offloaded_forks pins RED by construction: the advisory pins extended (the field asserted at every verdict, both lanes); the labeled texts' expectations counted (OFFLOADED_FORK and OFFLOAD_ENTRY_TWO); the healthy texts' zeros (the six pass-class fixtures); the plain preset's behavior unchanged; the pins' provenance citing the ruling and the lane discovery\\\"]\", \"gate\": \"G-WARMUP-BATTERY\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:46:44Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-WARMUP-BATTERY\", \"increment\": \"the-warmup/battery\", \"owner\": \"jikko\", \"stage\": \"the-warmup\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"read\\\", \\\"member\\\": \\\"tansa\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"pin\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"readback\\\", \\\"member\\\": \\\"kensho\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:47:01Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the offloaded_forks field green at the engine; the battery whole green (37+ pins); ruff+pyright clean at the touched files; the exact-task form held (composition solved at the convenor's seat, the act reduced to apply-then-verify — FR-MEM-0028's validated law)\\\"]\", \"gate\": \"G-WARMUP-ENGINE\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:47:13Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-WARMUP-ENGINE\", \"increment\": \"the-warmup/engine\", \"owner\": \"jikko\", \"stage\": \"the-warmup\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"compose\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"apply\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"green\\\", \\\"member\\\": \\\"kensho\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:47:28Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the confusion matrix re-fired with the field (keisan's calculate traces; the labeled positives' field counts); the refire suite's labeled_detected assertion migrated to the field; make refire re-fired at the hand (4/4, the labeled band's prompt-field detections counted in the field); shindan's honest-state diagnosis filed\\\"]\", \"gate\": \"G-WARMUP-MEASUREMENT\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:47:39Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-WARMUP-MEASUREMENT\", \"increment\": \"the-warmup/measurement\", \"owner\": \"keisan\", \"stage\": \"the-warmup\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"matrix\\\", \\\"member\\\": \\\"keisan\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"diagnose\\\", \\\"member\\\": \\\"shindan\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"refire\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:48:16Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"0.2.1 at the one source; the docs riders landed (togo: the README's advisory bullet extended, the CHANGELOG line, the census surfaces current); make walk green at 0.2.1 (the wheel named, the 12 asks whole); the tag's publish receipt priced first-hand; the hikari pin act's receipt owed back (the window >=0.2.0,<0.3)\\\"]\", \"gate\": \"G-WARMUP-RELEASE\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:48:39Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-WARMUP-RELEASE\", \"increment\": \"the-warmup/release\", \"owner\": \"shinko\", \"stage\": \"the-warmup\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"docs\\\", \\\"member\\\": \\\"togo\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"walk\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"publish\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"pin\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:48:57Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"the warm-up's 0.2.1 shipped, its gates green — the offloaded_forks field the renderer's keying input\", \"purpose\": \"THE STRATEGY RENDERER — the four ruled strategies as a callable surface (Q-release-strategies' ruling): the veto generalized into a prescription, the verdict's advisory report keying the signal mix, the renderer emitting the ruled strategy (the class split, the per-decision split, the per-item split, the staging discipline), the healthy styles passing silent. THE FULL PIPELINE at full granularity: tansa's fixture census and rikai's mechanism read ride ungated; keikaku's plan (the API surface decomposed, the build units named), togo's brief (the keying map, the deterministic shape), suisen's recommendations, hyoka's adversarial pass (the gaming surface named), the collaborator's design ruling, then the battery RED and the engine green — the battery-first law held throughout\", \"stage\": \"the-renderer\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:49:22Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"keikaku's plan green: the renderer's API surface decomposed (the ruled sub-question carried — a strategy field at the verdict, a compose op, or both), the build units named, the battery-first order held; tansa's fixture census and rikai's mechanism read (the keying's composition with the dialects — the cue-gating and claimed-span interactions) filed ungated before the plan\\\"]\", \"gate\": \"G-RENDERER-PLAN\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:49:41Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-RENDERER-PLAN\", \"increment\": \"the-renderer/plan\", \"owner\": \"keikaku\", \"stage\": \"the-renderer\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"census\\\", \\\"member\\\": \\\"tansa\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"mechanism\\\", \\\"member\\\": \\\"rikai\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"plan\\\", \\\"member\\\": \\\"keikaku\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:50:22Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"togo's brief green: the four strategies' keying map (the signal mix -> the strategy, each keyed to its measured basis), the deterministic renderer shape, the healthy-silent law carried, the build units' briefs composed for the battery-first order\\\"]\", \"gate\": \"G-RENDERER-BRIEF\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:50:46Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-RENDERER-BRIEF\", \"increment\": \"the-renderer/brief\", \"owner\": \"togo\", \"stage\": \"the-renderer\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"brief\\\", \\\"member\\\": \\\"togo\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:51:13Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"suisen's recommendations filed over the brief (each paired with reasoning, against-instinct named plainly); hyoka's adversarial pass filed (the gaming surface: what a renderer could fake, the closed-inventory law's enforcement); the collaborator's design ruling recorded (the API surface, the keying map, the ship shape)\\\"]\", \"gate\": \"G-RENDERER-REVIEW\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:51:29Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-RENDERER-REVIEW\", \"increment\": \"the-renderer/review\", \"owner\": \"hyoka\", \"stage\": \"the-renderer\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"recommend\\\", \\\"member\\\": \\\"suisen\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"adversarial\\\", \\\"member\\\": \\\"hyoka\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"rule\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:51:45Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the renderer's pins RED by construction: each strategy fired at its mix fixture (the class split at the offloaded text; the per-decision split at the multi-fork; the per-item split at the counted list; the staging discipline at the size band); the healthy silent; the determinism pin (same inputs, same strategy bytes); the provenance citing the rulings and the census\\\"]\", \"gate\": \"G-RENDERER-BATTERY\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:52:20Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-RENDERER-BATTERY\", \"increment\": \"the-renderer/battery\", \"owner\": \"jikko\", \"stage\": \"the-renderer\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"read\\\", \\\"member\\\": \\\"tansa\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"pin\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"readback\\\", \\\"member\\\": \\\"kensho\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:52:51Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the renderer green at the engine; the battery whole green; the corpus refire re-fired at the hand (the strategies advisory at the union — the tripwires silent, the labeled band keyed); ruff+pyright clean; the exact-task form held\\\"]\", \"gate\": \"G-RENDERER-ENGINE\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:53:06Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-RENDERER-ENGINE\", \"increment\": \"the-renderer/engine\", \"owner\": \"jikko\", \"stage\": \"the-renderer\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"compose\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"apply\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"verify\\\", \\\"member\\\": \\\"kensho\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:53:23Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"the renderer green and its refire receipt standing — the strategies callable, the keying measured\", \"purpose\": \"THE QWEN4/GBNF HARNESS — the floor-model evaluation (Q-release-strategies' ruled design): the labeled battery fired whole vs decomposed at qwen4 (llama.cpp, thinking on), the GBNF grammar pinning the strategy output closed ({strategy: enum(the four), items: list, reason: string}), the stall family's own signals the metric (empty-return rate, rework count, step-skips, verdict agreement — token/step economy NEVER a metric). THE FULL PIPELINE at full granularity: tansa's corpus census (the labeled battery's final form — the must-fire texts, the must-not-fire samples, the whole/decomposed pairs) and rikai's mechanism read (the serve path, the GBNF constraint's behavior at the served model) ungated; keikaku's harness plan, togo's brief, suisen's recommendations, hyoka's adversarial pass (the metric's gaming surface), the ruling; jikko's build with kensho's service verification and moho's blind walk; the collaborator's hand firing the battery (the make target); keisan's grade ITERATING (the loop: fire, grade, adjust per the stop conditions, re-fire); shindan's honest-state diagnosis of the fires; hansei's debrief (what the grade teaches); the close (the strategies' fate per the stop conditions — re-ruled, retired, or iterated, never padded)\", \"stage\": \"the-harness\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:54:11Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"keikaku's harness plan green: the runner's shape, the GBNF grammar file, the metric instruments (the stall family's signals made countable), the whole-vs-decomposed pairing, the fire form (the make target at the collaborator's hand — the gated-instrument law); tansa's corpus census and rikai's mechanism read filed ungated before the plan\\\"]\", \"gate\": \"G-HARNESS-PLAN\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:54:23Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-HARNESS-PLAN\", \"increment\": \"the-harness/plan\", \"owner\": \"keikaku\", \"stage\": \"the-harness\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"census\\\", \\\"member\\\": \\\"tansa\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"mechanism\\\", \\\"member\\\": \\\"rikai\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"plan\\\", \\\"member\\\": \\\"keikaku\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:54:35Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"togo's brief green: the harness's build units, the floor-model principle carried (qwen4 the calibration floor — clarity at the floor tier inherited by every smarter model), the metric's honest bounds named (the Wilson lesson composed: small-sample perfects never oversold)\\\"]\", \"gate\": \"G-HARNESS-BRIEF\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:54:51Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-HARNESS-BRIEF\", \"increment\": \"the-harness/brief\", \"owner\": \"togo\", \"stage\": \"the-harness\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"brief\\\", \\\"member\\\": \\\"togo\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:55:04Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"suisen's recommendations and hyoka's adversarial pass filed (the metric's gaming surface: what a strategy could fake at the fired model — the GBNF's closed inventory the enforcement); the collaborator's harness ruling recorded (the metric set, the pairing, the iteration bound)\\\"]\", \"gate\": \"G-HARNESS-REVIEW\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:55:17Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-HARNESS-REVIEW\", \"increment\": \"the-harness/review\", \"owner\": \"hyoka\", \"stage\": \"the-harness\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"recommend\\\", \\\"member\\\": \\\"suisen\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"adversarial\\\", \\\"member\\\": \\\"hyoka\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"rule\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:55:48Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the harness authored in the family's instrument form: the runner + the GBNF grammar + the labeled battery's texts at the corpus home, all in the linted tree (the instrument-placement law); ruff+pyright clean; kensho's verification at the local llama.cpp service green; moho's blind walk at the harness filed (the unguided walk — what breaks when nobody helps)\\\"]\", \"gate\": \"G-HARNESS-BUILD\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:56:09Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-HARNESS-BUILD\", \"increment\": \"the-harness/build\", \"owner\": \"jikko\", \"stage\": \"the-harness\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"build\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"verify\\\", \\\"member\\\": \\\"kensho\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"walk\\\", \\\"member\\\": \\\"moho\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:56:37Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the battery fired at the collaborator's hand (the harness's make target — the gated-instrument law): whole vs decomposed, qwen4's thinking on, the GBNF grammar pinned; the run's raw receipts retained at the corpus home (the walk-log precedent)\\\"]\", \"gate\": \"G-HARNESS-FIRE\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:56:54Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-HARNESS-FIRE\", \"increment\": \"the-harness/fire\", \"owner\": \"shinko\", \"stage\": \"the-harness\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"fire\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"retain\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:57:07Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"keisan's grade recorded: the whole-vs-decomposed deltas per signal (empty-return rate, rework count, step-skips, verdict agreement), the significance named (the calculate pack's traces), the floor receipt whole; shindan's honest-state diagnosis of the fires filed; THE LOOP PRICED — the grade iterates (fire, grade, adjust per the stop conditions, re-fire) with the two-consecutive-battery stop condition carried\\\"]\", \"gate\": \"G-HARNESS-GRADE\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:57:18Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-HARNESS-GRADE\", \"increment\": \"the-harness/grade\", \"owner\": \"keisan\", \"stage\": \"the-harness\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"grade\\\", \\\"member\\\": \\\"keisan\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"diagnose\\\", \\\"member\\\": \\\"shindan\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"iterate\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:57:30Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "amend-increment {\"field\": \"loop.max_iterations\", \"increment\": \"the-harness/grade\", \"value\": \"4\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:57:42Z",
+        "op": "amend-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"hansei's debrief delivered blamelessly whole: what the grade teaches (the integration no single episode contains), the strategy arcs' fate framed for the ruling, the corrective actions named — the loop's own learning recorded\\\"]\", \"gate\": \"G-HARNESS-DEBRIEF\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:57:52Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-HARNESS-DEBRIEF\", \"increment\": \"the-harness/debrief\", \"owner\": \"hansei\", \"stage\": \"the-harness\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"debrief\\\", \\\"member\\\": \\\"hansei\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:58:09Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the collaborator's close recorded: the strategies' fate per the ruled stop conditions (a strategy failing to improve clarity at the floor tier across two consecutive batteries — re-ruled or retired, never padded); the route's status the collaborator's word; the deferred lanes named at the close (the growth lanes, the lexicon admission lanes, the next strategy candidates if the grade earns them)\\\"]\", \"gate\": \"G-HARNESS-CLOSE\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:58:23Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-HARNESS-CLOSE\", \"increment\": \"the-harness/close\", \"owner\": \"shinko\", \"stage\": \"the-harness\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"rule\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:58:40Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "set-route-status {\"from\": \"composed\", \"status\": \"validated\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T17:58:56Z",
+        "op": "set-route-status"
+      },
+      {
+        "what": "THE ROUTE COMPOSED WHOLE — THE ABSOLUTE FULL TEAM AND THE GRANULARITY RULED (the collaborator's ruling, 2026-12-11, verbatim: \"We need this effort to have the absolute full team and iterations as appropriate for granularity of design and execution.\"): THREE STAGES, eighteen increments, sixteen gates, every one of the THIRTEEN SEATS carrying named work. STAGE THE-WARMUP (5 gates, 5 increments): the ruling leg (suisen's recommendation — the full team's recommend seat — then the collaborator's ruling), the battery leg (tansa's read, jikko's exact-task pins, kensho's read-back), the engine leg (the composition at the convenor's seat, jikko's apply, kensho's green), the measurement leg (keisan's matrix, shindan's honest-state diagnosis, the hand's refire), the release leg (togo's docs riders, the walk, the tag+publish, the hikari pin receipt). STAGE THE-RENDERER (5 gates, 5 increments — THE FULL PIPELINE): tansa's fixture census and rikai's mechanism read ungated; keikaku's plan gated; togo's brief gated; suisen's recommendations + hyoka's adversarial pass + the design ruling gated; jikko's battery RED and engine green with kensho's verification. STAGE THE-HARNESS (8 gates, 8 increments — THE FLOOR-MODEL EVALUATION, THE LOOPING LEG): the census + mechanism ungated; keikaku's harness plan; togo's brief; the review (suisen + hyoka + the ruling); jikko's build with kensho's service verification and MOHO'S BLIND WALK; the collaborator's hand firing the battery (the make target); KEISAN'S GRADE AT loop.max_iterations=4 (the ruled iteration bound — fire, grade, adjust per the stop conditions, re-fire) with shindan's diagnosis; HANSEI'S DEBRIEF (the retro seat's first owned increment at this tree); the close (the strategies' fate per the stop conditions). THE SEATS' DISTRIBUTION: shinko (convenor: the rulings, the fires, the close), keikaku (both plans), togo (both briefs), suisen (both recommendations), hyoka (both adversarial passes + the review ownership), jikko (every build), kensho (every verification), keisan (both grades/the matrix), tansa (the censuses), rikai (the mechanisms), shindan (the diagnoses), moho (the harness's blind walk), hansei (the debrief) — the absolute full team, each at its competency",
+        "ruled_at": "2026-12-11",
+        "why": "The collaborator's composition ruling executed: the granularity matches the design and execution need — the warm-up small (one field, five legs), the renderer full-pipeline (the strategy surface's real design arc), the harness the largest (the floor-model evaluation with the genuinely iterating grade at the ruled bound); the status set validated; the first dispatch (the warm-up's ruling leg — suisen's recommendation over the four sub-questions) fires next, its [sizing] line the converged 0.2.0 gate's first live proof at a packet dispatch"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-warmup-field\", \"resolution\": \"RULED (2026-12-12): the offloaded_forks advisory field ships at 0.2.1 — two int fields (offloaded_forks + resolved_forks, the three-states-two-fields boundary: offloaded XOR resolved XOR unpriced, the unpriced class riding the count and the found line, no third field), cueless detection at both presets (the measurement always on; the refusal and the count stay cue-gated; the plain verdict's doctrine fields byte-identical), through the full discipline (the eight-pin battery extension RED, the engine to the battery with the found line untouched, the matrix with the field as its new column, the refire's labeled_detected migrated to the field key, the docs riders, the walk unchanged as the behavior-freeze proof, the tag at the walk's green, the publish receipt, the hikari bounded-pin receipt inside the open window >=0.2.0,<0.3), no rider beside it.\", \"ruling\": \"RULED (the collaborator, 2026-12-12 — verbatim ratification: \\\"proceed with all recommendations\\\"; suisen's packet warmup/ruling adopted WHOLE, reports/warmup/ruling.md, every citation verified against the filings): THE FIELD'S SHAPE — a bare count, int, the ADVISORY_KEYS pattern: \\\"offloaded_forks\\\": N as the advisory dict's fourth class, never a structured per-fork report (the renderer keys on counts; the harness counts; the found line already carries each fork verbatim — the found-line law: the field is additive structure, never a replacement; a structured report would duplicate the evidence in a second shape, the redundancy class the deaths killed, and widen the gaming surface). THE RESOLUTION STATE RIDES TOO — TWO FIELDS: offloaded_forks + resolved_forks (the census ruled the resolution state THE separator — an instrument that measures half a separator is half blind; the six healthy fixtures' two countable signatures: the demotion styles PRICED_FORKS/RESOLVED_BY_DEFAULT/GRANTED_CHOICE at resolved_forks=1, the fence styles NEGATED_DECIDE/PRE_ADJUDICATED_SPEC/NOMINALIZED_DEFAULT at 0/0 — the healthy band's anatomy made machine-readable; the must-not-fire verification positive instead of absent; the cost one int, not one mechanism — the state determination already runs per fork). THE BOUNDARY: three states, two fields — a fork is offloaded XOR resolved XOR unpriced; the unpriced class needs no third field (it rides the count and the found line verbatim); a third field would be padding. AGAINST INSTINCT, ADOPTED AS RECOMMENDED: the lean instinct said one field — overruled because the strategy surface reads the MIX, and a mix that cannot say \\\"healthy choice-style\\\" is missing its healthiest measured signal. THE PRESET SCOPE — BOTH PRESETS: the fork-state detection measures cuelessly at every verdict; the purity veto and the cluster counting stay cue-gated exactly as they are; the plain preset's doctrine fields (expected/found/next_action/exit_code) stay byte-identical, only the advisory gaining honest numbers (the shipped density the standing precedent — _advisory runs preset-independent today; a cue-gated zero would be \\\"not measured\\\" wearing \\\"none\\\"'s clothes — the found-line law's violation in structure; the 16.1% lesson one axis over). THE SHARPEST PIN RULED INTO THE BATTERY: OFFLOADED_FORK at plain/task → exit 0, found byte-identical empty, offloaded_forks=1 — the data/refusal split visible in one verdict: the measurement present where the veto never fires; the lane discovery in machine-readable form. THE SHIP SHAPE — THE FULL DISCIPLINE, NO RIDER: the eight-pin battery extension RED (the field pair at every verdict both lanes; the labeled pair counted; the six healthy fixtures' signatures; the three-state boundary; the plain-preset pair; the prompt-lane pin; determinism extended; the provenance citing the ruling and the lane discovery); the engine to the battery by the exact-task form (measure.py's state walk cueless, the count and veto consulting the cue gate unchanged, judge.py's advisory gaining the two ints, THE FOUND LINE UNTOUCHED, ruff+pyright 0/0); keisan's matrix with the field as its new column (the same 40-row battery, the verdicts unchanged by construction, the k=3 Wilson bound carried); make refire 4/4 with the labeled_detected assertion migrated from the string match to the field key; togo's docs riders (the README's advisory bullet and example dict, the CHANGELOG line; the manifest verified not owed); the walk UNCHANGED (its literals pin the CLI's rendered face — the unchanged walk the additive-surface and behavior-freeze proof); the tag at the walk's green; the publish receipt priced first-hand; the hikari pin act's receipt — 0.2.1 inside the open window, no widening owed, the bounded-pin discipline's receipt. WHAT THE SHIP DOES NOT DO: no rider (no lexicon admissions, no renderer bytes, no harness bytes, no CLI face changes); the veto stays task-lane and refusal-shaped; determinism unconditional.\", \"status\": \"ruled\"}",
+        "ruled_at": "2026-12-11",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-11T18:08:11Z",
+        "op": "add-ruling"
+      },
+      {
+        "what": "THE FINDINGS-CURED-IMMEDIATELY LAW (the collaborator's ruling, 2026-12-12, verbatim: \"we cannot leave pyright finding piled up... all typecheck finding and lint finding must be cured immediately... they are quality signals and errors compound.\"): every typecheck and lint finding is cured IMMEDIATELY — in the same turn it surfaces, never batched, never deferred, never a pile; findings are quality signals and errors compound. THE APPLIED FORM, same-turn: the 14 pyright reportIndexIssue findings on the battery's new pins (the double-index without narrowing — the convenor's composition debt, named honestly) cured in the same session they surfaced — eight single-section applies, one pin per call (the FR-MEM-0019 law held: the convenor's earlier four-hunk batch refused atomically, nothing landed, and the single-section discipline took over), each apply verified by its own rode-along (the findings count 14→13→11→9→5→3→1→0, the map shrinking with every cure), the final apply SILENT — zero findings; the narrowing pattern the file's own (advisory = verdict[\"advisory\"]; isinstance(advisory, dict) — ten sites: eight pins + the two loop bodies), the cause dead (zero direct double-index in the block, grepped). VERIFIED 7/8 exact (tansa, second-read): 45 collected, the RED shape whole (pins 38-44 KeyError 'offloaded_forks'; pins 34/37 the assertion form — the schema pins policing the tuple extension; pin 45 vacuous; 35 pre-signal green), the on-disk truth 1010 lines (the convenor's ~1022 hedge wrong, the true arithmetic 994 + 16, the disk the truth). THE LAW'S SCOPE: this tree's zero-findings bar already ruled suppressions dead (a suppression is a ruling, and there is none) — this law completes it: findings are never LEFT either; cured at the moment of surfacing, whatever seat surfaces them",
+        "ruled_at": "2026-12-12",
+        "why": "The collaborator's quality ruling recorded as standing law: the rode-along's findings are the instrument's live quality signal, and the discipline is the cure's immediacy — the same session, never a pile; the battery leg's narrowing debt cleared under the law's first application, the RED battery verified whole, and the warm-up's battery increment ready for its read-back leg"
+      },
+      {
+        "what": "THE WARM-UP BATTERY LEG CLOSED — G-WARMUP-BATTERY GREEN (2026-12-12): pins 38-45 landed RED by construction (jikko's exact-task apply over the convenor's composition; 45 collected, the nine failures exactly the ruled reason — the fork fields' absence), the 14 pyright findings cured same-session under the findings-cured-immediately law (eight single-section narrowing cures, the rode-along shrinking 14→0, the cause dead), the read-back's two half-gaps cured same-session (the lane-discovery clause in the provenance comment; pin 41's claimed-span second arm — NUMBERED_CHOICE_LINE's 0/0 edge forced), kensho's second eyes green whole (the five checks: the RED shape, lint+typecheck 0/0, the content vs the ruling, the narrowing at ten sites, the honesty — exactly eight pins, no invention), the battery at 1022 lines, the quality surface standing at zero findings zero suppressions. THE LEG'S RECORD: three packets (battery-read, battery-pins, battery-readback) COMPLETE at the store; the gate's condition verified whole (the ruled pin set, the provenance citing the ruling AND the lane discovery, the plain preset's behavior frozen at the pins)",
+        "ruled_at": "2026-12-12",
+        "why": "The battery-first law held at its warm-up scale: the spec authored RED, verified by second eyes, the quality debt cleared at the moment of surfacing — the engine leg now composes TO this battery (measure.py's state walk cueless, the two ints at the advisory, the found line untouched)"
+      },
+      {
+        "what": "THE WARM-UP ENGINE LEG CLOSED — G-WARMUP-ENGINE GREEN, THE BATTERY 45/45 WHOLE GREEN (2026-12-12): the fork-fields engine built and the RED battery flipped. THE BUILD: jikko's three-section exact-task apply (the checksums corrected to the bodies, content byte-verbatim; the anticipated transient findings cured same-session by the dataclass's landing), then THE COMPOSITION DEFECT CAUGHT AND CURED — the literal diff's ungated offload tuple arming the purity veto at the plain preset (pin 42 red at exit 1 where the ruling holds measure-only): JIKKO NAMED IT AND FILED IT ITSELF — FR-MEM-0037, THE TREE'S FIRST SEAT-FILED FRICTION ENTRY (member: jikko, the full schema held, the blameless cause, the honest none-taken workaround, the effect naming the convenor's recomposition debt precisely — the seat filing its own friction proving FR-MEM-0036's exact boundary: the friction tool rides the packs, the junro surface does not); THE RECOMPOSITION same-session (the convenor's, single-section): the offload tuple re-gated inside the cue block (the veto's trigger at its ruled scope), the count ungated (the measurement always on) — THE INVARIANT NAMED: Inventory.offload (the refusal's trigger) keeps its 0.2.0 semantics cue-gated; the new count fields are the always-on measurement — the data/refusal split the ruling rules. VERIFIED 4/4 (tansa, second-read): 45/45 whole green (pin 42 the sharpest proof: plain measures offloaded_forks=1 at exit 0, found byte-identical EMPTY), the refire collecting 4 clean, measure.py 323 / judge.py 190, the recomposition's shape held at :289/:291-293. The found line untouched; ruff+pyright 0/0 standing",
+        "ruled_at": "2026-12-12",
+        "why": "The engine carries the fork fields at both presets with the veto's scope intact; the battery green whole; the warm-up's measurement leg fires next (keisan's matrix with the field as its new column, shindan's honest-state diagnosis, the hand's refire with the labeled_detected migration)"
+      },
+      {
+        "what": "The measurement's re-fire ruled by the collaborator: keisan's matrix return crossed the session boundary unfiled (warmup/measurement standing at one dispatch, zero reports, zero results — the verbatim rode the prior session's context and did not carry); the fresh re-fire ruled over filing the carried record, composed per the re-fire law (the original dispatch prompt verbatim — zero re-fire mention, zero prior-session reference by construction); the fresh return to cross-check against the handoff's carried numbers (a match the determinism proof, a mismatch a real finding).",
+        "ruled_at": "2026-12-11",
+        "why": "The per-seat attestation law and the no-claim-without-evidence-on-disk discipline: the handoff's compression is lossy (the demotion and fence trios unnamed there) and carries no member attestation — the report's verbatim claim under keisan's actor demands keisan's fresh fire; the re-fire law the standing cure, the collaborator's ruling the clock."
+      },
+      {
+        "what": "THE WARM-UP MEASUREMENT LEG CLOSED — G-WARMUP-MEASUREMENT GREEN (2026-12-11, the gate event recorded): the fork-fields' measured discipline complete, the gate's four conditions whole. (1) THE MATRIX — keisan's re-fire (the re-fire ruled at amendment 49: the return crossed the session boundary unfiled, the fresh fire ruled over filing the lossy carried record): the fresh return's cross-check PERFECT — every carried number matched, two independent fires the same matrix, the determinism proof; the field column whole (the labeled pair 1/0, the demotion trio 0/1, the fence trio 0/0, the 24 pre-existing rows 0/0, the closure offloaded_forks 3=TP / resolved_forks 4), the rates TP=3/FP=0/FN=0/TN=37 at n=40, precision/recall/F1 1.000, the k=3 Wilson bound [0.4385, 1.000] carried; the report filed per dispatched ask (the report-op law's count demand honored — two asks, two report events). (2) THE DIAGNOSIS — shindan's honest state: the matrix honest and complete for its scope, nothing padded, nothing oversold, nothing blocking the refire; the refire prep read named the string match still present at :208-211 with the migration's exact target form; one citation corrected at the filing (the battery paragraph's amendment-49 wobble — the pyright cure rides amendment 46's law-record, the standing 0/0 amendment 48). (3) THE MIGRATION — jikko's exact task: the labeled_detected detection keyed on advisory.offloaded_forks (the string match retired, the tree's narrowing idiom verbatim from the battery's ten sites, leg a's docstring migrated, rode-along zero findings); the seat's own catch filed — FR-MEM-0038 (the checksum-refusal class, blameless, pre-application, the body never changed). (4) THE REFIRE — fired at the collaborator's hand (uv run pytest -m refire → 4 passed, 57 deselected, 1.30s, the collaborator's verbatim paste the fire's face), the receipt verified second-hand (tansa, VERIFIED 4/4): 57 live stores, 1,586 task + 1,398 prompt texts, the four legs green — detections 2 (the migrated instrument's signature: the retired string match yields 1), the tripwires silent, the causes [], plain purity 0, prompt refusals 0; the wide grade's first corpus-scale receipt. THE HONEST FINDINGS RIDING THE RECORD: the receipt's freshness rests on structural evidence (no date line, no stat surface — the write law, the face match, the timing nest, the corpus shape, the detections fingerprint); THE SECOND FORM — the lane discovery's 2-of-2 counts text forms, the receipt's 2 counts preset-passes of the one grammar-caught form (the either-anchored \"your design choice\"); the second form (the bare-or \"the choice is yours\") rides the corpus but does not raise the field, the exclusion mechanism uncheckable from the seat (the hikari wall) — NAMED FOR THE RENDERER'S CENSUS (the next stage's keying input); the corpus moved past the receipt (the strategies store's own rows postdating the fire). THE LEG'S PACKETS: warmup/measurement, warmup/measurement-diagnosis, warmup/measurement-migration, warmup/measurement-refire — all COMPLETE; the release leg (the-warmup/release, G-WARMUP-RELEASE) stands next.",
+        "ruled_at": "2026-12-11",
+        "why": "The gate's conditions verified whole at the second read: the matrix re-fired with the field (keisan's traces, the labeled positives' counts), the migration applied on disk (the field key, zero findings), the 4/4 at the collaborator's hand with the detections counted in the field (the receipt present, fresh, and verified), the diagnosis filed — the offloaded_forks discipline's measured leg complete; the 0.2.1 ship's last gate before the release."
+      }
+    ],
+    "stop_conditions": [
+      "the offloaded_forks field shipped at 0.2.1 with the full discipline green (pin, build, matrix, refire, gates)",
+      "the strategy renderer's four strategies pinned at the battery and green at the engine",
+      "the qwen4 harness's first grade recorded — the floor-model receipt (whole vs decomposed execution, the stall family's signals the metric)",
+      "a strategy fails to improve clarity at the floor tier across two consecutive batteries — the strategy re-ruled or retired, never padded"
+    ],
+    "record_layout": "in-repo",
+    "landing_rhythm": "one-commit-per-increment"
+  },
+  "open_questions": [
+    {
+      "id": "Q-warmup-field",
+      "question": "The ruled queue's first act (Q-release-0.2.0's disposition, 2026-12-11 — the queued cure; the arc's founding directive two): THE OFFLOADED_FORKS ADVISORY FIELD — 0.2.1's first act, through the full discipline (pin, build, matrix, refire), never a rider. The shape: the advisory report (Q-release-verbs' three-class density, threshold-free, lane-indexed, never a veto) gains its fourth class — machine-readable offload detection, the lane discovery's string-match measurement (the refire suite's labeled_detected, matching \"unresolved\" in the found line) becoming a first-class field every consumer can key on. THE MEASURED BASIS: the lane discovery (the refire diagnosis, packet refire-diagnosis) — the family's offloaded choices ride the PROMPT field of dispatch events (0 of 18 labeled task texts carries an offload form; 2 of 2 occurrences in prompts, the full compositions), where the ruled doctrine holds measure-only; the engine's found line already names the offload there (the render's note); the field turns that string evidence into structure. OPEN SUB-QUESTIONS NEEDING THE COLLABORATOR'S RULING: (1) THE FIELD'S SHAPE — a bare count (int, the ADVISORY_KEYS pattern: \"offloaded_forks\": N) or a structured report (each fork's text + state, the resolution-state signal machine-readable)? (2) THE RESOLUTION STATE RIDES TOO — one field (offloaded forks only) or two (offloaded_forks + resolved_forks, the demotions countable — the strategy surface's keying input: the class split fires on offloaded, the healthy styles show resolved)? (3) THE PRESET SCOPE — the fork detection is cue-gated today (the counting dialect); the advisory is preset-independent — does the field report at both presets (the detection running cue-gated, the field riding whatever was measured) or cue-gated whole (the advisory carrying the field only under the cues)? (4) THE SHIP SHAPE — 0.2.1: the pin authored RED (the battery's advisory pins extend: the field present, the labeled texts' expectations counted, the healthy texts' zeros), the engine to the battery, the matrix re-fired, the refire re-fired (the labeled band's prompt-field detections counted in the field — the suite's labeled_detected assertion migrating to the field), the version at the one source, the docs riders (the README's advisory bullet, the CHANGELOG line), the standing gates (repack, walk at 0.2.1, publish, the hikari pin — the window now open at >=0.2.0,<0.3).",
+      "status": "ruled",
+      "rulings": [
+        {
+          "text": "RULED (the collaborator, 2026-12-12 — verbatim ratification: \"proceed with all recommendations\"; suisen's packet warmup/ruling adopted WHOLE, reports/warmup/ruling.md, every citation verified against the filings): THE FIELD'S SHAPE — a bare count, int, the ADVISORY_KEYS pattern: \"offloaded_forks\": N as the advisory dict's fourth class, never a structured per-fork report (the renderer keys on counts; the harness counts; the found line already carries each fork verbatim — the found-line law: the field is additive structure, never a replacement; a structured report would duplicate the evidence in a second shape, the redundancy class the deaths killed, and widen the gaming surface). THE RESOLUTION STATE RIDES TOO — TWO FIELDS: offloaded_forks + resolved_forks (the census ruled the resolution state THE separator — an instrument that measures half a separator is half blind; the six healthy fixtures' two countable signatures: the demotion styles PRICED_FORKS/RESOLVED_BY_DEFAULT/GRANTED_CHOICE at resolved_forks=1, the fence styles NEGATED_DECIDE/PRE_ADJUDICATED_SPEC/NOMINALIZED_DEFAULT at 0/0 — the healthy band's anatomy made machine-readable; the must-not-fire verification positive instead of absent; the cost one int, not one mechanism — the state determination already runs per fork). THE BOUNDARY: three states, two fields — a fork is offloaded XOR resolved XOR unpriced; the unpriced class needs no third field (it rides the count and the found line verbatim); a third field would be padding. AGAINST INSTINCT, ADOPTED AS RECOMMENDED: the lean instinct said one field — overruled because the strategy surface reads the MIX, and a mix that cannot say \"healthy choice-style\" is missing its healthiest measured signal. THE PRESET SCOPE — BOTH PRESETS: the fork-state detection measures cuelessly at every verdict; the purity veto and the cluster counting stay cue-gated exactly as they are; the plain preset's doctrine fields (expected/found/next_action/exit_code) stay byte-identical, only the advisory gaining honest numbers (the shipped density the standing precedent — _advisory runs preset-independent today; a cue-gated zero would be \"not measured\" wearing \"none\"'s clothes — the found-line law's violation in structure; the 16.1% lesson one axis over). THE SHARPEST PIN RULED INTO THE BATTERY: OFFLOADED_FORK at plain/task → exit 0, found byte-identical empty, offloaded_forks=1 — the data/refusal split visible in one verdict: the measurement present where the veto never fires; the lane discovery in machine-readable form. THE SHIP SHAPE — THE FULL DISCIPLINE, NO RIDER: the eight-pin battery extension RED (the field pair at every verdict both lanes; the labeled pair counted; the six healthy fixtures' signatures; the three-state boundary; the plain-preset pair; the prompt-lane pin; determinism extended; the provenance citing the ruling and the lane discovery); the engine to the battery by the exact-task form (measure.py's state walk cueless, the count and veto consulting the cue gate unchanged, judge.py's advisory gaining the two ints, THE FOUND LINE UNTOUCHED, ruff+pyright 0/0); keisan's matrix with the field as its new column (the same 40-row battery, the verdicts unchanged by construction, the k=3 Wilson bound carried); make refire 4/4 with the labeled_detected assertion migrated from the string match to the field key; togo's docs riders (the README's advisory bullet and example dict, the CHANGELOG line; the manifest verified not owed); the walk UNCHANGED (its literals pin the CLI's rendered face — the unchanged walk the additive-surface and behavior-freeze proof); the tag at the walk's green; the publish receipt priced first-hand; the hikari pin act's receipt — 0.2.1 inside the open window, no widening owed, the bounded-pin discipline's receipt. WHAT THE SHIP DOES NOT DO: no rider (no lexicon admissions, no renderer bytes, no harness bytes, no CLI face changes); the veto stays task-lane and refusal-shaped; determinism unconditional.",
+          "ruled_at": "2026-12-11",
+          "actor": "shinko"
+        }
+      ],
+      "resolution": "RULED (2026-12-12): the offloaded_forks advisory field ships at 0.2.1 — two int fields (offloaded_forks + resolved_forks, the three-states-two-fields boundary: offloaded XOR resolved XOR unpriced, the unpriced class riding the count and the found line, no third field), cueless detection at both presets (the measurement always on; the refusal and the count stay cue-gated; the plain verdict's doctrine fields byte-identical), through the full discipline (the eight-pin battery extension RED, the engine to the battery with the found line untouched, the matrix with the field as its new column, the refire's labeled_detected migrated to the field key, the docs riders, the walk unchanged as the behavior-freeze proof, the tag at the walk's green, the publish receipt, the hikari bounded-pin receipt inside the open window >=0.2.0,<0.3), no rider beside it."
+    }
+  ]
+}

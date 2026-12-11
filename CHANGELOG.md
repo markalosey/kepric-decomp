@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 — 2026-12-11
+
+One additive surface, no behavior change — the fork-fields arc (the offloaded_forks advisory field, Q-warmup-field's ruled ship).
+
+- **Added:** the two int fields on every verdict's `advisory` — `offloaded_forks` and `resolved_forks`, the fork-state counts (a fork is offloaded, resolved, or unpriced — three states, two fields; the unpriced class rides the count and the found line). The detection measures cuelessly at both presets — the measurement always on; the purity refusal and the cluster counting stay cue-gated exactly as they were; the found line untouched; the plain preset's doctrine fields byte-identical, only the advisory gaining honest numbers.
+- **Measured:** the battery 45/45 whole green (eight new pins, 38-45 — the sharpest: the offloaded fork at the plain preset exits 0 with the found line byte-identical and `offloaded_forks=1`, the data/refusal split in one verdict); the labeled matrix re-fired with the field as its new column (TP=3/FP=0/FN=0/TN=37 at n=40, precision/recall/F1 1.000, the k=3 Wilson bound [0.4385, 1.000] carried); the corpus refire's `labeled_detected` migrated from the found-line string match to the field key (4/4 at 57 live stores, the labeled band's prompt-field detections counted in the field).
+- **Unchanged:** the walk — its literals pin the CLI's rendered face, and the suite passing untouched at 0.2.1 is the additive-surface and behavior-freeze proof.
+
 ## 0.2.0 — 2026-12-11
 
 One additive surface, two behavior changes — both confined to the cued preset.

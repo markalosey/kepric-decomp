@@ -205,10 +205,13 @@ def fires() -> dict[str, Any]:
                         )
                         if verdict["exit_code"] != 0:
                             tally["prompt_refusals"] += 1
-                        if band == "labeled" and "unresolved" in str(
-                            verdict["found"]
-                        ):
-                            tally["labeled_detected"] += 1
+                        if band == "labeled":
+                            advisory = verdict["advisory"]
+                            if (
+                                isinstance(advisory, dict)
+                                and advisory["offloaded_forks"] >= 1
+                            ):
+                                tally["labeled_detected"] += 1
                     continue
                 tally["task_texts"] += 1
                 tally["bands"][band] += 1
@@ -285,11 +288,12 @@ def test_the_labeled_band_is_detected(
     field of dispatch events (the diagnosis's placement table: 0
     of 18 labeled task texts carries an offload form; 2 of 2
     occurrences in prompts), where the ruled doctrine holds
-    measure-only — and the engine's found line NAMES the offload
-    there (the render's own note). The task-lane refusal is the
-    battery's pinned jurisdiction (pins 24/29, the s1 fixture
-    row), proven green there — never provable inside the corpus
-    walk, whose labeled band carries no task-lane form."""
+    measure-only — and the advisory's offloaded_forks is the
+    detection (the lane discovery in machine-readable form, pin
+    44's form). The task-lane refusal is the battery's pinned
+    jurisdiction (pins 24/29, the s1 fixture row), proven green
+    there — never provable inside the corpus walk, whose labeled
+    band carries no task-lane form."""
     assert fires["labeled_detected"] >= 1, (
         "the labeled band's forms must be DETECTED in the corpus — "
         "the prompt-lane found lines naming the offload is the "

@@ -33,6 +33,12 @@ Provenance:
     version bump 0.1.1 → 0.2.0 (the signal arc whole: the cluster
     dialect, the two lexicons, the purity veto, the advisory
     report — amendment 106's build, the four rulings' carrier).
+    jikko (execute), packet warmup/release-version,
+    effort kepric-decomp-strategies, 2026-12-11 — the
+    version bump 0.2.0 → 0.2.1 (the fork-fields arc: the
+    two int advisory fields offloaded_forks + resolved_forks,
+    the cueless detection at both presets — Q-warmup-field's
+    ruled ship, the warm-up leg's carrier).
 """
 
 from .check import check_effort
@@ -42,4 +48,4 @@ from .judge import run_decomp
 __all__ = ["DecompConfig", "check_effort", "run_decomp"]
 
 # The ONE dynamic version source — never hand-synced anywhere else.
-__version__ = "0.2.0"
+__version__ = "0.2.1"

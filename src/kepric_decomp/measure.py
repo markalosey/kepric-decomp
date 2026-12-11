@@ -108,6 +108,8 @@ class Inventory:
     dialects: tuple[tuple[str, tuple[str, ...]], ...]
     offload: tuple[str, ...] = ()
     resolved: str | None = None
+    offloaded_forks: int = 0
+    resolved_forks: int = 0
 
     def render(self) -> str:
         """Render the inventory as the found line — the count, the
@@ -283,9 +285,12 @@ def measure(text: str, config: DecompConfig) -> Inventory:
         total += len(headers)
 
     floor = 0
+    forks = _find_forks(text, tuple(claimed))
+    offloaded_forks = sum(1 for fork in forks if fork[2])
+    resolved_forks = sum(1 for fork in forks if fork[3])
     offload: tuple[str, ...] = ()
-    resolved: str | None = None
     if config.dispatch_cues:
+        offload = tuple(fork[2] for fork in forks if fork[2])
         inline_matches = tuple(_INLINE.finditer(text))
         claimed.extend(match.span() for match in inline_matches)
         inline = tuple(match.group(2) for match in inline_matches)
@@ -294,15 +299,10 @@ def measure(text: str, config: DecompConfig) -> Inventory:
             total += len(inline)
         for match in _APPLY_ALL.finditer(text):
             floor = max(floor, _convert_word(match.group(1)))
-        forks = _find_forks(text, tuple(claimed))
         choices = tuple(fork[1] for fork in forks if fork[0])
         if choices:
             dialects.append(("the unresolved choice", choices))
             total += len(choices)
-        offload = tuple(fork[2] for fork in forks if fork[2])
-        resolutions = [fork[3] for fork in forks if fork[3]]
-        if resolutions:
-            resolved = resolutions[0]
 
     if floor > 0:
         named: tuple[str, ...] = (
@@ -311,9 +311,13 @@ def measure(text: str, config: DecompConfig) -> Inventory:
         dialects.append(("the apply-all declaration", named))
     if floor > total:
         total = floor
+    resolutions = [fork[3] for fork in forks if fork[3]]
+    resolved = resolutions[0] if resolutions else None
     return Inventory(
         count=total,
         dialects=tuple(dialects),
         offload=offload,
         resolved=resolved,
+        offloaded_forks=offloaded_forks,
+        resolved_forks=resolved_forks,
     )

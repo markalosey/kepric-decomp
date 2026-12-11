@@ -663,7 +663,13 @@ NEXT_ACTION_CLASS_SPLIT = (
     "(one sized ask each)"
 )
 
-ADVISORY_KEYS = ("imperative_initial", "choice_verbs", "decision_nouns")
+ADVISORY_KEYS = (
+    "imperative_initial",
+    "choice_verbs",
+    "decision_nouns",
+    "offloaded_forks",
+    "resolved_forks",
+)
 
 
 # --- pin 17: the cluster dialect - either opens one decision item ---
@@ -912,3 +918,105 @@ def test_pin_37_the_advisory_report_is_lane_indexed() -> None:
         assert key in advisory, f"the advisory report must carry {key!r}"
         assert isinstance(advisory[key], int)
         assert advisory[key] >= 0
+
+# --- pins 38-45: the fork fields (Q-warmup-field's ruling, 2026-12-12) ---
+#
+# Two int fields join the advisory dict: offloaded_forks (the
+# unresolved class's count) and resolved_forks (the demoted
+# class's count) — the resolution-state separator made
+# machine-readable; the detection cueless at both presets (the
+# measurement always on; the refusal and the count stay
+# cue-gated); the three-states-two-fields boundary (offloaded XOR
+# resolved XOR unpriced — the unpriced class rides the count and
+# the found line, no third field).
+# The lane discovery rides the basis (the refire diagnosis: the
+# family's offloaded forms ride the prompt field — the detection
+# cueless so both lanes measure what the veto's task-lane scope
+# never fires on).
+
+
+def test_pin_38_the_labeled_pair_counts_offloaded() -> None:
+    verdict = _assert_doctrine(run_decomp(OFFLOADED_FORK, DecompConfig.cued()))
+    advisory = verdict["advisory"]
+    assert isinstance(advisory, dict)
+    assert advisory["offloaded_forks"] == 1
+    assert advisory["resolved_forks"] == 0
+
+
+def test_pin_39_entry_two_counts_offloaded() -> None:
+    verdict = _assert_doctrine(
+        run_decomp(OFFLOAD_ENTRY_TWO, DecompConfig.cued())
+    )
+    advisory = verdict["advisory"]
+    assert isinstance(advisory, dict)
+    assert advisory["offloaded_forks"] == 1
+    assert advisory["resolved_forks"] == 0
+
+
+def test_pin_40_the_healthy_signatures_split() -> None:
+    demotion_styles = (PRICED_FORKS, RESOLVED_BY_DEFAULT, GRANTED_CHOICE)
+    for fixture in demotion_styles:
+        verdict = _assert_doctrine(run_decomp(fixture, DecompConfig.cued()))
+        advisory = verdict["advisory"]
+        assert isinstance(advisory, dict)
+        assert advisory["offloaded_forks"] == 0
+        assert advisory["resolved_forks"] == 1
+    fence_styles = (NEGATED_DECIDE, PRE_ADJUDICATED_SPEC, NOMINALIZED_DEFAULT)
+    for fixture in fence_styles:
+        verdict = _assert_doctrine(run_decomp(fixture, DecompConfig.cued()))
+        advisory = verdict["advisory"]
+        assert isinstance(advisory, dict)
+        assert advisory["offloaded_forks"] == 0
+        assert advisory["resolved_forks"] == 0
+
+
+def test_pin_41_the_unpriced_state_rides_the_count() -> None:
+    verdict = _assert_doctrine(run_decomp(CLUSTER_TEXT, DecompConfig.cued()))
+    advisory = verdict["advisory"]
+    assert isinstance(advisory, dict)
+    assert advisory["offloaded_forks"] == 0
+    assert advisory["resolved_forks"] == 0
+    assert verdict["exit_code"] == 0
+    numbered = _assert_doctrine(
+        run_decomp(NUMBERED_CHOICE_LINE, DecompConfig.cued())
+    )
+    assert numbered["exit_code"] == 0
+    numbered_advisory = numbered["advisory"]
+    assert isinstance(numbered_advisory, dict)
+    assert numbered_advisory["offloaded_forks"] == 0
+    assert numbered_advisory["resolved_forks"] == 0
+
+
+def test_pin_42_the_plain_preset_measures_the_refusal_never_fires() -> None:
+    verdict = _assert_doctrine(run_decomp(OFFLOADED_FORK, DecompConfig.plain()))
+    assert verdict["exit_code"] == 0
+    assert verdict["found"] == FOUND_EMPTY
+    advisory = verdict["advisory"]
+    assert isinstance(advisory, dict)
+    assert advisory["offloaded_forks"] == 1
+
+
+def test_pin_43_the_plain_preset_unpriced_stays_byte_identical() -> None:
+    verdict = _assert_doctrine(run_decomp(CLUSTER_TEXT, DecompConfig.plain()))
+    assert verdict["exit_code"] == 0
+    assert verdict["found"] == FOUND_EMPTY
+    advisory = verdict["advisory"]
+    assert isinstance(advisory, dict)
+    assert advisory["offloaded_forks"] == 0
+    assert advisory["resolved_forks"] == 0
+
+
+def test_pin_44_the_prompt_lane_measures_the_fields() -> None:
+    verdict = _assert_doctrine(
+        run_decomp(OFFLOADED_FORK, DecompConfig.cued(), lane="prompt")
+    )
+    assert verdict["exit_code"] == 0
+    advisory = verdict["advisory"]
+    assert isinstance(advisory, dict)
+    assert advisory["offloaded_forks"] == 1
+
+
+def test_pin_45_determinism_extends_to_the_fields() -> None:
+    first = run_decomp(OFFLOADED_FORK, DecompConfig.cued())
+    second = run_decomp(OFFLOADED_FORK, DecompConfig.cued())
+    assert first == second
