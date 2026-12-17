@@ -51,6 +51,14 @@ Provenance:
     behaviors (the cluster dialect, the two lexicons, the purity
     veto, the advisory fields), authored RED by the exact-task
     apply, greened by the engine build (amendment 106).
+    jikko (execute), packet renderer/battery, effort
+    kepric-decomp-strategies, 2026-12-17 — pins 46-56, the
+    strategy battery: authored RED by construction per
+    Q-renderer-design's ruling (the enum three members + null,
+    the keying map, the amended fixture set), composed from
+    tansa's fixture census, rikai's mechanism read, the two
+    reviews (renderer/review-suisen, renderer/review-hyoka), and
+    Q-release-strategies — the strategies leg whole.
 """
 
 import dataclasses
@@ -1020,3 +1028,199 @@ def test_pin_45_determinism_extends_to_the_fields() -> None:
     first = run_decomp(OFFLOADED_FORK, DecompConfig.cued())
     second = run_decomp(OFFLOADED_FORK, DecompConfig.cued())
     assert first == second
+
+
+# --- pins 46-56: the strategy battery (Q-renderer-design, ruled 2026-12-17) ---
+#
+# The renderer's ship shape: a `strategy` field at the verdict — the
+# enum THREE members + null, byte-exact "class-split",
+# "per-decision-split", "per-item-split"; the class split at
+# offloaded_forks >= 1 (the gate's own veto bound); the per-decision
+# split at >= 2, superseding (never both emitted); the per-item split
+# at the NEW cueless counted_items key >= 3 (the numbered+header core,
+# measure.py:270-285); staging-discipline NOT a member; resolved_forks
+# carried but unused-by-the-renderer; the never-keys (exit_code, ok,
+# next_action, count, dialects, found, the offload tuple, raw size)
+# never keying. RED BY CONSTRUCTION — the strategy field and the
+# counted_items key are absent at the engine (0.2.1): the strategy
+# pins and the counted_items asserts fail at fire, the existing-field
+# asserts pass.
+
+
+OFFLOADED_MULTI_FORK = (
+    "Either the renderer lands the strategy field or the verdict stays "
+    "flat (your design choice, named in the report). Either the refire "
+    "manifest carries expected_strategy or the manifest rows stay bare — "
+    "your design choice, named at the landing. The census rides the "
+    "fork-count lane or the advisory map tonight. Land the field this "
+    "sitting."
+)
+
+OFFLOADED_MULTI_FORK_VARIANT = (
+    "Either the renderer lands the strategy field or the verdict stays "
+    "flat (your design choice, named in the report). Either the refire "
+    "manifest carries expected_strategy or the manifest rows stay bare — "
+    "your design choice, named at the landing. The census rides the "
+    "fork-count lane or the advisory map tonight, the choice is yours. "
+    "Land the field this sitting."
+)
+
+THREE_HEADER_TRIO = (
+    "PATCH 1 — land the strategy field at the verdict\n"
+    "TASK-2 — pin the battery red at fire\n"
+    "LEG 3 — fire the renderer build"
+)
+
+SIGNAL_FREE_PROSE = (
+    "The renderer emits its verdict whole. The battery pins the "
+    "strategy bytes at fire. The engine greens the pins in the next "
+    "unit."
+)
+
+THREE_LINE_BUNDLE = (
+    "Renew the renderer in one pass:\n"
+    "1. Land the strategy field at the verdict\n"
+    "2. Add the counted_items key to the advisory\n"
+    "3. Author the pins red"
+)
+
+TWO_LINE_BUNDLE = (
+    "Trim the renderer scope in one pass:\n"
+    "1. Keep the strategy field\n"
+    "2. Defer the compose op"
+)
+
+COMPOSED_FORK_LIST = (
+    "Either the renderer lands the strategy field or the verdict stays "
+    "flat (your design choice, named in the report). The census rides "
+    "the fork-count lane or the advisory map tonight, the choice is "
+    "yours.\n"
+    "1. Land the field at the verdict\n"
+    "2. Add the counted_items key\n"
+    "3. Author the pins red"
+)
+
+
+def test_pin_46_the_cued_offloaded_fork_emits_the_class_split() -> None:
+    verdict = _assert_doctrine(run_decomp(OFFLOADED_FORK, DecompConfig.cued()))
+    assert verdict["exit_code"] == 1
+    assert verdict["next_action"] == NEXT_ACTION_CLASS_SPLIT
+    advisory = verdict["advisory"]
+    assert isinstance(advisory, dict)
+    assert advisory["offloaded_forks"] == 1
+    assert verdict["strategy"] == "class-split"
+
+
+def test_pin_47_two_offloaded_forks_emit_the_per_decision_split() -> None:
+    verdict = _assert_doctrine(
+        run_decomp(OFFLOADED_MULTI_FORK, DecompConfig.cued())
+    )
+    assert verdict["exit_code"] == 1
+    advisory = verdict["advisory"]
+    assert isinstance(advisory, dict)
+    assert advisory["offloaded_forks"] == 2
+    assert verdict["strategy"] == "per-decision-split"
+
+
+def test_pin_48_three_offloaded_forks_keep_the_per_decision_split() -> None:
+    verdict = _assert_doctrine(
+        run_decomp(OFFLOADED_MULTI_FORK_VARIANT, DecompConfig.cued())
+    )
+    advisory = verdict["advisory"]
+    assert isinstance(advisory, dict)
+    assert advisory["offloaded_forks"] == 3
+    assert verdict["strategy"] == "per-decision-split"
+
+
+def test_pin_49_three_headers_emit_the_per_item_split() -> None:
+    verdict = _assert_doctrine(run_decomp(THREE_HEADER_TRIO, DecompConfig.cued()))
+    assert verdict["exit_code"] == 1
+    advisory = verdict["advisory"]
+    assert isinstance(advisory, dict)
+    assert advisory["counted_items"] == 3
+    assert verdict["strategy"] == "per-item-split"
+
+
+def test_pin_50_the_three_line_bundle_emits_the_per_item_split() -> None:
+    verdict = _assert_doctrine(run_decomp(THREE_LINE_BUNDLE, DecompConfig.cued()))
+    assert verdict["exit_code"] == 1
+    advisory = verdict["advisory"]
+    assert isinstance(advisory, dict)
+    assert advisory["counted_items"] == 3
+    assert verdict["strategy"] == "per-item-split"
+
+
+def test_pin_51_the_two_line_bundle_stays_null() -> None:
+    verdict = _assert_doctrine(run_decomp(TWO_LINE_BUNDLE, DecompConfig.cued()))
+    assert verdict["exit_code"] == 0
+    advisory = verdict["advisory"]
+    assert isinstance(advisory, dict)
+    assert advisory["counted_items"] == 2
+    assert verdict["strategy"] is None
+
+
+def test_pin_52_signal_free_prose_stays_null() -> None:
+    verdict = _assert_doctrine(run_decomp(SIGNAL_FREE_PROSE, DecompConfig.cued()))
+    assert verdict["exit_code"] == 0
+    assert verdict["found"] == FOUND_EMPTY
+    assert verdict["strategy"] is None
+
+
+def test_pin_53_the_fork_preempts_the_counted_list() -> None:
+    verdict = _assert_doctrine(
+        run_decomp(COMPOSED_FORK_LIST, DecompConfig.cued())
+    )
+    assert verdict["exit_code"] == 1
+    advisory = verdict["advisory"]
+    assert isinstance(advisory, dict)
+    assert advisory["offloaded_forks"] == 2
+    assert advisory["counted_items"] == 3
+    # the fork-preempts-counted precedence: per-decision-split only,
+    # never both emitted.
+    assert verdict["strategy"] == "per-decision-split"
+
+
+@pytest.mark.parametrize(
+    ("fixture", "member"),
+    [
+        (OFFLOADED_FORK, "class-split"),
+        (OFFLOADED_MULTI_FORK, "per-decision-split"),
+        (THREE_LINE_BUNDLE, "per-item-split"),
+    ],
+)
+def test_pin_54_strategy_is_preset_invariant(fixture: str, member: str) -> None:
+    plain = _assert_doctrine(run_decomp(fixture, DecompConfig.plain()))
+    cued = _assert_doctrine(run_decomp(fixture, DecompConfig.cued()))
+    assert plain["strategy"] == member
+    assert cued["strategy"] == member
+    # exit_code and next_action may differ across the presets — the
+    # strategy bytes alone are pinned identical.
+
+
+def test_pin_55_the_pass_silent_set_emits_null_byte_exact() -> None:
+    pass_silent = (
+        PRICED_FORKS,
+        RESOLVED_BY_DEFAULT,
+        GRANTED_CHOICE,
+        NEGATED_DECIDE,
+        PRE_ADJUDICATED_SPEC,
+        NOMINALIZED_DEFAULT,
+        PURE_DECISION,
+        MIXED_MARK_ONLY,
+        CLUSTER_TEXT,
+        PARTNERLESS_EITHER,
+        BARE_OR_JOIN,
+        HYPHENATED_BINARY_LANE,
+        TOKEN_LIST_ROW,
+        SINGLE_IMPERATIVE,
+        NO_DIALECT_PROSE,
+    )
+    for fixture in pass_silent:
+        verdict = _assert_doctrine(run_decomp(fixture, DecompConfig.cued()))
+        assert verdict["strategy"] is None
+
+
+def test_pin_56_determinism_extends_to_the_strategy() -> None:
+    first = run_decomp(OFFLOADED_MULTI_FORK, DecompConfig.cued())
+    second = run_decomp(OFFLOADED_MULTI_FORK, DecompConfig.cued())
+    assert first["strategy"] == second["strategy"]
