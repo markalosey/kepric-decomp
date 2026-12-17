@@ -28,8 +28,8 @@ Runs the artifact and reports the run: this seat never builds what it verifies, 
 | `glob` |  |
 | `grep` |  |
 | `junro` | packet report |
+| `kaidoku` | doc, locate, path, raw |
 | `lint` | check, typecheck |
-| `read` |  |
 | `test` |  |
 
 ## Artifact Contract
@@ -44,10 +44,14 @@ The verification report — instrument outputs verbatim, the run's own evidence,
 ## Standing Laws
 
 - kepric-decomp has NO worktrees and HAS a `.plans` directory — the efforts' stores live
-  there, git-tracked (the record home); the old package at kepric-clarity is READ-ONLY
-  REFERENCE — measured, cited by absolute path, never copied (the no-poisoning law);
-  the consumer seam and the measured dispatch corpus ride the hikari tree, cited by
-  absolute path, never hunted.
+  there, git-tracked (the record home) — and a `.plans/state/` engine-state home: the
+  content index (gitignored by the marked block, amendment 81's hygiene), the friction
+  ledger (git-tracked, CF-3b's record law), and the registry heartbeat's artifact home
+  `.plans/state/registry-heartbeat/` (the mint the only writer, re-fired at every package
+  write — DERIVED state, gitignored, never tracked) live there; the old package at
+  kepric-clarity is READ-ONLY REFERENCE — measured, cited by absolute path, never copied
+  (the no-poisoning law); the consumer seam and the measured dispatch corpus ride the
+  hikari tree, cited by absolute path, never hunted.
 - The emission is the convenor's — the convenor fires every scaffold emission from the
   seat; regens the collaborator's hands where unearned, restarts and git inits the
   collaborator's always.

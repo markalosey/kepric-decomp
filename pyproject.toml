@@ -18,7 +18,13 @@ name = "kepric-decomp"
 dynamic = ["version"]
 description = "A zero-dependency decomposition gate that counts the work items a text bundles and refuses the fat ones doctrine-shaped."
 readme = "README.md"
-requires-python = ">=3.11"
+# The ruled package floor — the matrix {3.12-3.14}, re-baselined 2026-12-17 at
+# the kiroku-migration window (the collaborator's ruling "move it up to 3.12":
+# the family's harness plane — kepric-kiroku at >=3.12 — joined at this tree,
+# the 3.11 split retired); the release's >=3.11 floor (the Q-release-repack
+# ruling, amendment 55's broken-window cure) superseded at the owner's
+# standing precedent.
+requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [
@@ -31,7 +37,6 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
 ]
@@ -45,7 +50,13 @@ Homepage = "https://github.com/markalosey/kepric-decomp"
 kepric-decomp = "kepric_decomp.command:main"
 
 [project.optional-dependencies]
-dev = ["pytest", "pyright", "kepric-calculate>=0.2.0,<0.3", "ruff"]
+# kepric-kiroku — the family's memory plane, a CONSUMER row (the kiroku
+# migration's decomp window): the [knowledge] extra the offered gate's
+# promise (the index floor aboard at one install); the bounded pin at
+# the family's 0.2 baseline admitting 0.2.8; the explicit index serves
+# only through the sources pin below — a member tool, never a
+# production dependency (the strategies store's sections untouched).
+dev = ["pytest", "pyright", "kepric-calculate>=0.2.0,<0.3", "ruff", "kepric-kiroku[knowledge]>=0.2.0,<0.3"]
 
 [tool.hatch.version]
 path = "src/kepric_decomp/__init__.py"
@@ -113,3 +124,19 @@ markers = [
     "refire: the corpus re-fire at the release gate — the union's dispatch texts over the engine; deselected by default; run with -m refire or make refire",
 ]
 addopts = ["-m", "not walk and not refire"]
+
+[[tool.uv.index]]
+# The kepric Gitea PyPI registry — kepric-kiroku's publish target (and the
+# family's), NEVER a resolution default (default = false + explicit = true —
+# the replacement trap's anti-form); the credentials ride the publish
+# hand's env (UV_INDEX_KEPRIC_USERNAME / UV_INDEX_KEPRIC_PASSWORD), never a file.
+name = "kepric"
+url = "https://gitea.kepric.io/api/packages/mlosey/pypi/simple/"
+publish-url = "https://gitea.kepric.io/api/packages/mlosey/pypi"
+default = false
+explicit = true
+
+[tool.uv.sources]
+# The consumer pin: the explicit index serves only through this row (the
+# decomp-inversion law — the pin the only lane consulting the registry).
+kepric-kiroku = { index = "kepric" }
