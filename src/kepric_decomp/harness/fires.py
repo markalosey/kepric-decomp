@@ -51,6 +51,7 @@ Provenance:
 
 import json
 import pathlib
+import time
 from datetime import datetime, timezone
 from typing import Any, cast
 
@@ -67,6 +68,7 @@ ASK_PATH = pathlib.Path(__file__).parent / "strategy-ask.md"
 DIST = pathlib.Path(__file__).parent.parent.parent.parent / "dist"
 ARCHIVE = DIST / "harness-receipts"
 CANONICAL = DIST / "harness-receipts.jsonl"
+RUNS = DIST / "harness-runs.log"
 
 
 def _parse_of(content: str | None) -> dict[str, Any]:
@@ -156,16 +158,34 @@ def _ask(
     """One ask with its rework loop — at most REWORK_BOUND
     attempts (never a fourth blind), the trigger the named
     predicate, every attempt receipted (the terminal state
-    recorded at the bound, never padded)."""
+    recorded at the bound, never padded); each attempt's
+    progress line printed and its receipt APPENDED at the
+    canonical home and the run log (the fire's liveness —
+    tail-able from the first ask, the receipts' final write
+    idempotent over the same bytes)."""
     receipts: list[dict[str, Any]] = []
     for attempt in range(1, REWORK_BOUND + 1):
+        started = time.monotonic()
         served = serve_ask(
             messages, pinned=pinned, enable_thinking=thinking
         )
+        elapsed = time.monotonic() - started
         receipt = _receipt(
             run, row, lane, attempt, messages, served, pinned, thinking
         )
         receipts.append(receipt)
+        line = (
+            f"{lane} {row.family} {row.label} "
+            f"attempt={attempt} {elapsed:.1f}s"
+        )
+        print(line, flush=True)
+        CANONICAL.parent.mkdir(parents=True, exist_ok=True)
+        with CANONICAL.open("a", encoding="utf-8") as log:
+            log.write(
+                json.dumps(receipt, sort_keys=True) + "\n"
+            )
+        with RUNS.open("a", encoding="utf-8") as log:
+            log.write(line + "\n")
         if not attempt_failed(receipt):
             break
     return receipts
@@ -239,16 +259,18 @@ def fires(
 def _write(receipts: tuple[dict[str, Any], ...], run: str) -> None:
     """The receipts' two homes — the archive preserved per run
     (regeneration never history destruction), the canonical
-    regenerated per fire (the walk-log precedent)."""
+    regenerated per fire (the walk-log precedent; the
+    incremental stream during the fire appended the same bytes
+    — the close's rewrite idempotent)."""
     ARCHIVE.mkdir(parents=True, exist_ok=True)
-    lines = [
+    body = "".join(
         json.dumps(receipt, sort_keys=True) + "\n"
         for receipt in receipts
-    ]
-    (ARCHIVE / f"{run}.jsonl").write_text(
-        "".join(lines), encoding="utf-8"
     )
-    CANONICAL.write_text("".join(lines), encoding="utf-8")
+    (ARCHIVE / f"{run}.jsonl").write_text(
+        body, encoding="utf-8"
+    )
+    CANONICAL.write_text(body, encoding="utf-8")
 
 
 def main() -> int:
