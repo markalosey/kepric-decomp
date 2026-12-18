@@ -88,6 +88,17 @@ def wilson(k: int, n: int) -> tuple[float, float]:
 
 def _rate(k: int, n: int) -> dict[str, Any]:
     """One rate with its bound — the summary's unit."""
+    if k < 0 or k > n:
+        raise ValueError(
+            "REFUSED — Expected: 0 <= k <= n at every rate "
+            "(the numerator inside its denominator's grain)\n"
+            f"Found: k={k}, n={n}\n"
+            "Next-action: a numerator outside its denominator "
+            "is a grain mismatch, never a rate — check the "
+            "counter's unit against the denominator it rides "
+            "(FR-MEM-0050's law: the rate refuses, wilson "
+            "never sees an impossible p)"
+        )
     if n <= 0:
         return {"k": 0, "n": 0, "rate": None, "low": None, "high": None}
     low, high = wilson(k, n)
@@ -224,6 +235,10 @@ def _lane_score(receipts: list[dict[str, Any]]) -> dict[str, Any]:
         )
         for receipt in receipts
     )
+    items_seen = sum(
+        len(receipt["measured"].get("row_items") or ())
+        for receipt in receipts
+    )
     rows: dict[str, bool] = {}
     for receipt in receipts:
         key = f"{receipt['label']}#{receipt['ordinal']}"
@@ -239,7 +254,7 @@ def _lane_score(receipts: list[dict[str, Any]]) -> dict[str, Any]:
         "rework": rework,
         "rework_per_ask": _rate(rework, asks),
         "skips": skips,
-        "skips_per_ask": _rate(skips, asks),
+        "skips_per_item": _rate(skips, items_seen),
         "per_row": {
             "rows": len(rows),
             "any_empty": any_empty,
@@ -279,7 +294,7 @@ def improves(family: dict[str, Any]) -> bool | None:
     for signal in (
         "empty_rate",
         "rework_per_ask",
-        "skips_per_ask",
+        "skips_per_item",
     ):
         if _worsens(decomposed[signal], whole[signal]):
             return False

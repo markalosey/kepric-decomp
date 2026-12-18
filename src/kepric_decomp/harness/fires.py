@@ -71,6 +71,7 @@ DIST = pathlib.Path(__file__).parent.parent.parent.parent / "dist"
 ARCHIVE = DIST / "harness-receipts"
 CANONICAL = DIST / "harness-receipts.jsonl"
 RUNS = DIST / "harness-runs.log"
+SUMMARY = DIST / "harness-summary.json"
 
 
 def _tally_of(
@@ -412,16 +413,28 @@ def main() -> int:
     try:
         probed = probe()
         receipts = tuple(fires(probed))
+        run = str(receipts[0]["run"]) if receipts else ""
+        _write(receipts, run)
+        body = json.dumps(
+            score(receipts), indent=2, sort_keys=True
+        )
+        SUMMARY.write_text(body, encoding="utf-8")
     except (FileNotFoundError, KeyError) as refused:
         print(f"REFUSED — {refused}")
+        return 1
+    except (TypeError, ValueError) as failed:
+        print(
+            "REFUSED — the summary's render failed; the "
+            "receipts are retained whole at "
+            f"{CANONICAL} and the archive — re-derive at the "
+            f"scorer's cure, never a re-fire: {failed}"
+        )
         return 1
     print(
         f"probe: on={probed.on_verdict} "
         f"off={probed.off_verdict} chosen={probed.chosen}"
     )
-    run = str(receipts[0]["run"]) if receipts else ""
-    _write(receipts, run)
-    print(json.dumps(score(receipts), indent=2, sort_keys=True))
+    print(body)
     return 0
 
 

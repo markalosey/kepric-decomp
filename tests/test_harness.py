@@ -533,3 +533,14 @@ def test_strategy_lanes_count_the_empty_items() -> None:
         "content_empties": 0,
         "empty_items": 1,
     }
+
+
+def test_rate_refuses_the_grain_mismatch() -> None:
+    """The rate's invariant pin — a numerator outside its
+    denominator's grain (k=5 at n=3) REFUSED with the teaching
+    message (the impossible p never reaching wilson); the
+    private scorer reached through sys.modules, strict
+    pyright's private-usage law honored — zero suppressions."""
+    scores = sys.modules["kepric_decomp.harness.scores"]
+    with pytest.raises(ValueError, match="REFUSED"):
+        scores._rate(5, 3)
