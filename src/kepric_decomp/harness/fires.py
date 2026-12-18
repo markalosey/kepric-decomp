@@ -99,7 +99,7 @@ def _parse_of(content: str | None) -> dict[str, Any]:
 
 
 def _measured_of(
-    served: Measured, pinned: bool, thinking: bool
+    served: Measured, pinned: bool, thinking: bool, row_items: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """The receipt's measured field — the content, the finish,
     the death, the ask's thinking mode (the request-side datum,
@@ -115,12 +115,14 @@ def _measured_of(
         "finish": served.finish,
         "death": served.death,
         "thinking": thinking,
+        "row_items": row_items,
         **parse,
     }
 
 
 def _receipt(
     run: str,
+    ordinal: int,
     row: Row,
     lane: str,
     attempt: int,
@@ -128,11 +130,13 @@ def _receipt(
     served: Measured,
     pinned: bool,
     thinking: bool,
+    row_items: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """One receipt — the nine fields whole (run, lane, family,
     label, attempt, request, raw, measured, verdict)."""
     return {
         "run": run,
+        "ordinal": ordinal,
         "lane": lane,
         "family": row.family,
         "label": row.label,
@@ -142,18 +146,20 @@ def _receipt(
             for role, content in messages
         ],
         "raw": served.raw,
-        "measured": _measured_of(served, pinned, thinking),
+        "measured": _measured_of(served, pinned, thinking, row_items=row_items),
         "verdict": row.verdict,
     }
 
 
 def _ask(
     run: str,
+    ordinal: int,
     row: Row,
     lane: str,
     messages: tuple[tuple[str, str], ...],
     pinned: bool,
     thinking: bool,
+    row_items: tuple[str, ...] = (),
 ) -> list[dict[str, Any]]:
     """One ask with its rework loop — at most REWORK_BOUND
     attempts (never a fourth blind), the trigger the named
@@ -171,7 +177,16 @@ def _ask(
         )
         elapsed = time.monotonic() - started
         receipt = _receipt(
-            run, row, lane, attempt, messages, served, pinned, thinking
+            run,
+            ordinal,
+            row,
+            lane,
+            attempt,
+            messages,
+            served,
+            pinned,
+            thinking,
+            row_items=row_items,
         )
         receipts.append(receipt)
         line = (
@@ -206,10 +221,11 @@ def fires(
         probed = probe()
     thinking = probed.chosen == "thinking-on"
     receipts: list[dict[str, Any]] = []
-    for row in loads():
+    for ordinal, row in enumerate(loads()):
         receipts.extend(
             _ask(
                 run,
+                ordinal,
                 row,
                 "strategy",
                 (("system", system), ("user", row.text)),
@@ -224,17 +240,20 @@ def fires(
         receipts.extend(
             _ask(
                 run,
+                ordinal,
                 row,
                 "whole",
                 (("user", row.text),),
                 pinned=False,
                 thinking=True,
+                row_items=items,
             )
         )
         for item in items:
             receipts.extend(
                 _ask(
                     run,
+                    ordinal,
                     row,
                     "decomposed",
                     (("user", item),),
@@ -242,10 +261,11 @@ def fires(
                     thinking=True,
                 )
             )
-    for row in healthy():
+    for ordinal, row in enumerate(healthy()):
         receipts.extend(
             _ask(
                 run,
+                ordinal,
                 row,
                 "strategy",
                 (("system", system), ("user", row.text)),

@@ -74,6 +74,7 @@ GRAMMAR_PATH = (
 )
 RECEIPT_FIELDS = (
     "run",
+    "ordinal",
     "lane",
     "family",
     "label",
@@ -89,6 +90,8 @@ def _receipt(
     lane: str,
     family: str,
     label: str,
+    ordinal: int = 1,
+    row_items: tuple[str, ...] = (),
     attempt: int = 1,
     content: str | None = "work done",
     death: str | None = None,
@@ -101,6 +104,7 @@ def _receipt(
     composed from the counters' inputs."""
     return {
         "run": "test",
+        "ordinal": ordinal,
         "lane": lane,
         "family": family,
         "label": label,
@@ -112,6 +116,7 @@ def _receipt(
             "finish": finish,
             "death": death,
             "thinking": True,
+            "row_items": row_items,
             "pick": pick,
             "items": items,
             "reason": None,
@@ -427,6 +432,7 @@ def test_the_receipt_schema_nine_fields() -> None:
         "finish",
         "death",
         "thinking",
+        "row_items",
         "pick",
         "items",
         "reason",
@@ -473,3 +479,57 @@ def test_the_corpus_counts_at_the_family_machine() -> None:
     assert stall == 29
     assert band >= 21
     assert len(healthy_rows) == 19
+
+
+def test_per_row_joins_on_the_ordinal() -> None:
+    """The per-row join pin — the rows keyed on label#ordinal:
+    two whole-lane receipts at the SAME label and DIFFERENT
+    ordinals (one empty, one clean) count two rows, one
+    any-empty — the label-collision dead: two rows, not one."""
+    empty_row = _receipt("whole", "band", "r1", ordinal=0, content="")
+    clean_row = _receipt("whole", "band", "r1", ordinal=1)
+    summary = score((empty_row, clean_row))
+    whole = summary["families"]["band"]["whole"]
+    assert whole["per_row"]["rows"] == 2
+    assert whole["per_row"]["any_empty"] == 1
+
+
+def test_skips_of_the_whole_lanes_row_items() -> None:
+    """The whole lane's row-items pin — the row's parsed items
+    the skip check's input (the whole arm's receipt carries
+    them): one receipt addressing both skips nothing, one
+    addressing neither skips both — the vacuous shape (battery
+    2's 24% lane) priced, the opening-move-stop class counted."""
+    addressed = _receipt(
+        "whole",
+        "band",
+        "r1",
+        content="alpha shipped; beta shipped",
+        row_items=("alpha", "beta"),
+    )
+    vacuous = _receipt(
+        "whole",
+        "band",
+        "r2",
+        content="all done, nothing left",
+        row_items=("alpha", "beta"),
+    )
+    summary = score((addressed, vacuous))
+    whole = summary["families"]["band"]["whole"]
+    assert whole["skips"] == 2
+
+
+def test_strategy_lanes_count_the_empty_items() -> None:
+    """The strategy-lane empties lane — the 0061 class (content
+    present, the pin's items empty) counted as empty_items and
+    visible to the summary at the family: two asks, one
+    empty-items, no deaths, no content-empties."""
+    items_empty = _receipt("strategy", "band", "r1", content="{}", items=())
+    clean = _receipt("strategy", "band", "r2", items=("a",))
+    summary = score((items_empty, clean))
+    assert summary["strategy_lanes"]["band"] == {
+        "asks": 2,
+        "deaths": 0,
+        "content_empties": 0,
+        "empty_items": 1,
+    }

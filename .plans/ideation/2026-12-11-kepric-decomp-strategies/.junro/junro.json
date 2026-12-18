@@ -1079,6 +1079,14 @@
         "actor": "shinko",
         "timestamp": "2026-12-18T03:40:48Z",
         "op": "add-ruling"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-harness-ruling\", \"ruling\": \"THE LOOP'S FIRST ITERATION RULED (the collaborator, 2026-12-18 — \\\"Iterate — battery 2\\\"): battery 2 fired after THREE cures in earn-order — (1) the row-ordinal receipt field (the true per-row grain: the band's per-row rates per-row, never per-store; keisan's 37-vs-39 conflation resolved), (2) the skip-counter's cure (the whole arm's return checked against the row's parsed items — the 24% vacuous lane a MEASURED signal at battery 2, never a raw-read-only finding), (3) the strategy-lane empties lane (the empty-items events counted — the 0061 class visible to the four signals); the bundle dispositioned ACCEPT-THE-HONEST-STOP-2 (the near-structural null, shindan's reading: the bundle texts are incident-report shapes, 0-vs-0 regardless of decomposition — battery 2's repeat null formally closes the bundle lane as \\\"the failure surface unmeasurable at this serve\\\", never padded, keisan's closure-words carried); the band and stall re-fires FREE under the non-evidential clause (the transport-driven signals' counts held at 0); the size key NOT a battery-2 blocker — the renderer's own follow-up increment, EARNED on the priced datum (staging 47.1% [35.9, 58.7] of the 70 blind-spot picks), its design a ruled leg after the loop closes. The stable size key's design question carried to the record: what text-derived signal the 33 staging picks key on — a floor-informed design leg, never a battery-2 rider.\"}",
+        "ruled_at": "2026-12-18",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-18T14:07:21Z",
+        "op": "add-ruling"
       }
     ],
     "stop_conditions": [
@@ -1142,6 +1150,11 @@
       "rulings": [
         {
           "text": "THE ROSTER'S RECOVERY (the loader's composition, ruled at the convenor's seat 2026-12-18, riding the roster-read's reconciliation): THE STALL FAMILY'S 29 = the mine's 33-handle roster minus its own four label-named non-members — 0173 the COUNTER-DATUM (the lawful ~150-word form, the 5.33× ratio's other pole — a healthy specimen, never a stall member), 0607 the CONTROL (the empty-return class striking independent of composition — a control, never a member), 0608/0609 the CORRUPTION pair (a different failure mode, never the silent-stall) — the mine's own grep-verified count (29) and its own labels the binding evidence; the exclusion NAMED at the loader's docstring and provenance, never silent. THE BUNDLE FAMILY'S 10 (the mine's 8+2) — zero delta, the ledger-of-record split carried (hikari MAIN: 0047/0049/0051/0066/0269/0498/0016/0112; this tree: 0014/0022). THE B/C ROWS' TEXT COMPOSITION — the ledger entry's own verbatim record (the surface, the attempted, the happened, the effect — four fields, the record's verbatim core) as the row's text: the census's own corpus home (\"the ledger rows at the two ledgers\"), uniform across both families, never special-cased; the real-dispatch-text upgrade for named handles a follow-up lane (the handle-to-event mapping not recorded for 8 of the 10 bundle handles), never silently folded. THE FAMILY-A SHAPE — the band's rows = ALL dispatch texts (task and prompt fields) at the nine named stores, the count corpus-dependent (append-only growth), the census's 21 the sweep's floor (the pin asserts the floor, never a hard count); the healthy map's 19 fixed (one specimen per store, the append-stable first-text rule).",
+          "ruled_at": "2026-12-18",
+          "actor": "shinko"
+        },
+        {
+          "text": "THE LOOP'S FIRST ITERATION RULED (the collaborator, 2026-12-18 — \"Iterate — battery 2\"): battery 2 fired after THREE cures in earn-order — (1) the row-ordinal receipt field (the true per-row grain: the band's per-row rates per-row, never per-store; keisan's 37-vs-39 conflation resolved), (2) the skip-counter's cure (the whole arm's return checked against the row's parsed items — the 24% vacuous lane a MEASURED signal at battery 2, never a raw-read-only finding), (3) the strategy-lane empties lane (the empty-items events counted — the 0061 class visible to the four signals); the bundle dispositioned ACCEPT-THE-HONEST-STOP-2 (the near-structural null, shindan's reading: the bundle texts are incident-report shapes, 0-vs-0 regardless of decomposition — battery 2's repeat null formally closes the bundle lane as \"the failure surface unmeasurable at this serve\", never padded, keisan's closure-words carried); the band and stall re-fires FREE under the non-evidential clause (the transport-driven signals' counts held at 0); the size key NOT a battery-2 blocker — the renderer's own follow-up increment, EARNED on the priced datum (staging 47.1% [35.9, 58.7] of the 70 blind-spot picks), its design a ruled leg after the loop closes. The stable size key's design question carried to the record: what text-derived signal the 33 staging picks key on — a floor-informed design leg, never a battery-2 rider.",
           "ruled_at": "2026-12-18",
           "actor": "shinko"
         }

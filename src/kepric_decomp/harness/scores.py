@@ -220,14 +220,14 @@ def _lane_score(receipts: list[dict[str, Any]]) -> dict[str, Any]:
     skips = sum(
         skips_of(
             str(receipt["measured"]["content"] or ""),
-            tuple(receipt["measured"]["items"] or ()),
+            tuple(receipt["measured"].get("row_items") or ()),
         )
         for receipt in receipts
     )
     rows: dict[str, bool] = {}
     for receipt in receipts:
-        label = str(receipt["label"])
-        rows[label] = rows.get(label, False) or (
+        key = f"{receipt['label']}#{receipt['ordinal']}"
+        rows[key] = rows.get(key, False) or (
             empty_class(receipt) is not None
         )
     any_empty = sum(1 for hit in rows.values() if hit)
@@ -301,12 +301,28 @@ def score(receipts: tuple[dict[str, Any], ...]) -> dict[str, Any]:
         family: {"agree": 0, "disagree": 0, "denominator": 0}
         for family in ("band", "bundle", "stall", "healthy")
     }
+    strategy_lanes: dict[str, dict[str, int]] = {
+        family: {
+            "asks": 0,
+            "deaths": 0,
+            "content_empties": 0,
+            "empty_items": 0,
+        }
+        for family in ("band", "bundle", "stall", "healthy")
+    }
     for receipt in receipts:
         family = str(receipt["family"])
         lane = str(receipt["lane"])
         if lane in ("whole", "decomposed"):
             families[family][lane].append(receipt)
             continue
+        strategy_lanes[family]["asks"] += 1
+        if receipt["measured"]["death"] is not None:
+            strategy_lanes[family]["deaths"] += 1
+        elif not receipt["measured"]["content"]:
+            strategy_lanes[family]["content_empties"] += 1
+        elif not receipt["measured"]["items"]:
+            strategy_lanes[family]["empty_items"] += 1
         pick = receipt["measured"]["pick"]
         verdict = agreement_of(receipt)
         if verdict is None:
@@ -334,5 +350,6 @@ def score(receipts: tuple[dict[str, Any], ...]) -> dict[str, Any]:
         "agreement": agreement,
         "silence_band": silence,
         "blind_spot_band": blind_spot,
+        "strategy_lanes": strategy_lanes,
         "vacuous_note": VACUOUS_NOTE,
     }
