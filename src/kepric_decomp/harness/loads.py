@@ -38,6 +38,10 @@ Provenance:
     counter-datum, 0607 the control, 0608/0609 the corruption
     pair, the roster-read's reconciliation; Q-harness-ruling's
     shape).
+    The schema cure (2026-12-18, FR-MEM-0049): the two ledgers'
+    true schema honored — the surface-bearing list-join (the
+    triage state-records skipped) and the mine's sub-entry
+    suffix convention (0179a/0179b the records under FR-MEM-0179).
 """
 
 import json
@@ -74,8 +78,8 @@ BAND_STORES = (
     "2026-10-28-cure-arc-retro",
     "2026-10-01-vitals-extraction",
     "kepric-input",
-    "junro-visual-replay",
-    "friction-triage",
+    "noesis-presentation-prep/junro-visual-replay",
+    "2026-11-30-friction-triage",
 )
 
 HEALTHY_STORES = (
@@ -83,7 +87,7 @@ HEALTHY_STORES = (
     "2026-12-08-l2-users-authorization",
     "2026-12-07-l3-state-management",
     "2026-12-08-l4-operational-runtime",
-    "2026-12-06-l5.artifact-spec",
+    "2026-12-06-l5-artifact-spec",
     "2026-12-08-l6-versioning-export",
     "2026-12-06-l7-fused-vocabulary",
     "2026-12-07-l8-ui-delivery",
@@ -203,29 +207,73 @@ def _heart_of(store: str) -> pathlib.Path:
     )
 
 
-def _ledger_entries(path: pathlib.Path) -> dict[str, dict[str, object]]:
-    """One ledger's entries keyed by handle — the raw-file lane."""
-    entries: dict[str, dict[str, object]] = {}
+def _ledger_records(
+    path: pathlib.Path,
+) -> dict[str, list[dict[str, object]]]:
+    """One ledger's surface-bearing records per handle — the
+    friction records in file order (the two ledgers' true
+    schema, FR-MEM-0049's cure: hikari appends surface-less
+    triage state-records after the full ones — the surface's
+    presence the record test, the stubs skipped)."""
+    records: dict[str, list[dict[str, object]]] = {}
     for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         entry = json.loads(line)
         handle = entry.get("handle")
-        if isinstance(handle, str):
-            entries[handle] = entry
-    return entries
+        if isinstance(handle, str) and isinstance(
+            entry.get("surface"), str
+        ):
+            records.setdefault(handle, []).append(entry)
+    return records
+
+
+def _record_of(
+    records: dict[str, list[dict[str, object]]],
+    handle: str,
+) -> dict[str, object]:
+    """The roster handle's record — the suffixed forms index
+    into the handle's friction records (the mine's sub-entry
+    convention, the hikari-join's datum: 0179a and 0179b the
+    two records under FR-MEM-0179); the unsuffixed form takes
+    the first."""
+    suffix = handle[-1]
+    if suffix.isalpha() and suffix.islower():
+        base = handle[:-1]
+        index = ord(suffix) - ord("a")
+    else:
+        base = handle
+        index = 0
+    entries = records.get(base, [])
+    if index >= len(entries):
+        raise KeyError(
+            "REFUSED — Expected: "
+            f"{handle} at the ledger (the base {base}, "
+            f"the sub-index {index})\n"
+            "Found: absent\n"
+            "Next-action: the roster is fixed (the mine's "
+            "families); a miss is a corpus/ledger mismatch "
+            "— reconcile before firing"
+        )
+    return entries[index]
 
 
 def _record_text(entry: dict[str, object]) -> str:
     """The ledger record's verbatim core as the row's text — the
-    surface, the attempted, the happened, the effect (the census's
-    corpus home: the ledger rows themselves)."""
-    return "{}. Attempted: {} Happened: {} Effect: {}".format(
+    surface, the attempted, the happened, and the effect when
+    present (the three-field floor: hikari's FR-MEM-0180, a
+    correction entry per their corrections-as-new-entries law,
+    carries no effect — the record's own shape followed, never
+    forced; the singular exception named at the dump-scan)."""
+    text = "{}. Attempted: {} Happened: {}".format(
         entry["surface"],
         entry["attempted"],
         entry["happened"],
-        entry["effect"],
     )
+    effect = entry.get("effect")
+    if isinstance(effect, str) and effect:
+        text += f" Effect: {effect}"
+    return text
 
 
 def loads() -> tuple[Row, ...]:
@@ -246,24 +294,15 @@ def loads() -> tuple[Row, ...]:
                 )
             )
     ledgers = {
-        "local": _ledger_entries(LOCAL_LEDGER),
-        "hikari": _ledger_entries(HIKARI_LEDGER),
+        "local": _ledger_records(LOCAL_LEDGER),
+        "hikari": _ledger_records(HIKARI_LEDGER),
     }
     for family, roster in (
         ("bundle", BUNDLE_ROSTER),
         ("stall", STALL_ROSTER),
     ):
         for handle, ledger in roster:
-            entry = ledgers[ledger].get(handle)
-            if entry is None:
-                raise KeyError(
-                    "REFUSED — Expected: "
-                    f"{handle} at the {ledger} ledger\n"
-                    "Found: absent\n"
-                    "Next-action: the roster is fixed (the mine's "
-                    "families); a miss is a corpus/ledger mismatch "
-                    "— reconcile before firing"
-                )
+            entry = _record_of(ledgers[ledger], handle)
             text = _record_text(entry)
             rows.append(
                 Row(

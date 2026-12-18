@@ -445,15 +445,26 @@ def test_the_fixed_rosters() -> None:
 def test_the_corpus_counts_at_the_family_machine() -> None:
     """The corpus pins — the loaded counts at the family
     machine (the band's floor 21, append-only growth; the
-    fixed families exact); skip-loudly at the corpus's
-    absence, the reason named, never a silent pass."""
+    fixed families exact); at a seat TREE-CONFINED the pin
+    skips honestly (the seat cannot see the family trees —
+    the capability named, never the absence); at a seat that
+    CAN see them the corpus's absence REFUSES (the refusal is
+    a finding, never a skip — FR-MEM-0047's masking cure)."""
+    confined = not pathlib.Path(
+        "/Users/marklosey/projects/kepric/hikari"
+    ).is_dir()
     try:
         rows = loads()
         healthy_rows = healthy()
     except (FileNotFoundError, KeyError) as error:
-        pytest.skip(
-            "the corpus lives at the family's trees — "
-            f"{error}"
+        if confined:
+            pytest.skip(
+                "this seat is tree-confined — the family "
+                f"trees unreadable here: {error}"
+            )
+        pytest.fail(
+            "the corpus is ABSENT at a seat that can see the "
+            f"family trees — a finding, never a skip: {error}"
         )
     band = sum(1 for row in rows if row.family == "band")
     bundle = sum(1 for row in rows if row.family == "bundle")

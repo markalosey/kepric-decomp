@@ -254,13 +254,20 @@ def _write(receipts: tuple[dict[str, Any], ...], run: str) -> None:
 def main() -> int:
     """Fires the battery and prints the summary — the grade's
     read (the probe's receipt, the families' deltas at the four
-    signals, the bands' distributions, the agreement tallies)."""
-    probed = probe()
+    signals, the bands' distributions, the agreement tallies);
+    the corpus refusals CAUGHT at the entry (the ThreePart law:
+    the message always the envelope, never a traceback —
+    FR-MEM-0047's cure, the seats' zero-execution priced)."""
+    try:
+        probed = probe()
+        receipts = tuple(fires(probed))
+    except (FileNotFoundError, KeyError) as refused:
+        print(f"REFUSED — {refused}")
+        return 1
     print(
         f"probe: on={probed.on_verdict} "
         f"off={probed.off_verdict} chosen={probed.chosen}"
     )
-    receipts = tuple(fires(probed))
     run = str(receipts[0]["run"]) if receipts else ""
     _write(receipts, run)
     print(json.dumps(score(receipts), indent=2, sort_keys=True))
