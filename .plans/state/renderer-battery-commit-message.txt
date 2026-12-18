@@ -1,0 +1,7 @@
+the-renderer/battery: the strategy pins 46-56 — the RED battery by construction
+
+The renderer's battery authored to Q-renderer-design's ruled shape: the enum three members + null byte-exact (class-split, per-decision-split, per-item-split; staging-discipline deferred — the ruling's amendment); seven new constants (OFFLOADED_MULTI_FORK and its priced-witness variant, THREE_HEADER_TRIO, SIGNAL_FREE_PROSE, THREE_LINE_BUNDLE, TWO_LINE_BUNDLE, COMPOSED_FORK_LIST); pins 46-56 (the cued class-split lane, the per-decision ==2/==3 pair, the per-item headers/bundle, the negatives, the fork-preempts-counted composed pin, the preset-invariance parametrize, the pass-silent set, the determinism double-fire). RED receipt: 13 failed (KeyError 'strategy' / KeyError 'counted_items' — the new surfaces' absence, nothing else), 45 passed (the pre-existing pins green before and after); ruff+pyright zero/zero. The store's growth rides whole (the renderer stage's filings: the census, the mechanism read, the plan, the brief, the two reviews, the battery report; the gates PLAN/BRIEF/REVIEW/BATTERY closed green; Q-renderer-design ruled). The engine unit greens it next.
+
+Subtask: the-renderer/battery
+Agent: jikko
+Verified-by: renderer/battery

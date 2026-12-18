@@ -57,6 +57,11 @@ kepric-decomp = "kepric_decomp.command:main"
 # only through the sources pin below — a member tool, never a
 # production dependency (the strategies store's sections untouched).
 dev = ["pytest", "pyright", "kepric-calculate>=0.2.0,<0.3", "ruff", "kepric-kiroku[knowledge]>=0.2.0,<0.3"]
+# The harness extra — a MARKER, zero third-party (Q-harness-extra's ruling: the
+# llama.cpp/GBNF harness rides the opt-in lane, never the default; dependencies
+# = [] untouched at :44; the one-directional seam — the core's __init__ never
+# imports the harness; pip install -e '.[harness]' the family hand).
+harness = []
 
 [tool.hatch.version]
 path = "src/kepric_decomp/__init__.py"

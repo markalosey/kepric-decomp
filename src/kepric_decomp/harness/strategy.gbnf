@@ -1,0 +1,13 @@
+# The strategy output's grammar — the ruled closed inventory (Q-release-strategies' ruling;
+# the four members byte-exact; the empty items list legal — the empty-return signal measurable at the pin).
+root     ::= "{" ws "\"strategy\"" ws ":" ws strategy ws ","
+              ws "\"items\"" ws ":" ws items ws ","
+              ws "\"reason\"" ws ":" ws string ws "}"
+strategy ::= "\"class-split\"" | "\"per-decision-split\""
+           | "\"per-item-split\"" | "\"staging-discipline\""
+items    ::= "[" ws "]" | "[" ws string (ws "," ws string)* ws "]"
+string   ::= "\"" char* "\""
+char     ::= [^"\\\x7F\x00-\x1F] | "\\" escape
+escape   ::= ["\\\/bfnrt] | "u" hex hex hex hex
+hex      ::= [0-9a-fA-F]
+ws       ::= [ \t\n]*

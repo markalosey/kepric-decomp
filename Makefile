@@ -12,7 +12,7 @@
 #
 # Zero suppressions anywhere: a suppression is a ruling, and there is none.
 
-.PHONY: check lint typecheck guard-plans walk refire gallery
+.PHONY: check lint typecheck guard-plans walk refire gallery probe fire
 
 check: lint guard-plans ## the gate's check leg: ruff + the .plans/ tracked-never-ignored guard
 
@@ -54,3 +54,9 @@ refire: ## the corpus re-fire at the release gate — the marker-gated suite ove
 	uv run pytest -m refire
 gallery: ## the corpus's own local fire — the manifest's rows over the engine, the acceptance instrument
 	uv run python fixtures/run_gallery.py
+
+probe: ## the harness's thinking-mode probe — one pinned ask at each form, the chosen form named
+	uv run python -m kepric_decomp.harness.probe
+
+fire: ## the harness's battery — the labeled corpus whole vs decomposed at the ruled serve, the receipts at dist/
+	uv run python -m kepric_decomp.harness.fires

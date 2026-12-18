@@ -1,7 +1,7 @@
 <!-- regen: uv run python scripts/generation/kumi_views.py -->
 # Packet Report — renderer/refire-fire
 
-**Route:** strategies (executing) | **Events:** 5 | **Reports:** 2
+**Route:** strategies (executing) | **Events:** 7 | **Reports:** 3
 
 ## The packet's chain (ledger order)
 
@@ -12,6 +12,8 @@
 | 3 | result | shinko | 2026-12-18T00:36:26Z |
 | 4 | dispatch | shinko | 2026-12-18T00:36:32Z |
 | 5 | report | moho | 2026-12-18T00:40:30Z |
+| 6 | result | shinko | 2026-12-18T00:40:38Z |
+| 7 | report | shinko | 2026-12-18T00:57:51Z |
 ## Reported by kensho — 2026-12-18T00:36:21Z
 
 # THE RENDERER REFIRE-FIRE — THE FIRES NOT FIRED (packet renderer/refire-fire, 2026-12-17)
@@ -55,3 +57,16 @@ The walk's evidence is complete. The packet record itself carries the decisive c
 **§4 — next-action (the convenor's).** Fire the two targets at a true shell-bearing hand (the tree root; the corpus at /Users/marklosey/projects/kepric/hikari is present), or provision a make channel and re-dispatch unchanged — the read-back owed: the gallery's 30 PASS/FLIP lines + the flips count; the receipt whole at 12 lines, the two new strategy lines at their place; the deltas against the pre-apply counts; the four legs' zeros.
 
 **Disk state**: nothing written beyond the probes' own untracked pytest cache artifacts; the receipt untouched; no ledger mint, no store event, no commit.
+## Reported by shinko — 2026-12-18T00:57:51Z
+
+# THE RENDERER REFIRE-FIRE — THE HAND'S FIRE (packet renderer/refire-fire, 2026-12-17)
+
+[Filed by the convenor — shinko. THE FIRES AT THE HAND: the gate's own law names the hand ("the corpus refire re-fired at the hand"); three seats probed (execute, verify, walk), no make channel anywhere in this harness generation (FR-MEM-0042/0043); the ruling party fired the two instruments at their shell, the receipts pasted verbatim — recorded here whole. THE PACKET'S ARC: dispatched to kensho (BLOCKED — the channel finding), re-dispatched to moho (BLOCKED — the walk's premise false), COMPLETED at the hand.]
+
+THE HAND'S RECEIPTS VERBATIM:
+
+**make gallery** — `30 rows, 0 flips`: every row PASS at the strategy field — prompt-06 (count 14), prompt-07 (7), prompt-12 (3), prompt-16 (5), prompt-21 (47) → `'per-item-split'`; task-s1 (count 1, exit 1) → `'class-split'`; the other 24 rows → `None` (the healthy, boundary, and cued-only rows silent — the inline/apply-all arms never keying, the composition's derivation verified at the fired bytes, no FLIP anywhere).
+
+**make refire** — `4 passed, 70 deselected in 2.03s` (Python 3.13.9, pytest 9.2.0): the four legs green whole — the labeled band detected (leg a), the tripwires silent (leg b), the causes ruled (leg c), the invariants held (leg d: plain never purity, prompt never refuses). The receipt at dist/refire-receipt.txt regenerated at this fire, the two new strategy lines at their place (the union's strategies advisory; the labeled band's keyed bytes).
+
+THE GATE'S CONDITIONS, EACH SATISFIED: the renderer green at the engine (58/58); the battery whole green (58/58 — the 13 RED pins greened at the surfaces' supply); the corpus refire re-fired at the hand (this fire); the strategies advisory at the union (the receipt's lines); the tripwires silent (leg b); the labeled band keyed (leg a); ruff+pyright clean (jikko's receipts: zero/zero at every touched file); the exact-task form held (the composition at the convenor's seat, apply-then-verify at both apply legs — FR-MEM-0028's validated law).

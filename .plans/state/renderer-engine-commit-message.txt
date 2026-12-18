@@ -1,0 +1,7 @@
+the-renderer/engine: the strategy field green whole — the engine unit + the refire leg
+
+The renderer's engine authored to the battery and greened: judge.py's _render_strategy (the pure keying: the per-decision split at offloaded_forks >= 2, the class split at == 1, the per-item split at the cueless counted_items >= 3, null at the healthy mix) with the strategy field at all four verdict dicts; measure.py's counted_items (the cueless numbered/header core, outside the cues gate). The battery 58/58 — the 13 RED pins greened at the surfaces' supply. The refire leg: the manifest's expected_strategy on every row (the frozen corpus's third re-opening, riding Q-renderer-design), run_gallery.py asserting the field at the PASS/FLIP check, the refire suite's strategies advisory at the union (the counters, the receipt's two lines — advisory, never a gate), the four-leg bar unchanged. The gallery 30/30 PASS and the refire's four legs green at the hand (the receipt at dist/). ruff+pyright zero/zero at every touched file. The store's records ride whole (the renderer stage's filings: the engine-read, the refire-read, the engine-apply, the refire-apply, the refire-fire's two blocked returns; FR-MEM-0042/0043 minted — the make-channel class, three seats probed).
+
+Subtask: the-renderer/engine
+Agent: jikko
+Verified-by: renderer/engine-apply

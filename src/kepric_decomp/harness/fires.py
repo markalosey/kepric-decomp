@@ -1,0 +1,256 @@
+"""Fires the labeled battery whole vs decomposed at the pinned serve.
+
+Purpose:
+    The pairing executor (the census's map): per must-fire row
+    the strategy ask (pinned, the probe's chosen thinking form),
+    the whole execution (unpinned, thinking on, the text as one
+    turn), and the decomposed execution (the model's own parsed
+    items as separate unpinned turns — one ask per item, the
+    strategy-as-prescription the honest unit); the healthy rows
+    fire the strategy ask alone (the silence — no pair). The
+    rework loop at the fixed bound (three attempts, never a
+    fourth blind; the trigger scores.attempt_failed — the named
+    predicate); the receipts one JSON line per fired ask, the
+    nine fields (run, lane, family, label, attempt, request,
+    raw, measured, verdict), regenerated per fire at the
+    canonical home and PRESERVED per run at the archive
+    (regeneration never history destruction); the probe re-fired
+    first at every battery (the mutable serve — the form
+    re-earned, never assumed); the summary at the close (stdout
+    — the grade's read).
+
+Refuses when:
+    The environment's absence (serve_ask's own refusal — the
+    two vars named); the corpus's absence (loads' own loud
+    refusals). Nothing else: a dead ask is a measured receipt,
+    never a crash.
+
+Re-run:
+    A run-time instrument — the run id the receipt's own
+    identity (the UTC timestamp), the corpus bytes and the
+    serve's word the truth; the receipts regenerated per fire,
+    the archive preserved per run.
+
+Touches:
+    src/kepric_decomp/harness/fires.py alone at the composition;
+    reads strategy-ask.md and the corpus through loads, fires
+    the serve through serve_ask, writes the receipts at dist/.
+
+Provenance:
+    jikko (execute), packet harness/fires, effort
+    kepric-decomp-strategies, 2026-12-18 — the one-item law's
+    ninth sized ask (amendment 64); the composition the
+    convenor's (Q-harness-ruling's fire form; the brief's unit
+    (e); the census's pairing map).
+"""
+
+import json
+import pathlib
+from datetime import datetime, timezone
+from typing import Any, cast
+
+from kepric_decomp.harness.loads import Row, healthy, loads
+from kepric_decomp.harness.probe import probe
+from kepric_decomp.harness.scores import (
+    REWORK_BOUND,
+    attempt_failed,
+    score,
+)
+from kepric_decomp.harness.serves import Measured, serve_ask
+
+ASK_PATH = pathlib.Path(__file__).parent / "strategy-ask.md"
+DIST = pathlib.Path(__file__).parent.parent.parent / "dist"
+ARCHIVE = DIST / "harness-receipts"
+CANONICAL = DIST / "harness-receipts.jsonl"
+
+
+def _parse_of(content: str | None) -> dict[str, Any]:
+    """The pinned lane's parse — the grammar-guaranteed JSON read
+    (the pin makes the parse safe; the guard the receipt's own
+    honesty), the pick / items / reason carried, the empties
+    None."""
+    if not content:
+        return {"pick": None, "items": (), "reason": None}
+    try:
+        parsed = json.loads(content)
+    except ValueError:
+        return {"pick": None, "items": (), "reason": None}
+    if not isinstance(parsed, dict):
+        return {"pick": None, "items": (), "reason": None}
+    record = cast(dict[str, Any], parsed)
+    items: list[Any] | None = record.get("items")
+    return {
+        "pick": record.get("strategy"),
+        "items": (
+            tuple(items)
+            if isinstance(items, list)
+            and all(isinstance(item, str) for item in items)
+            else ()
+        ),
+        "reason": record.get("reason"),
+    }
+
+
+def _measured_of(served: Measured, pinned: bool) -> dict[str, Any]:
+    """The receipt's measured field — the content, the finish,
+    the death, and the pinned lane's parse (pick / items /
+    reason); the unpinned lanes carry the empty parse."""
+    parse = _parse_of(served.content) if pinned else {
+        "pick": None,
+        "items": (),
+        "reason": None,
+    }
+    return {
+        "content": served.content,
+        "finish": served.finish,
+        "death": served.death,
+        **parse,
+    }
+
+
+def _receipt(
+    run: str,
+    row: Row,
+    lane: str,
+    attempt: int,
+    messages: tuple[tuple[str, str], ...],
+    served: Measured,
+    pinned: bool,
+) -> dict[str, Any]:
+    """One receipt — the nine fields whole (run, lane, family,
+    label, attempt, request, raw, measured, verdict)."""
+    return {
+        "run": run,
+        "lane": lane,
+        "family": row.family,
+        "label": row.label,
+        "attempt": attempt,
+        "request": [
+            {"role": role, "content": content}
+            for role, content in messages
+        ],
+        "raw": served.raw,
+        "measured": _measured_of(served, pinned),
+        "verdict": row.verdict,
+    }
+
+
+def _ask(
+    run: str,
+    row: Row,
+    lane: str,
+    messages: tuple[tuple[str, str], ...],
+    pinned: bool,
+    thinking: bool,
+) -> list[dict[str, Any]]:
+    """One ask with its rework loop — at most REWORK_BOUND
+    attempts (never a fourth blind), the trigger the named
+    predicate, every attempt receipted (the terminal state
+    recorded at the bound, never padded)."""
+    receipts: list[dict[str, Any]] = []
+    for attempt in range(1, REWORK_BOUND + 1):
+        served = serve_ask(
+            messages, pinned=pinned, enable_thinking=thinking
+        )
+        receipt = _receipt(
+            run, row, lane, attempt, messages, served, pinned
+        )
+        receipts.append(receipt)
+        if not attempt_failed(receipt):
+            break
+    return receipts
+
+
+def fires() -> tuple[dict[str, Any], ...]:
+    """Fires the whole battery — the probe first (the chosen
+    form carried at every strategy ask), then per must-fire row
+    the strategy ask and both execution arms, per healthy row
+    the strategy ask alone; every ask receipted."""
+    run = datetime.now(timezone.utc).isoformat()
+    system = ASK_PATH.read_text(encoding="utf-8")
+    probed = probe()
+    thinking = probed.chosen == "thinking-on"
+    receipts: list[dict[str, Any]] = []
+    for row in loads():
+        receipts.extend(
+            _ask(
+                run,
+                row,
+                "strategy",
+                (("system", system), ("user", row.text)),
+                pinned=True,
+                thinking=thinking,
+            )
+        )
+        strategy_receipt = receipts[-1]
+        items = tuple(
+            strategy_receipt["measured"]["items"] or ()
+        )
+        receipts.extend(
+            _ask(
+                run,
+                row,
+                "whole",
+                (("user", row.text),),
+                pinned=False,
+                thinking=True,
+            )
+        )
+        for item in items:
+            receipts.extend(
+                _ask(
+                    run,
+                    row,
+                    "decomposed",
+                    (("user", item),),
+                    pinned=False,
+                    thinking=True,
+                )
+            )
+    for row in healthy():
+        receipts.extend(
+            _ask(
+                run,
+                row,
+                "strategy",
+                (("system", system), ("user", row.text)),
+                pinned=True,
+                thinking=thinking,
+            )
+        )
+    return tuple(receipts)
+
+
+def _write(receipts: tuple[dict[str, Any], ...], run: str) -> None:
+    """The receipts' two homes — the archive preserved per run
+    (regeneration never history destruction), the canonical
+    regenerated per fire (the walk-log precedent)."""
+    ARCHIVE.mkdir(parents=True, exist_ok=True)
+    lines = [
+        json.dumps(receipt, sort_keys=True) + "\n"
+        for receipt in receipts
+    ]
+    (ARCHIVE / f"{run}.jsonl").write_text(
+        "".join(lines), encoding="utf-8"
+    )
+    CANONICAL.write_text("".join(lines), encoding="utf-8")
+
+
+def main() -> int:
+    """Fires the battery and prints the summary — the grade's
+    read (the probe's receipt, the families' deltas at the four
+    signals, the bands' distributions, the agreement tallies)."""
+    probed = probe()
+    print(
+        f"probe: on={probed.on_verdict} "
+        f"off={probed.off_verdict} chosen={probed.chosen}"
+    )
+    receipts = tuple(fires())
+    run = str(receipts[0]["run"]) if receipts else ""
+    _write(receipts, run)
+    print(json.dumps(score(receipts), indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
