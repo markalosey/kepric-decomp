@@ -16,8 +16,9 @@ Purpose:
     machine, failing loud with the teaching line when the corpus
     is absent — never a silent skip (the walk precedent). The
     receipt is retained at dist/refire-receipt.txt, the tally
-    named per band; the per-text 0.1.x byte-identity is carried at
-    the pinned surface (the golden battery's 37 pins and the
+    named per band, the strategies advisory named at the union
+    (never a gate); the per-text 0.1.x byte-identity is carried at
+    the pinned surface (the golden battery's 56 pins and the
     gallery's 30 rows) — named as this suite's bound.
 
 Refuses when:
@@ -43,6 +44,11 @@ Provenance:
     make target in the linted tree; FR-MEM-0031's cure; the grade
     bar per the release recommendations (packet
     release-recommendations, ask 1).
+    shinko (convenor), the renderer ruling's refire extension,
+    2026-12-17 — the strategies advisory at the union
+    (Q-renderer-design): the counter at the tally, the labeled
+    band's keyed bytes, the receipt's two lines; the four-leg
+    bar unchanged (the strategy is advisory, never gating).
 """
 
 import json
@@ -144,6 +150,13 @@ def _cause_of(expected: object) -> str:
     return "OTHER"
 
 
+def _strategy_of(verdict: dict[str, object]) -> str:
+    """The verdict's strategy byte — the ruled member or 'null'
+    (the advisory's own form, never a gate)."""
+    strategy = verdict["strategy"]
+    return strategy if isinstance(strategy, str) else "null"
+
+
 @pytest.fixture(scope="module")
 def fires() -> dict[str, Any]:
     """Walk the corpus once — both presets, both lanes — and
@@ -168,6 +181,16 @@ def fires() -> dict[str, Any]:
         "labeled_purity": 0,
         "labeled_detected": 0,
         "labeled_task_refused": 0,
+        "strategies": {
+            "class-split": 0,
+            "per-decision-split": 0,
+            "per-item-split": 0,
+            "null": 0,
+        },
+        "labeled_strategies": {
+            "class-split": 0,
+            "per-decision-split": 0,
+        },
         "tripwire": [],
         "flips": [],
         "causes": set(),
@@ -205,6 +228,7 @@ def fires() -> dict[str, Any]:
                         )
                         if verdict["exit_code"] != 0:
                             tally["prompt_refusals"] += 1
+                        tally["strategies"][_strategy_of(verdict)] += 1
                         if band == "labeled":
                             advisory = verdict["advisory"]
                             if (
@@ -212,6 +236,10 @@ def fires() -> dict[str, Any]:
                                 and advisory["offloaded_forks"] >= 1
                             ):
                                 tally["labeled_detected"] += 1
+                                strategy = _strategy_of(verdict)
+                                tally["labeled_strategies"][
+                                    strategy
+                                ] += 1
                     continue
                 tally["task_texts"] += 1
                 tally["bands"][band] += 1
@@ -223,6 +251,8 @@ def fires() -> dict[str, Any]:
                 ):
                     tally["plain_purity"] += 1
                 cued_verdict = run_decomp(text, cued, lane="task")
+                tally["strategies"][_strategy_of(plain_verdict)] += 1
+                tally["strategies"][_strategy_of(cued_verdict)] += 1
                 cued_code = cued_verdict["exit_code"]
                 if cued_code != 1:
                     continue
@@ -269,6 +299,14 @@ def fires() -> dict[str, Any]:
     lines.append(f"baseline flips ({len(tally['flips'])}):")
     lines.extend(f"  {entry}" for entry in tally["flips"])
     lines.append(f"causes seen: {sorted(tally['causes'])}")
+    lines.append(
+        "strategies (the union's advisory, never a gate): "
+        + json.dumps(tally["strategies"], sort_keys=True)
+    )
+    lines.append(
+        "labeled strategies (the band's keying): "
+        + json.dumps(tally["labeled_strategies"], sort_keys=True)
+    )
     lines.append(
         f"timing: {elapsed:.2f}s (a measurement, labeled as such)"
     )

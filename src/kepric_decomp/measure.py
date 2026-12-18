@@ -102,7 +102,8 @@ _WORD_NUMBERS = {
 @dataclass(frozen=True)
 class Inventory:
     """Inventory carries a measurement — the count, its dialects,
-    and the choice state the resolution rule determined."""
+    the cueless counted core, and the choice state the resolution
+    rule determined."""
 
     count: int
     dialects: tuple[tuple[str, tuple[str, ...]], ...]
@@ -110,6 +111,7 @@ class Inventory:
     resolved: str | None = None
     offloaded_forks: int = 0
     resolved_forks: int = 0
+    counted_items: int = 0
 
     def render(self) -> str:
         """Render the inventory as the found line — the count, the
@@ -260,9 +262,11 @@ def _find_forks(
 def measure(text: str, config: DecompConfig) -> Inventory:
     """Measure the text's work items — the dialects recognized as
     lists, the cue-gated pair counted only under the dispatch cues,
-    the apply-all declaration flooring the count at its named N;
-    the unresolved choices counted under the cues, the resolution
-    rule demoting the resolved forks and naming the offloads."""
+    the apply-all declaration flooring the count at its named N,
+    the cueless numbered/header core carried as the counted_items
+    int; the unresolved choices counted under the cues, the
+    resolution rule demoting the resolved forks and naming the
+    offloads."""
     dialects: list[tuple[str, tuple[str, ...]]] = []
     total = 0
     claimed: list[tuple[int, int]] = []
@@ -284,6 +288,7 @@ def measure(text: str, config: DecompConfig) -> Inventory:
         dialects.append(("patch/task/leg headers", headers))
         total += len(headers)
 
+    counted_items = len(numbered) + len(headers)
     floor = 0
     forks = _find_forks(text, tuple(claimed))
     offloaded_forks = sum(1 for fork in forks if fork[2])
@@ -320,4 +325,5 @@ def measure(text: str, config: DecompConfig) -> Inventory:
         resolved=resolved,
         offloaded_forks=offloaded_forks,
         resolved_forks=resolved_forks,
+        counted_items=counted_items,
     )

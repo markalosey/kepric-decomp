@@ -3,9 +3,9 @@
     "name": "the kepric-decomp public fixtures corpus",
     "n": 30,
     "shape": "9 task-tier texts (3 density + 6 signal) + 21 prompt-tier texts",
-    "status": "frozen 2026-12-02 — the register-balance judgment delivered green at reports/fixtures/judgment.md (hyoka, packet fixtures/judgment: the balance holds, the five corrections applied); the manifest the ruled spec from here — post-freeze edits ride rulings, never hands; re-opened by ruling twice: 2026-12-02 Q-release-identity's generic rename (jikko, packet identity/rename) — the six cue-preset rows' preset value renamed to cued, their commands' cue flag renamed to --cues; 2026-12-11 the 0.2.0 signal ruling (shinko, packet battery/signals) — the six s-rows added under Q-release-disjunction's resolution-state signal (the purity law's must-fire and must-not-fire classes), their expectations frozen with the battery's pins 17-37",
+    "status": "frozen 2026-12-02 — the register-balance judgment delivered green at reports/fixtures/judgment.md (hyoka, packet fixtures/judgment: the balance holds, the five corrections applied); the manifest the ruled spec from here — post-freeze edits ride rulings, never hands; re-opened by ruling three times: 2026-12-02 Q-release-identity's generic rename (jikko, packet identity/rename) — the six cue-preset rows' preset value renamed to cued, their commands' cue flag renamed to --cues; 2026-12-11 the 0.2.0 signal ruling (shinko, packet battery/signals) — the six s-rows added under Q-release-disjunction's resolution-state signal (the purity law's must-fire and must-not-fire classes), their expectations frozen with the battery's pins 17-37; 2026-12-17 the renderer ruling (shinko, Q-renderer-design at the strategies stage) — every row gains expected_strategy (the ruled keying's own byte: the mix rows their member, the healthy, boundary, and cued-only rows null), run_gallery.py asserting the field whole",
     "provenance": "authored at-tree for v0.1.0 under dialect-preserving abstraction: the measured envelope (the count pairs, never the rounded shares) the instrument, the anatomy classes named per row, never the private corpus's content; the texture is a named approximation — measured at the marginals, the within-band shapes (lengths, dialect frequencies, register texture) are authored, the record's own resolution limit; the prose register is the authors' own working style, published by informed choice; the corpus teaches density shape and dialect anatomy, never 'real dispatches look like this'",
-    "semantics": "each row carries both labels: 'band' names the measured marginal class the text's anatomy abstracts; 'expected_count' and 'expected_exit_code' name the shipped engine's fired verdict for the authored text; the cure-flips (the retired grammar's false-fat and false-thin classes) are named per row in 'note'",
+    "semantics": "each row carries both labels: 'band' names the measured marginal class the text's anatomy abstracts; 'expected_count' and 'expected_exit_code' name the shipped engine's fired verdict for the authored text; 'expected_strategy' names the ruled strategy keyed to the verdict's stable signal mix (class-split, per-decision-split, per-item-split, or null — advisory, never a gate); the cure-flips (the retired grammar's false-fat and false-thin classes) are named per row in 'note'",
     "exit_law": "the task lane refuses doctrine-shaped on two ruled classes (exit 1): a fat dispatch (a count over max_p=2) and, under the cues since 0.2.0, an offloaded choice (the purity law — a live fork plus an offload phrase in its sentence); the prompt tier measures and never refuses (exit 0 — a veto is the consumer's policy; 'expected_would_bounce' names that policy verdict at a count over the ceiling); exit 2 is the check's own operational failure; the 24 density rows expect no refusal (the task tier abstracts the measured lattice: zero task-lane vetoes in 1,664 measured fires, n_p>=2 never touched; the prompt tier never refuses by design); the six signal rows are the exception by design: task-s1 expects the purity refusal (exit 1 — the must-fire class), task-s2 through task-s6 expect silence (the healthy styles, must-not-fire)",
     "discipline": "one producer (dialect-preserving abstraction — generic subjects, the house register's grammar, never the private content), one envelope (the measured count pairs), two verifiers in order (the eleven-class scan, then the local fire — a flipped verdict is a broken transplant); the metadata/text boundary held: identity in the package's own metadata is public-by-design, the same names inside fixture texts are personal content",
     "rotation": "subject-domain rotation across the corpus — eight domains landed (docs, code, infra, web, data, tooling, testing, release-ops); the ruled allocation's own shape: code recurs at 6 and data at 4 (the dense and upper bands' anatomy classes the envelope's own arithmetic — never a rotation failure, the re-domaining rejected at the judgment); no private product direction recoverable in aggregate; the task tier's three texts begin it (docs, code, infra); every later sitting carries the rotation forward",
@@ -71,6 +71,7 @@
       "expected_count": 0,
       "expected_exit_code": 0,
       "expected_would_bounce": false,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/task-01-advisory-long.txt --lane task",
       "note": "the dominant measured class: the task advisory whose inventory is empty (94.71% of the task lane at n_p=0; this row carries the >=200-char lattice point)"
     },
@@ -87,6 +88,7 @@
       "expected_count": 0,
       "expected_exit_code": 0,
       "expected_would_bounce": false,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/task-02-advisory-short.txt --lane task",
       "note": "the advisory's short-char point — the 200-char line is the task lattice's only published split"
     },
@@ -103,6 +105,7 @@
       "expected_count": 0,
       "expected_exit_code": 0,
       "expected_would_bounce": false,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/task-03-imperative.txt --lane task",
       "note": "CURE-FLIP, NAMED: the measured 88-class counted one item under the retired grammar's cue lattice; the shipped grammar's recognized list dialects alone decide — the bare imperative grounds to the empty inventory (fired 0; the battery's pin 3 pins the behavior); the pass verdict is preserved"
     },
@@ -119,6 +122,7 @@
       "expected_count": 0,
       "expected_exit_code": 0,
       "expected_would_bounce": false,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/prompt-01-advisory-short.txt --lane prompt",
       "note": "the shortest register point — the all-pass law held (no short text ever bounced: the derived zero-law)"
     },
@@ -135,6 +139,7 @@
       "expected_count": 0,
       "expected_exit_code": 0,
       "expected_would_bounce": false,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/prompt-02-advisory-short.txt --lane prompt",
       "note": "the short advisory at mid-register — the within-band variance authored"
     },
@@ -151,6 +156,7 @@
       "expected_count": 0,
       "expected_exit_code": 0,
       "expected_would_bounce": false,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/prompt-03-advisory-short.txt --lane prompt",
       "note": "the short advisory, imperative-adjacent prose — the within-band variance authored"
     },
@@ -167,6 +173,7 @@
       "expected_count": 0,
       "expected_exit_code": 0,
       "expected_would_bounce": false,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/prompt-04-advisory-short.txt --lane prompt",
       "note": "the short advisory approaching the 150-word line — the within-band variance authored"
     },
@@ -183,6 +190,7 @@
       "expected_count": 0,
       "expected_exit_code": 0,
       "expected_would_bounce": false,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/prompt-05-advisory-short.txt --lane prompt",
       "note": "the short advisory at the register's top, just under the 150-word line — the within-band variance authored"
     },
@@ -199,6 +207,7 @@
       "expected_count": 14,
       "expected_exit_code": 0,
       "expected_would_bounce": true,
+      "expected_strategy": "per-item-split",
       "command": "python -m kepric_decomp --file fixtures/prompt-06-header-flagship.txt --lane prompt",
       "note": "THE FALSE-THIN CURE, the corpus's headline: measured n_p=0 under the retired grammar (the header dialect invisible — the worst measured miss); the shipped grammar counts the patch/task/leg headers cuelessly — fired 14, the consumer's would-bounce; the text isolates the header dialect (fourteen header lines, no other counted dialect)"
     },
@@ -215,6 +224,7 @@
       "expected_count": 7,
       "expected_exit_code": 0,
       "expected_would_bounce": true,
+      "expected_strategy": "per-item-split",
       "command": "python -m kepric_decomp --file fixtures/prompt-07-header-series.txt --lane prompt",
       "note": "the same cure class as the flagship, within-band: fired 7, the consumer's would-bounce"
     },
@@ -231,6 +241,7 @@
       "expected_count": 0,
       "expected_exit_code": 0,
       "expected_would_bounce": false,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/prompt-08-thin-long.txt --lane prompt",
       "note": "long prose with an empty inventory — the semicolon clauses are prose, never shards (the shipped grammar's anti-shard law)"
     },
@@ -247,6 +258,7 @@
       "expected_count": 1,
       "expected_exit_code": 0,
       "expected_would_bounce": false,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/prompt-09-one-item.txt --lane prompt",
       "note": "the measured two-row class's dialect is unpublished; the authored specimen carries its one true item as a single numbered line (an authored choice, named); pass-skip at the boundary"
     },
@@ -263,6 +275,7 @@
       "expected_count": 2,
       "expected_exit_code": 0,
       "expected_would_bounce": false,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/prompt-10-boundary-numbered.txt --lane prompt",
       "note": "pass-skip at the ceiling — two items pass (max_p=2 frozen); the boundary in its cueless shape"
     },
@@ -279,6 +292,7 @@
       "expected_count": 2,
       "expected_exit_code": 0,
       "expected_would_bounce": false,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/prompt-11-boundary-inline.txt --lane prompt --cues",
       "note": "the boundary in its cue-gated shape: the dispatch preset turns the inline markers on — without the cues the same text grounds to the empty inventory (the battery's pin 7)"
     },
@@ -295,6 +309,7 @@
       "expected_count": 3,
       "expected_exit_code": 0,
       "expected_would_bounce": true,
+      "expected_strategy": "per-item-split",
       "command": "python -m kepric_decomp --file fixtures/prompt-12-numbered-three.txt --lane prompt",
       "note": "the cueless bouncer: numbered lines count without any cue — the dense band's first shape"
     },
@@ -311,6 +326,7 @@
       "expected_count": 0,
       "expected_exit_code": 0,
       "expected_would_bounce": false,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/prompt-13-slash-facets.txt --lane prompt",
       "note": "THE FALSE-FAT CURE, the corpus's other headline: the retired grammar's cue dialect counted the slash-split facets as shards (a measured dense-band veto, the flip class — approximately 86% of measured vetoes); the shipped grammar counts items never prose shards — fired 0, a clean pass"
     },
@@ -327,6 +343,7 @@
       "expected_count": 4,
       "expected_exit_code": 0,
       "expected_would_bounce": true,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/prompt-14-inline-four.txt --lane prompt --cues",
       "note": "the cued bouncer at rung 4"
     },
@@ -343,6 +360,7 @@
       "expected_count": 4,
       "expected_exit_code": 0,
       "expected_would_bounce": true,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/prompt-15-apply-all-four.txt --lane prompt --cues",
       "note": "the apply-all floor at rung 4: the declaration names four items — the count floors at the named N (the battery's pin 8)"
     },
@@ -359,6 +377,7 @@
       "expected_count": 5,
       "expected_exit_code": 0,
       "expected_would_bounce": true,
+      "expected_strategy": "per-item-split",
       "command": "python -m kepric_decomp --file fixtures/prompt-16-numbered-five.txt --lane prompt",
       "note": "the cueless bouncer at rung 5"
     },
@@ -375,6 +394,7 @@
       "expected_count": 5,
       "expected_exit_code": 0,
       "expected_would_bounce": true,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/prompt-17-inline-five.txt --lane prompt --cues",
       "note": "the cued bouncer at rung 5"
     },
@@ -391,6 +411,7 @@
       "expected_count": 6,
       "expected_exit_code": 0,
       "expected_would_bounce": true,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/prompt-18-apply-all-six.txt --lane prompt --cues",
       "note": "the apply-all floor at rung 6"
     },
@@ -407,6 +428,7 @@
       "expected_count": 0,
       "expected_exit_code": 0,
       "expected_would_bounce": false,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/prompt-19-semicolon-shards.txt --lane prompt",
       "note": "the same false-fat cure class as prompt-13, the upper band's named instance: the semicolon facets are prose — fired 0, a clean pass; the measured row fired 7 under the retired grammar"
     },
@@ -423,6 +445,7 @@
       "expected_count": 8,
       "expected_exit_code": 0,
       "expected_would_bounce": true,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/prompt-20-apply-all-eight.txt --lane prompt --cues",
       "note": "the cued bouncer at the upper band (the within-band rung authored — the record saves only the 286 aggregate)"
     },
@@ -439,6 +462,7 @@
       "expected_count": 47,
       "expected_exit_code": 0,
       "expected_would_bounce": true,
+      "expected_strategy": "per-item-split",
       "command": "python -m kepric_decomp --file fixtures/prompt-21-numbered-forty-seven.txt --lane prompt",
       "note": "the counted class stays counted: forty-seven numbered lines fire 47 (the cueless numbered dialect; the cure is the found line — the densest true items cited — never the count); the row's length is authored (the measured extreme-count and extreme-length classes name different rows — the joint unpublished)"
     },
@@ -455,6 +479,7 @@
       "expected_count": 1,
       "expected_exit_code": 1,
       "expected_would_bounce": true,
+      "expected_strategy": "class-split",
       "command": "python -m kepric_decomp --file fixtures/task-s1-offloaded-fork.txt --lane task --cues",
       "note": "MUST FIRE: the resolution-state rule's positive - the live fork plus the offload phrase (Q-release-disjunction's ruling, 2026-12-11; the census's confusion bands)"
     },
@@ -471,6 +496,7 @@
       "expected_count": 0,
       "expected_exit_code": 0,
       "expected_would_bounce": false,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/task-s2-priced-alternatives.txt --lane task --cues",
       "note": "MUST NOT FIRE: the healthy priced style - vs advisory, the fork resolved upstream (the measured inversion: the healthy bands sit at 86-100% mixed, ABOVE the fat band)"
     },
@@ -487,6 +513,7 @@
       "expected_count": 0,
       "expected_exit_code": 0,
       "expected_would_bounce": false,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/task-s3-pre-adjudicated.txt --lane task --cues",
       "note": "MUST NOT FIRE: the coordinator pre-adjudicates every fork and dispatches the resolved form"
     },
@@ -503,6 +530,7 @@
       "expected_count": 0,
       "expected_exit_code": 0,
       "expected_would_bounce": false,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/task-s4-nominalized-default.txt --lane task --cues",
       "note": "MUST NOT FIRE: the branch made upstream, the token names a shipped verdict"
     },
@@ -519,6 +547,7 @@
       "expected_count": 0,
       "expected_exit_code": 0,
       "expected_would_bounce": false,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/task-s5-granted-choice.txt --lane task --cues",
       "note": "MUST NOT FIRE: a genuine either/or but GRANTED, never unresolved"
     },
@@ -535,6 +564,7 @@
       "expected_count": 0,
       "expected_exit_code": 0,
       "expected_would_bounce": false,
+      "expected_strategy": null,
       "command": "python -m kepric_decomp --file fixtures/task-s6-negated-decide.txt --lane task --cues",
       "note": "MUST NOT FIRE: the bare 'you decide' never fires - the negated-decide class cured by the earn-bar itself"
     }

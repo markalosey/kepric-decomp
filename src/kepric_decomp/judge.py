@@ -5,8 +5,11 @@ Purpose:
     **overrides) measures the text — the kwarg > config > preset
     precedence — and returns the verdict mapping, the four consumed
     fields (expected / found / next_action / exit_code) plus the
-    lane field, ok, and the advisory report (the choice-language
-    density, lane-indexed, threshold-free). The task lane refuses
+    lane field, ok, the advisory report (the choice-language
+    density, lane-indexed, threshold-free), and the strategy field
+    (the ruled strategy keyed to the stable mix: the per-decision
+    split, the class split, the per-item split, or None — the
+    healthy mix silent). The task lane refuses
     doctrine-shaped on two ruled classes — fat dispatches and,
     under the cues, offloaded choices (exit 1); the prompt tier
     measures and never refuses (exit 0 — a veto is the
@@ -105,6 +108,22 @@ def _advisory(text: str) -> dict[str, int]:
     }
 
 
+def _render_strategy(advisory: dict[str, int]) -> str | None:
+    """Render the ruled strategy keyed to the advisory's stable mix
+    (Q-renderer-design's ruling): the offload forks first — the
+    per-decision split at two or more, the class split at one —
+    then the counted cueless core, the per-item split at three or
+    more; the healthy mix passes silent (None, never bytes; the
+    staging discipline rides the refusal path, never a member)."""
+    if advisory["offloaded_forks"] >= 2:
+        return "per-decision-split"
+    if advisory["offloaded_forks"] == 1:
+        return "class-split"
+    if advisory["counted_items"] >= 3:
+        return "per-item-split"
+    return None
+
+
 def resolve(
     config: DecompConfig | None, overrides: dict[str, object]
 ) -> DecompConfig:
@@ -145,6 +164,8 @@ def run_decomp(
     advisory = _advisory(text)
     advisory["offloaded_forks"] = inventory.offloaded_forks
     advisory["resolved_forks"] = inventory.resolved_forks
+    advisory["counted_items"] = inventory.counted_items
+    strategy = _render_strategy(advisory)
     if resolved.lane == "prompt":
         return {
             "expected": expected,
@@ -153,6 +174,7 @@ def run_decomp(
             "exit_code": 0,
             "ok": True,
             "lane": "prompt",
+            "strategy": strategy,
             "advisory": advisory,
         }
     if inventory.offload:
@@ -163,6 +185,7 @@ def run_decomp(
             "exit_code": 1,
             "ok": False,
             "lane": "task",
+            "strategy": strategy,
             "advisory": advisory,
         }
     if inventory.count > resolved.max_p:
@@ -177,6 +200,7 @@ def run_decomp(
             "exit_code": 1,
             "ok": False,
             "lane": "task",
+            "strategy": strategy,
             "advisory": advisory,
         }
     return {
@@ -186,5 +210,6 @@ def run_decomp(
         "exit_code": 0,
         "ok": True,
         "lane": "task",
+        "strategy": strategy,
         "advisory": advisory,
     }

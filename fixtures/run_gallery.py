@@ -4,7 +4,7 @@ Purpose:
     Walk manifest.json row by row, fire the engine over each text at
     the row's lane and preset, and print one line per fixture — PASS
     when the fired verdict matches the row's expected count, exit
-    code, and would-bounce, FLIP when it does not; the exit is 0
+    code, would-bounce, and strategy, FLIP when it does not; the exit is 0
     whole, 1 at any flip. The acceptance instrument AND the
     release-time re-fire instrument; never a pytest file (the CI
     gate never touches the corpus — the drift ruling).
@@ -49,6 +49,7 @@ class Row(TypedDict):
     expected_count: int
     expected_exit_code: int
     expected_would_bounce: bool
+    expected_strategy: str | None
 
 
 class Manifest(TypedDict):
@@ -86,13 +87,15 @@ def main() -> int:
             count == row["expected_count"]
             and verdict["exit_code"] == row["expected_exit_code"]
             and fired_bounce == row["expected_would_bounce"]
+            and verdict["strategy"] == row["expected_strategy"]
         )
         if not ok:
             flips += 1
         print(
             f"{row['id']}: {'PASS' if ok else 'FLIP'} "
             f"count {count} (expected {row['expected_count']}), "
-            f"exit {verdict['exit_code']}"
+            f"exit {verdict['exit_code']}, "
+            f"strategy {verdict['strategy']!r}"
         )
     print(f"{len(manifest['fixtures'])} rows, {flips} flips")
     return 1 if flips else 0
