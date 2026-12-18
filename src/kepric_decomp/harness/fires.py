@@ -18,6 +18,7 @@ Purpose:
     first at every battery (the mutable serve — the form
     re-earned, never assumed); the summary at the close (stdout
     — the grade's read).
+    the live tally and the snapshot banner (the humans' progress — the fire watchable without a second reader; the collaborator's ask, 2026-12-18).
 
 Refuses when:
     The environment's absence (serve_ask's own refusal — the
@@ -58,6 +59,7 @@ from typing import Any, cast
 from kepric_decomp.harness.loads import Row, healthy, loads
 from kepric_decomp.harness.probe import ProbeResult, probe
 from kepric_decomp.harness.scores import (
+    MEMBERS,
     REWORK_BOUND,
     attempt_failed,
     score,
@@ -69,6 +71,71 @@ DIST = pathlib.Path(__file__).parent.parent.parent.parent / "dist"
 ARCHIVE = DIST / "harness-receipts"
 CANONICAL = DIST / "harness-receipts.jsonl"
 RUNS = DIST / "harness-runs.log"
+
+
+def _tally_of(
+    rows: tuple[Row, ...], healthy_rows: tuple[Row, ...]
+) -> dict[str, Any]:
+    """Carries the fire's live accumulator — the family totals
+    counted before the first ask, the counters zeroed; the
+    banner's source (the humans' progress: the fire watchable
+    without a second reader)."""
+    totals: dict[str, int] = {}
+    for row in rows:
+        totals[row.family] = totals.get(row.family, 0) + 1
+    totals["healthy"] = len(healthy_rows)
+    return {
+        "asks": 0,
+        "deaths": 0,
+        "rework": 0,
+        "empty_items": 0,
+        "picks": dict.fromkeys(MEMBERS, 0),
+        "strategy_asks": 0,
+        "items_parsed": 0,
+        "rows_started": {
+            family: 0
+            for family in ("band", "bundle", "stall", "healthy")
+        },
+        "family_totals": totals,
+        "started": time.monotonic(),
+    }
+
+
+def _banner(tally: dict[str, Any]) -> str:
+    """Renders the snapshot line — the accumulating statistics:
+    asks, wall time, pace, the deaths/rework/empty-items
+    counters, the families' rows-progress, the picks
+    distribution forming live, and the honest ETA (the
+    remaining ask estimate from the parsed-item average —
+    labeled ~, never a promise)."""
+    elapsed = (time.monotonic() - tally["started"]) / 60
+    pace = tally["asks"] / elapsed if elapsed > 0 else 0.0
+    rows = sum(tally["family_totals"].values())
+    avg_items = (
+        tally["items_parsed"] / tally["strategy_asks"]
+        if tally["strategy_asks"]
+        else 0.0
+    )
+    estimate = rows * (2 + avg_items)
+    remaining = max(estimate - tally["asks"], 0)
+    eta = remaining / pace / 60 if pace > 0 else None
+    families = " ".join(
+        f"{family}:{tally['rows_started'][family]}"
+        f"/{tally['family_totals'].get(family, 0)}"
+        for family in ("band", "bundle", "stall", "healthy")
+    )
+    picks = tally["picks"]
+    return (
+        f"=== [{tally['asks']} asks | {elapsed:.0f} min | "
+        f"{pace:.1f}/min] deaths {tally['deaths']} "
+        f"rework {tally['rework']} empty-items "
+        f"{tally['empty_items']} | rows {families} | "
+        f"picks: c{picks['class-split']} "
+        f"d{picks['per-decision-split']} "
+        f"i{picks['per-item-split']} "
+        f"s{picks['staging-discipline']}"
+        + (f" | ETA ~{eta:.1f}h" if eta is not None else "")
+    )
 
 
 def _parse_of(content: str | None) -> dict[str, Any]:
@@ -159,6 +226,7 @@ def _ask(
     messages: tuple[tuple[str, str], ...],
     pinned: bool,
     thinking: bool,
+    tally: dict[str, Any],
     row_items: tuple[str, ...] = (),
 ) -> list[dict[str, Any]]:
     """One ask with its rework loop — at most REWORK_BOUND
@@ -168,7 +236,7 @@ def _ask(
     progress line printed and its receipt APPENDED at the
     canonical home and the run log (the fire's liveness —
     tail-able from the first ask, the receipts' final write
-    idempotent over the same bytes)."""
+    idempotent over the same bytes); the tally updated per attempt — the banner's source."""
     receipts: list[dict[str, Any]] = []
     for attempt in range(1, REWORK_BOUND + 1):
         started = time.monotonic()
@@ -189,8 +257,37 @@ def _ask(
             row_items=row_items,
         )
         receipts.append(receipt)
+        tally["asks"] += 1
+        if served.death is not None:
+            tally["deaths"] += 1
+        if attempt > 1:
+            tally["rework"] += 1
+        if lane == "strategy":
+            tally["strategy_asks"] += 1
+            pick = receipt["measured"]["pick"]
+            if isinstance(pick, str) and pick in MEMBERS:
+                tally["picks"][pick] += 1
+            if receipt["measured"]["items"]:
+                tally["items_parsed"] += len(
+                    receipt["measured"]["items"]
+                )
+            elif receipt["measured"]["content"]:
+                tally["empty_items"] += 1
+            if attempt == 1:
+                family = row.family
+                started = tally["rows_started"].get(family, 0)
+                tally["rows_started"][family] = started + 1
+                if started == 0:
+                    opener = (
+                        f"=== {family} family: "
+                        f"{tally['family_totals'].get(family, 0)}"
+                        " rows"
+                    )
+                    print(opener, flush=True)
+                    with RUNS.open("a", encoding="utf-8") as log:
+                        log.write(opener + "\n")
         line = (
-            f"{lane} {row.family} {row.label} "
+            f"[{tally['asks']}] {lane} {row.family} {row.label} "
             f"attempt={attempt} {elapsed:.1f}s"
         )
         print(line, flush=True)
@@ -201,6 +298,11 @@ def _ask(
             )
         with RUNS.open("a", encoding="utf-8") as log:
             log.write(line + "\n")
+        if tally["asks"] % 25 == 0:
+            snapshot = _banner(tally)
+            print(snapshot, flush=True)
+            with RUNS.open("a", encoding="utf-8") as log:
+                log.write(snapshot + "\n")
         if not attempt_failed(receipt):
             break
     return receipts
@@ -221,7 +323,10 @@ def fires(
         probed = probe()
     thinking = probed.chosen == "thinking-on"
     receipts: list[dict[str, Any]] = []
-    for ordinal, row in enumerate(loads()):
+    rows = loads()
+    healthy_rows = healthy()
+    tally = _tally_of(rows, healthy_rows)
+    for ordinal, row in enumerate(rows):
         receipts.extend(
             _ask(
                 run,
@@ -231,6 +336,7 @@ def fires(
                 (("system", system), ("user", row.text)),
                 pinned=True,
                 thinking=thinking,
+                tally=tally,
             )
         )
         strategy_receipt = receipts[-1]
@@ -247,6 +353,7 @@ def fires(
                 pinned=False,
                 thinking=True,
                 row_items=items,
+                tally=tally,
             )
         )
         for item in items:
@@ -259,9 +366,10 @@ def fires(
                     (("user", item),),
                     pinned=False,
                     thinking=True,
+                    tally=tally,
                 )
             )
-    for ordinal, row in enumerate(healthy()):
+    for ordinal, row in enumerate(healthy_rows):
         receipts.extend(
             _ask(
                 run,
@@ -271,6 +379,7 @@ def fires(
                 (("system", system), ("user", row.text)),
                 pinned=True,
                 thinking=thinking,
+                tally=tally,
             )
         )
     return tuple(receipts)
