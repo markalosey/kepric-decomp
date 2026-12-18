@@ -42,6 +42,11 @@ Provenance:
     ninth sized ask (amendment 64); the composition the
     convenor's (Q-harness-ruling's fire form; the brief's unit
     (e); the census's pairing map).
+    The walk's cures (moho's blind walk, packet
+    harness/walk, 2026-12-18): the receipts' home anchored
+    (the fourth parent — the tree root's dist/, S1); the
+    single probe threaded (main's print and the battery's
+    asks share one probe — S2).
 """
 
 import json
@@ -50,7 +55,7 @@ from datetime import datetime, timezone
 from typing import Any, cast
 
 from kepric_decomp.harness.loads import Row, healthy, loads
-from kepric_decomp.harness.probe import probe
+from kepric_decomp.harness.probe import ProbeResult, probe
 from kepric_decomp.harness.scores import (
     REWORK_BOUND,
     attempt_failed,
@@ -59,7 +64,7 @@ from kepric_decomp.harness.scores import (
 from kepric_decomp.harness.serves import Measured, serve_ask
 
 ASK_PATH = pathlib.Path(__file__).parent / "strategy-ask.md"
-DIST = pathlib.Path(__file__).parent.parent.parent / "dist"
+DIST = pathlib.Path(__file__).parent.parent.parent.parent / "dist"
 ARCHIVE = DIST / "harness-receipts"
 CANONICAL = DIST / "harness-receipts.jsonl"
 
@@ -91,10 +96,13 @@ def _parse_of(content: str | None) -> dict[str, Any]:
     }
 
 
-def _measured_of(served: Measured, pinned: bool) -> dict[str, Any]:
+def _measured_of(
+    served: Measured, pinned: bool, thinking: bool
+) -> dict[str, Any]:
     """The receipt's measured field — the content, the finish,
-    the death, and the pinned lane's parse (pick / items /
-    reason); the unpinned lanes carry the empty parse."""
+    the death, the ask's thinking mode (the request-side datum,
+    never derived from raw), and the pinned lane's parse (pick /
+    items / reason); the unpinned lanes carry the empty parse."""
     parse = _parse_of(served.content) if pinned else {
         "pick": None,
         "items": (),
@@ -104,6 +112,7 @@ def _measured_of(served: Measured, pinned: bool) -> dict[str, Any]:
         "content": served.content,
         "finish": served.finish,
         "death": served.death,
+        "thinking": thinking,
         **parse,
     }
 
@@ -116,6 +125,7 @@ def _receipt(
     messages: tuple[tuple[str, str], ...],
     served: Measured,
     pinned: bool,
+    thinking: bool,
 ) -> dict[str, Any]:
     """One receipt — the nine fields whole (run, lane, family,
     label, attempt, request, raw, measured, verdict)."""
@@ -130,7 +140,7 @@ def _receipt(
             for role, content in messages
         ],
         "raw": served.raw,
-        "measured": _measured_of(served, pinned),
+        "measured": _measured_of(served, pinned, thinking),
         "verdict": row.verdict,
     }
 
@@ -153,7 +163,7 @@ def _ask(
             messages, pinned=pinned, enable_thinking=thinking
         )
         receipt = _receipt(
-            run, row, lane, attempt, messages, served, pinned
+            run, row, lane, attempt, messages, served, pinned, thinking
         )
         receipts.append(receipt)
         if not attempt_failed(receipt):
@@ -161,14 +171,19 @@ def _ask(
     return receipts
 
 
-def fires() -> tuple[dict[str, Any], ...]:
+def fires(
+    probed: ProbeResult | None = None,
+) -> tuple[dict[str, Any], ...]:
     """Fires the whole battery — the probe first (the chosen
-    form carried at every strategy ask), then per must-fire row
+    form carried at every strategy ask; the caller's probe
+    honored — one probe per battery, the mutable serve's form
+    never misstated, the walk's S2 cured), then per must-fire row
     the strategy ask and both execution arms, per healthy row
     the strategy ask alone; every ask receipted."""
     run = datetime.now(timezone.utc).isoformat()
     system = ASK_PATH.read_text(encoding="utf-8")
-    probed = probe()
+    if probed is None:
+        probed = probe()
     thinking = probed.chosen == "thinking-on"
     receipts: list[dict[str, Any]] = []
     for row in loads():
@@ -245,7 +260,7 @@ def main() -> int:
         f"probe: on={probed.on_verdict} "
         f"off={probed.off_verdict} chosen={probed.chosen}"
     )
-    receipts = tuple(fires())
+    receipts = tuple(fires(probed))
     run = str(receipts[0]["run"]) if receipts else ""
     _write(receipts, run)
     print(json.dumps(score(receipts), indent=2, sort_keys=True))
