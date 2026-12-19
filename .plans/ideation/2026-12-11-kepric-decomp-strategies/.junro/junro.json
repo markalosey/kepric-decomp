@@ -6,7 +6,7 @@
     "type": "build_route",
     "methodology": "MPIR",
     "instance": 1,
-    "status": "executing",
+    "status": "done",
     "worktree": "main (the kepric-decomp repo)",
     "inputs": [
       "The strategy surface ruled (Q-release-strategies, 2026-12-11): FOUR strategies keyed to the measured signal mixes — the class split (the offloaded mix), the per-decision split (the multi-fork mix), the per-item split (the counted-list mix), the staging discipline (the size/stall mix); the healthy styles pass silent (the silence the design); branch-first deferred (no labeled positives, no strategy).",
@@ -1087,6 +1087,38 @@
         "actor": "shinko",
         "timestamp": "2026-12-18T14:07:21Z",
         "op": "add-ruling"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-harness-ruling\", \"ruling\": \"THE LOOP'S CLOSE RULED (the collaborator, 2026-12-18 — \\\"Debrief and close\\\"): NO BATTERY 3 — the serve's determinism (temperature 0, seed 0) verified across two whole batteries (battery 2's every battery-1 field reproduced byte-identical: the agreement, the bands, the five stacks, the deaths 3/9/3, the 0061 empty-items) means a third fire is a guaranteed repeat, repetition never evidence. THE BATTERY-2 BOOKKEEPING (the rescore's summary the datum, the convenor's read the record — no separate grade packet owed, the disposition ruling the loop's pricing word): bundle BITES AT 2 (two consecutive improves-false nulls) — the lane FORMALLY CLOSED as \\\"the failure surface unmeasurable at this serve\\\", never \\\"decomposition failed\\\"; band and stall at 1 each (their first consumed failures — band a true tie at the honest 37-row grain, the struck rows differing; stall's decomposed-added-exposure the reproduced 0107 transport stack), their next bite predetermined — never owed. THE FATES FRAMED FOR THE CLOSE GATE: the size key EARNED twice (the staging mass 33/70 = 47% [36, 59], reproduced — the renderer's follow-up with its measured warrant); the per-item split the floor's dominant pick (36/70) with its execution arm running real work wherever the whole arm stalled or never started; the fork-shaped strategies (class, per-decision) invisible at the floor outside the 8-row denominator (1/89 forced picks, twice); the vacuous/opening-move class real (24% raw-priced, reproduced) and bounded at the label-echo ceiling (90-98%) with the two-sided blindness named at every quote; the stall family's historical surface never reproduced at this serve (0/29 whole, twice). THE REMAINING GATES: hansei's debrief (the loop's own learning whole — the observability arc priced: the silent fire, the kill, the cures; FR-MEM-0047/0048/0049/0050's chain the instrument's hardening record) and the close (the fates ruled, the deferred lanes named).\"}",
+        "ruled_at": "2026-12-18",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-18T23:55:59Z",
+        "op": "add-ruling"
+      },
+      {
+        "what": "add-question {\"question\": \"Q-harness-close\", \"text\": \"The harness stage's close: the four strategies' fates per the ruled stop conditions, the route's status, the deferred lanes named.\"}",
+        "ruled_at": "2026-12-19",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-19T00:02:25Z",
+        "op": "add-question"
+      },
+      {
+        "what": "set-question {\"question\": \"Q-harness-close\", \"resolution\": \"RULED (the collaborator, 2026-12-18 — \\\"Close as framed\\\"; hansei's candidates adopted whole, the stop conditions honored, never padded): THE FOUR STRATEGIES' FATES — STAGING-DISCIPLINE RE-RULED: retained in the ruled inventory, its trigger's key (size) now the EARNED DESIGN LEG — the stable size key composed at the renderer's own increment (what text-derived signal the 33/70 staging mass keys on, a floor-informed ruled leg; the field's staging-discipline member joins the enum when the key lands, per Q-renderer-design's standing form); PER-ITEM-SPLIT RE-RULED, RETAINED: the floor's dominant reach, its execution arm the battery's clearest value (real work wherever whole arms never started), the compounding risk LOCATED AND NAMED (item-sized is not small — the 300s transport ceiling the decomposed deaths' mechanism, the ceiling carried at every quote); CLASS-SPLIT DEFERRED: absence at n=89 never evidence of absence — waiting on the seeing instruments (the size key's denominator growth, the offloaded_forks field's real fork data); PER-DECISION-SPLIT DEFERRED: the same fork-half framing, the same waiting lanes. THE BUNDLE LANE'S CLOSURE CARRIED: \\\"the failure surface unmeasurable at this serve\\\" — never \\\"decomposition failed\\\" (the stop rule's bite at 2, the closure words as load-bearing as the count). THE ROUTE'S STATUS: DONE — the effort's three stages whole (the warm-up shipped at 0.2.1; the renderer shipped at main — the strategy field live, the battery 58/58, the corpus refired; the harness built under the one-item law, fired twice at the confirmed floor, graded, diagnosed, debriefed). THE DEFERRED LANES NAMED: the size-key design leg (the renderer's increment, earned twice); the teaching debts (loads' refusal naming its roots, the grammar's role sentence, the README's floor drift, the improves() docstring's stale prose); the scratch rescore's deletion (the close's last sized item, fired before the final landing); the 0.2.1 publish and hikari receipts check (the warm-up's outstanding legs); the renderer's release question (the strategy field unreleased API at main — 0.2.2 vs 0.3.0, a future leg's ruling); the harness README debt (the wheel's run commands and env contract nowhere package-visible — the walk's finding). THE FAMILY'S INSTRUMENT: the harness pattern transfers (hansei's six-part lesson filed) — battery-first, pinned counters, the non-evidential clause, the raw lane beside the counters, reviews before the build, determinism's double edge.\", \"status\": \"ruled\"}",
+        "ruled_at": "2026-12-19",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-19T00:02:40Z",
+        "op": "set-question"
+      },
+      {
+        "what": "set-route-status {\"from\": \"executing\", \"status\": \"done\"}",
+        "ruled_at": "2026-12-19",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-19T00:03:53Z",
+        "op": "set-route-status"
       }
     ],
     "stop_conditions": [
@@ -1157,8 +1189,19 @@
           "text": "THE LOOP'S FIRST ITERATION RULED (the collaborator, 2026-12-18 — \"Iterate — battery 2\"): battery 2 fired after THREE cures in earn-order — (1) the row-ordinal receipt field (the true per-row grain: the band's per-row rates per-row, never per-store; keisan's 37-vs-39 conflation resolved), (2) the skip-counter's cure (the whole arm's return checked against the row's parsed items — the 24% vacuous lane a MEASURED signal at battery 2, never a raw-read-only finding), (3) the strategy-lane empties lane (the empty-items events counted — the 0061 class visible to the four signals); the bundle dispositioned ACCEPT-THE-HONEST-STOP-2 (the near-structural null, shindan's reading: the bundle texts are incident-report shapes, 0-vs-0 regardless of decomposition — battery 2's repeat null formally closes the bundle lane as \"the failure surface unmeasurable at this serve\", never padded, keisan's closure-words carried); the band and stall re-fires FREE under the non-evidential clause (the transport-driven signals' counts held at 0); the size key NOT a battery-2 blocker — the renderer's own follow-up increment, EARNED on the priced datum (staging 47.1% [35.9, 58.7] of the 70 blind-spot picks), its design a ruled leg after the loop closes. The stable size key's design question carried to the record: what text-derived signal the 33 staging picks key on — a floor-informed design leg, never a battery-2 rider.",
           "ruled_at": "2026-12-18",
           "actor": "shinko"
+        },
+        {
+          "text": "THE LOOP'S CLOSE RULED (the collaborator, 2026-12-18 — \"Debrief and close\"): NO BATTERY 3 — the serve's determinism (temperature 0, seed 0) verified across two whole batteries (battery 2's every battery-1 field reproduced byte-identical: the agreement, the bands, the five stacks, the deaths 3/9/3, the 0061 empty-items) means a third fire is a guaranteed repeat, repetition never evidence. THE BATTERY-2 BOOKKEEPING (the rescore's summary the datum, the convenor's read the record — no separate grade packet owed, the disposition ruling the loop's pricing word): bundle BITES AT 2 (two consecutive improves-false nulls) — the lane FORMALLY CLOSED as \"the failure surface unmeasurable at this serve\", never \"decomposition failed\"; band and stall at 1 each (their first consumed failures — band a true tie at the honest 37-row grain, the struck rows differing; stall's decomposed-added-exposure the reproduced 0107 transport stack), their next bite predetermined — never owed. THE FATES FRAMED FOR THE CLOSE GATE: the size key EARNED twice (the staging mass 33/70 = 47% [36, 59], reproduced — the renderer's follow-up with its measured warrant); the per-item split the floor's dominant pick (36/70) with its execution arm running real work wherever the whole arm stalled or never started; the fork-shaped strategies (class, per-decision) invisible at the floor outside the 8-row denominator (1/89 forced picks, twice); the vacuous/opening-move class real (24% raw-priced, reproduced) and bounded at the label-echo ceiling (90-98%) with the two-sided blindness named at every quote; the stall family's historical surface never reproduced at this serve (0/29 whole, twice). THE REMAINING GATES: hansei's debrief (the loop's own learning whole — the observability arc priced: the silent fire, the kill, the cures; FR-MEM-0047/0048/0049/0050's chain the instrument's hardening record) and the close (the fates ruled, the deferred lanes named).",
+          "ruled_at": "2026-12-18",
+          "actor": "shinko"
         }
       ]
+    },
+    {
+      "id": "Q-harness-close",
+      "question": "The harness stage's close: the four strategies' fates per the ruled stop conditions, the route's status, the deferred lanes named.",
+      "status": "ruled",
+      "resolution": "RULED (the collaborator, 2026-12-18 — \"Close as framed\"; hansei's candidates adopted whole, the stop conditions honored, never padded): THE FOUR STRATEGIES' FATES — STAGING-DISCIPLINE RE-RULED: retained in the ruled inventory, its trigger's key (size) now the EARNED DESIGN LEG — the stable size key composed at the renderer's own increment (what text-derived signal the 33/70 staging mass keys on, a floor-informed ruled leg; the field's staging-discipline member joins the enum when the key lands, per Q-renderer-design's standing form); PER-ITEM-SPLIT RE-RULED, RETAINED: the floor's dominant reach, its execution arm the battery's clearest value (real work wherever whole arms never started), the compounding risk LOCATED AND NAMED (item-sized is not small — the 300s transport ceiling the decomposed deaths' mechanism, the ceiling carried at every quote); CLASS-SPLIT DEFERRED: absence at n=89 never evidence of absence — waiting on the seeing instruments (the size key's denominator growth, the offloaded_forks field's real fork data); PER-DECISION-SPLIT DEFERRED: the same fork-half framing, the same waiting lanes. THE BUNDLE LANE'S CLOSURE CARRIED: \"the failure surface unmeasurable at this serve\" — never \"decomposition failed\" (the stop rule's bite at 2, the closure words as load-bearing as the count). THE ROUTE'S STATUS: DONE — the effort's three stages whole (the warm-up shipped at 0.2.1; the renderer shipped at main — the strategy field live, the battery 58/58, the corpus refired; the harness built under the one-item law, fired twice at the confirmed floor, graded, diagnosed, debriefed). THE DEFERRED LANES NAMED: the size-key design leg (the renderer's increment, earned twice); the teaching debts (loads' refusal naming its roots, the grammar's role sentence, the README's floor drift, the improves() docstring's stale prose); the scratch rescore's deletion (the close's last sized item, fired before the final landing); the 0.2.1 publish and hikari receipts check (the warm-up's outstanding legs); the renderer's release question (the strategy field unreleased API at main — 0.2.2 vs 0.3.0, a future leg's ruling); the harness README debt (the wheel's run commands and env contract nowhere package-visible — the walk's finding). THE FAMILY'S INSTRUMENT: the harness pattern transfers (hansei's six-part lesson filed) — battery-first, pinned counters, the non-evidential clause, the raw lane beside the counters, reviews before the build, determinism's double edge."
     }
   ]
 }
