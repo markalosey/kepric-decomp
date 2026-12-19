@@ -14,7 +14,7 @@ The gate is a checker, never a writer: whatever it judges — text, or an effort
 
     pip install kepric-decomp
 
-Public PyPI, Python 3.11 or newer, **zero dependencies** — the package's dependency list is empty, and the whole engine is Python's standard library. Nothing to resolve, nothing to drift.
+Public PyPI, Python 3.12 or newer, **zero dependencies** — the package's dependency list is empty, and the whole engine is Python's standard library. Nothing to resolve, nothing to drift.
 
 ## Quickstart — one command, one verdict
 
@@ -100,7 +100,7 @@ The prompt lane's never-refuse posture is deliberate, not an omission: whether a
 
     from kepric_decomp import DecompConfig, check_effort, run_decomp
 
-- **`run_decomp(text, config=None, **overrides)`** — the density verdict: a mapping carrying `expected`, `found`, `next_action`, `exit_code`, `ok`, `lane`, and `advisory` — the choice-language density report: the three classes (`imperative_initial`, `choice_verbs`, `decision_nouns`) plus the two fork-state counts (`offloaded_forks`, `resolved_forks`) — lane-indexed, threshold-free, never a veto; the counts' measurement is always on at both presets (the detection cueless; the refusal and the counting stay cue-gated).
+- **`run_decomp(text, config=None, **overrides)`** — the density verdict: a mapping carrying `expected`, `found`, `next_action`, `exit_code`, `ok`, `lane`, `strategy`, and `advisory`. The `strategy` field names the ruled decomposition discipline keyed to the verdict's stable signal mix — `class-split` (one unresolved offloaded choice), `per-decision-split` (two or more), `per-item-split` (a counted list of three or more), or `null` (the healthy mix silent; advisory, never a gate). The `advisory` is the choice-language density report: the three classes (`imperative_initial`, `choice_verbs`, `decision_nouns`) plus the two fork-state counts (`offloaded_forks`, `resolved_forks`) and the counted cueless core (`counted_items` — the numbered and header lines, counted at both presets) — lane-indexed, threshold-free, never a veto; the counts' measurement is always on at both presets (the detection cueless; the refusal and the counting stay cue-gated).
 - **`check_effort(store, task, config=None, **overrides)`** — the store check (below): the same verdict plus `proposals`.
 - **`DecompConfig`** — a frozen dataclass: `plain()` is the bare preset (cues off), `cued()` turns the dispatch cues on; `max_p` is 2, `lane` is `"task"`, and a mutation attempt raises `FrozenInstanceError`.
 
@@ -110,8 +110,8 @@ Precedence is `kwarg > config > preset`; an unknown override raises `TypeError`;
     # {'expected': 'at most 2 work items per dispatch (the policy ceiling, max_p=2)',
     #  'found': '2 work items counted from numbered lines: add the login page; wire the form',
     #  'next_action': 'proceed with the dispatch (one sized ask)',
-    #  'exit_code': 0, 'ok': True, 'lane': 'task',
-    #  'advisory': {'imperative_initial': 0, 'choice_verbs': 0, 'decision_nouns': 0, 'offloaded_forks': 0, 'resolved_forks': 0}}
+    #  'exit_code': 0, 'ok': True, 'lane': 'task', 'strategy': None,
+    #  'advisory': {'imperative_initial': 0, 'choice_verbs': 0, 'decision_nouns': 0, 'offloaded_forks': 0, 'resolved_forks': 0, 'counted_items': 2}}
 
 The CLI mirrors the API one for one: the text argument or `--file PATH` for the density ask, `--store STORE` for the store check, and `--cues`, `--lane {task,prompt}`, `--max-p` as the per-call overrides. Usage errors exit 1 doctrine-shaped — never argparse's prose.
 
