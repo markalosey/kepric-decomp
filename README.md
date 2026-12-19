@@ -180,6 +180,15 @@ The gate is a few regular-expression passes over the text — plus, under the cu
 
 No universal number is claimed — the cost scales with the text; the instrument re-fires at any release and its receipt carries the current measurement.
 
+## What changed in 0.3.0
+
+One additive surface, one advisory extension, a support floor, and an optional component:
+
+- **Added:** the `strategy` field — every verdict carries the ruled decomposition discipline keyed to the verdict's stable signal mix: `class-split` (one unresolved offloaded choice), `per-decision-split` (two or more), `per-item-split` (a counted list of three or more), or `null` (the healthy mix silent). Advisory, never a gate — the refusals are unchanged.
+- **Added (advisory):** `counted_items` — the counted cueless core (the numbered and header lines), the per-item strategy's own key, measured at both presets.
+- **Changed:** the Python floor re-baselined to 3.12 — the 3.11 support retired at the family's harness plane.
+- **Added:** the `harness` extra — the floor-model evaluation harness (`pip install kepric-decomp[harness]`, a marker — zero third-party; the default install's dependency list stays empty). The repository's `make probe` and `make fire` are its instruments.
+
 ## What changed in 0.2.0
 
 One additive surface and two behavior changes, both confined to the cued preset:

@@ -48,4 +48,4 @@ from .judge import run_decomp
 __all__ = ["DecompConfig", "check_effort", "run_decomp"]
 
 # The ONE dynamic version source — never hand-synced anywhere else.
-__version__ = "0.2.1"
+__version__ = "0.3.0"

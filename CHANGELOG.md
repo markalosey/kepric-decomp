@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 — 2026-12-18
+
+One additive surface, one advisory extension, a support floor, and an optional component — the renderer and harness arcs.
+
+- **Added:** the `strategy` field on every verdict — the ruled decomposition discipline keyed to the verdict's stable signal mix: `class-split` (one unresolved offloaded choice), `per-decision-split` (two or more), `per-item-split` (a counted list of three or more), or `null` (the healthy mix silent). Advisory, never a gate — the refusals unchanged; the staging discipline rides the verdict's refusal path, never the field.
+- **Added (advisory):** `counted_items` — the counted cueless core (the numbered and header lines), the per-item strategy's own key, measured at both presets.
+- **Measured:** the battery 58/58 whole green (eleven new pins, 46-56 — the preset-invariance and fork-preempts-counted proofs among them); the gallery's 30 rows carrying `expected_strategy` (the frozen corpus's third re-opening); the corpus refire's strategies advisory at the union.
+- **Changed:** the Python floor re-baselined to `>=3.12` — the 3.11 support retired at the family's harness plane.
+- **Added:** the `harness` extra — the floor-model evaluation harness (`pip install kepric-decomp[harness]`, a marker — zero third-party; the default's dependency list stays empty). The GBNF grammar pins the strategy output closed; the probe, the four pinned counters with the non-evidential clause, and the live tally; the repository's `make probe` and `make fire` its instruments. Fired twice at the confirmed floor (qwen35b, thinking-on, temperature 0/seed 0) — reproducible whole.
+
 ## 0.2.1 — 2026-12-11
 
 One additive surface, no behavior change — the fork-fields arc (the offloaded_forks advisory field, Q-warmup-field's ruled ship).
