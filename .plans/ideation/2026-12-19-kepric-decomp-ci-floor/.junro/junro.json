@@ -1,0 +1,147 @@
+{
+  "junro": {
+    "schema_version": "0.2",
+    "id": "ci-floor",
+    "title": "The kepric-decomp CI floor sweep — Python 3.11 retired: the declared >=3.12 floor propagated through every CI-surface interpreter request (the workflows' pins, the version files, the classifiers, the docs' claims), the green bar restored on main (the collaborator's 2026-12-19 ruling)",
+    "type": "remediation_route",
+    "methodology": "MPIR",
+    "instance": 1,
+    "status": "composed",
+    "worktree": "main (the kepric-decomp repo)",
+    "inputs": [
+      "The CI failure verbatim (the collaborator's report, 2026-12-19): 'Downloading cpython-3.11.14-linux-x86_64-gnu (download) (28.7MiB) / Using CPython 3.11.14 / error: The requested interpreter resolved to Python 3.11.14, which is incompatible with the project's Python requirement: `>=3.12` (from `project.requires-python`) / Error: Process completed with exit code 2' — the CI on the pushed main (eb6d544, pushed 2026-12-18).",
+      "The collaborator's ruling (2026-12-19): 'we are no longer supporting 3.11' — the support floor stands at the declared >=3.12; requires-python is correct and untouched; the cure is the propagation sweep over the request side (every CI-surface interpreter request moves to the floor), never the declaration moving to the requests."
+    ],
+    "composition_factors": {
+      "complexity": "minimal",
+      "risk_surface": "the CI surface's interpreter requests — the workflows' python-version inputs and matrices, .python-version, uv/tox/mise pins, the classifiers' and docs' support claims: every surface that can request or declare an interpreter below the declared >=3.12 floor"
+    },
+    "members": {
+      "lead": "shinko",
+      "discover": "tansa",
+      "profile": "shindan",
+      "understand": "rikai",
+      "synthesize": "togo",
+      "assess": "hyoka",
+      "execute": "jikko",
+      "verify": "kensho",
+      "probe": "moho"
+    },
+    "structure": [
+      {
+        "id": "the-sweep",
+        "purpose": "THE CI FLOOR SWEEP — the >=3.12 declaration propagated through every CI-surface interpreter request: tansa's census naming every sub-floor request (the workflows' pins, the version files, the classifiers, the docs' claims), jikko's exact-task sweep moving each named location to the floor, kensho's read-back (the successor sweep zero-findings), the landing green on main — never the declaration moving to the requests",
+        "entry_condition": "the birth complete; the collaborator's 2026-12-19 ruling standing (3.11 retired, the floor declared >=3.12 in requires-python)",
+        "increments": [
+          {
+            "id": "the-sweep/floor",
+            "owner": "jikko",
+            "gate": "G-SWEEP-FLOOR",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "census",
+                "executor": "semantic",
+                "member": "tansa",
+                "verification": "assessment"
+              },
+              {
+                "id": "apply",
+                "executor": "semantic",
+                "member": "jikko",
+                "verification": "gate"
+              },
+              {
+                "id": "readback",
+                "executor": "semantic",
+                "member": "kensho",
+                "verification": "assessment"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "gates": {
+      "G-SWEEP-FLOOR": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the successor sweep over the CI surface finds zero interpreter requests below the declared >=3.12 floor",
+          "the landing's tracked-ref comparison reports sync success on main"
+        ]
+      }
+    },
+    "checkpoints": [],
+    "protocol": "v2.1",
+    "amendments": [
+      {
+        "what": "THE BIRTH: the store minted from the birth template — The kepric-decomp CI floor sweep — Python 3.11 retired: the declared >=3.12 floor propagated through every CI-surface interpreter request (the workflows' pins, the version files, the classifiers, the docs' claims), the green bar restored on main (the collaborator's 2026-12-19 ruling)",
+        "ruled_at": "2026-12-20",
+        "why": "the birth record — the founding directives and the founding data on the record before any leg fires",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T00:50:17Z",
+        "op": "store-birth"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"the birth complete; the collaborator's 2026-12-19 ruling standing (3.11 retired, the floor declared >=3.12 in requires-python)\", \"purpose\": \"THE CI FLOOR SWEEP — the >=3.12 declaration propagated through every CI-surface interpreter request: tansa's census naming every sub-floor request (the workflows' pins, the version files, the classifiers, the docs' claims), jikko's exact-task sweep moving each named location to the floor, kensho's read-back (the successor sweep zero-findings), the landing green on main — never the declaration moving to the requests\", \"stage\": \"the-sweep\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T00:50:23Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the successor sweep over the CI surface finds zero interpreter requests below the declared >=3.12 floor\\\", \\\"the landing's tracked-ref comparison reports sync success on main\\\"]\", \"gate\": \"G-SWEEP-FLOOR\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T00:50:31Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-SWEEP-FLOOR\", \"increment\": \"the-sweep/floor\", \"owner\": \"jikko\", \"stage\": \"the-sweep\", \"steps\": \"[{\\\"id\\\": \\\"census\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"tansa\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"id\\\": \\\"apply\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"id\\\": \\\"readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"kensho\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T00:50:37Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-question {\"question\": \"Q-ci-floor\", \"text\": \"Where does the kepric-decomp CI surface still request or declare an interpreter below the declared >=3.12 floor, and what is the minimal propagation sweep that moves every such request to the floor — restoring the green bar on main without touching the declaration (requires-python already stands at >=3.12)?\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T00:50:41Z",
+        "op": "add-question"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-ci-floor\", \"ruling\": \"Python 3.11 is retired — no support restore, no declaration move. The project's declaration stands: requires-python >=3.12, correct and untouched. The cure is the propagation sweep: every CI-surface interpreter request (the workflows' python-version inputs and matrices, the version-pin files, the uv/tox/mise config, the classifiers' and docs' support claims) moves to the declared floor; the declaration never moves to the requests.\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T00:50:45Z",
+        "op": "add-ruling"
+      }
+    ],
+    "stop_conditions": [
+      "the successor sweep over the CI surface finds zero interpreter requests below the declared >=3.12 floor",
+      "the landing's tracked-ref comparison reports sync success on main"
+    ],
+    "record_layout": "in-repo",
+    "landing_rhythm": "one-commit-per-increment"
+  },
+  "open_questions": [
+    {
+      "id": "Q-ci-floor",
+      "question": "Where does the kepric-decomp CI surface still request or declare an interpreter below the declared >=3.12 floor, and what is the minimal propagation sweep that moves every such request to the floor — restoring the green bar on main without touching the declaration (requires-python already stands at >=3.12)?",
+      "status": "open",
+      "rulings": [
+        {
+          "text": "Python 3.11 is retired — no support restore, no declaration move. The project's declaration stands: requires-python >=3.12, correct and untouched. The cure is the propagation sweep: every CI-surface interpreter request (the workflows' python-version inputs and matrices, the version-pin files, the uv/tox/mise config, the classifiers' and docs' support claims) moves to the declared floor; the declaration never moves to the requests.",
+          "ruled_at": "2026-12-20",
+          "actor": "shinko"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # kepric-decomp — the CI per the calculate form (amendment 68's ruling):
-# push and PR to main; the matrix over the floor's pythons (3.11, 3.12, 3.13 —
-# requires-python >=3.11's own range, 3.13 the measured runtime) running the
+# push and PR to main; the matrix over the floor's pythons (3.12, 3.13, 3.14 —
+# requires-python >=3.12's own range, re-baselined 2026-12-17, 3.13 the measured runtime) running the
 # golden battery via pytest — THE gate job; the ruff job (the full select with
 # I live); the pyright job (0/0/0). uv's official action form: checkout,
 # setup-uv at the pinned version, uv sync --extra dev, the three jobs' runs.
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ["3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
