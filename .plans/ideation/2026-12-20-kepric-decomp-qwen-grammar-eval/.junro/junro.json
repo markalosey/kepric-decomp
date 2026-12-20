@@ -1,0 +1,142 @@
+{
+  "junro": {
+    "schema_version": "0.2",
+    "id": "qwen-grammar-eval",
+    "title": "The kepric-decomp qwen-grammar evaluation — the Gemini verb-predicate GBNF proposal (untrusted input, docs-in/, quarantined) interrogated against our decomposition doctrine with the strategies harness (qwen4 served via llama.cpp, the floor-model principle): the 4-arm-style ablation re-designed under our laws (the gate as referee, a governed verb registry behind any dynamic grammar, loud refusals, stdlib-only), the ruled adopt-shape of decomp-with-grammars as an extra strategy",
+    "type": "research_route",
+    "methodology": "MPIR",
+    "instance": 1,
+    "status": "composed",
+    "worktree": "main (the kepric-decomp repo)",
+    "inputs": [
+      "The untrusted input (the collaborator, 2026-12-20): \"We've done some research with google gemini. Conversation really. We do not trust incoming information. They don't know us, we don't know them. They don't know how we do things here.\" — the corpus: docs-in/google-research.md, gitignored 2026-12-20 (read-only reference, cited by absolute path, never copied — the no-poisoning law): the Verb-Predicate GBNF spec (valency-locked dispatch schemas, the five-verb satellite grammar), the Jinja2 dynamic grammar compiler (the verb_ontology as data), the 4-arm ablation matrix (JSON free-form / high-polysemy / low-polysemy / rare verbs), the success-criteria table (the <1,000-token ceiling, >95% atomicity, <15% TPS delta, tokenizer alignment).",
+      "The discussion charter (the collaborator, 2026-12-20): \"Let's discuss how this might relate for decomposition strategies...or dynamic grammars for decomposition. I'm not sure.\"",
+      "The founding ask (the collaborator, 2026-12-20): \"let's start an MPIR junro to cover this entire input and research on using qwen4 and grammars to conduct decomposition.\"",
+      "The adopt-shape ruling (the collaborator, 2026-12-20): \"If we were to adopt a strategy that does decomp with qwen and grammars, it would be an extra and still focused on stdlib as much as possible.\"",
+      "The tooling posture (the collaborator, 2026-12-20): \"We have everything in place that could help us evaluate this entire strategy... like the tooling for it. google brings some interesting experiment design.\"",
+      "The infrastructure fact (the collaborator, 2026-12-20): \"our qwen4 is served via llama.cpp FYI\" — the GBNF grammar rides the served completion request natively; a stdlib-only client (urllib + json) can drive the whole evaluation, no llama_cpp package needed.",
+      "The prior effort this route builds on (done, 2026-12-11): .plans/ideation/2026-12-11-kepric-decomp-strategies — the qwen4/GBNF harness (the floor-model evaluation: qwen4 at llama.cpp the calibration floor, strategies that measurably improve clarity at the floor tier inherited by every smarter model; the labeled must-fire battery; the {strategy: enum, items: list, reason: string} grammar pinning the output closed, a closed inventory the model cannot invent past) and the strategy renderer — the greenfield harness is in the tree."
+    ],
+    "composition_factors": {
+      "complexity": "full",
+      "risk_surface": "the no-poisoning law at the research boundary — untrusted external claims steered wholesale into rulings would poison the route; every Gemini claim earns verification against our own measurements (our gate as the referee) before it touches a ruling"
+    },
+    "members": {
+      "lead": "shinko",
+      "discover": "tansa",
+      "profile": "shindan",
+      "understand": "rikai",
+      "synthesize": "togo",
+      "assess": "hyoka",
+      "execute": "jikko",
+      "verify": "kensho",
+      "probe": "moho"
+    },
+    "structure": [],
+    "gates": {},
+    "checkpoints": [],
+    "protocol": "v2.1",
+    "amendments": [
+      {
+        "what": "THE BIRTH: the store minted from the birth template — The kepric-decomp qwen-grammar evaluation — the Gemini verb-predicate GBNF proposal (untrusted input, docs-in/, quarantined) interrogated against our decomposition doctrine with the strategies harness (qwen4 served via llama.cpp, the floor-model principle): the 4-arm-style ablation re-designed under our laws (the gate as referee, a governed verb registry behind any dynamic grammar, loud refusals, stdlib-only), the ruled adopt-shape of decomp-with-grammars as an extra strategy",
+        "ruled_at": "2026-12-20",
+        "why": "the birth record — the founding directives and the founding data on the record before any leg fires",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T23:30:52Z",
+        "op": "store-birth"
+      },
+      {
+        "what": "add-question {\"question\": \"Q-grammar-ablation\", \"text\": \"Does grammar-constrained decomposition (verb-predicate valency via GBNF against qwen4 served at llama.cpp) measurably improve dispatch atomicity and size discipline over free-form — on our labeled battery, graded by OUR gate's counting and the ledger's cost signals (never token/step economy), under the re-designed ablation (Gemini's 4-arm matrix the starting point, our metrics substituted)?\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T23:31:00Z",
+        "op": "add-question"
+      },
+      {
+        "what": "add-question {\"question\": \"Q-untrusted-intake\", \"text\": \"How is the untrusted Gemini input interrogated before any of its claims touch this route's rulings — claim-by-claim through dispatched verification (evidence under the store's evidence home, .junro/evidence/Q-untrusted-intake/), never the file's say-so?\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T23:31:00Z",
+        "op": "add-question"
+      },
+      {
+        "what": "add-question {\"question\": \"Q-grammar-doctrine\", \"text\": \"Which Gemini mechanisms are adopted, rejected, or refactored into our laws — the silent logit-mask refusal vs. loud Expected/Found/Next-action at the parse surface; the ungoverned Jinja2 verb mutation vs. a ratified verb registry rendered into the grammar (content-in-configuration, the grammar as derived state); the unconstrained plan scratchpad vs. the governed packet prompt; the chars/4 token estimate vs. our own measured counts?\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T23:31:00Z",
+        "op": "add-question"
+      },
+      {
+        "what": "add-question {\"question\": \"Q-grammar-adopt\", \"text\": \"If the evidence supports it, what is the adopt-shape of decomp-with-grammars as an extra strategy — beside the renderer's four, the counting gate unchanged, stdlib-only client (urllib against the served llama.cpp endpoint), the grammar rendered from the governed verb registry?\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T23:31:00Z",
+        "op": "add-question"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-untrusted-intake\", \"ruling\": \"The collaborator's standing posture (2026-12-20): incoming Gemini information is not trusted wholesale — they don't know us, we don't know them, they don't know how we do things here; every claim earns verification against our own measurements before it touches a ruling. The input rides docs-in/ (gitignored 2026-12-20, read-only reference, cited by absolute path, never copied — the no-poisoning law).\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T23:31:05Z",
+        "op": "add-ruling"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-grammar-adopt\", \"ruling\": \"The collaborator ruled (2026-12-20): if adopted, decomp-with-qwen-and-grammars is an EXTRA — the zero-dependency counting gate unchanged, the strategy beside it — and stays focused on stdlib as much as possible.\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T23:31:05Z",
+        "op": "add-ruling"
+      }
+    ],
+    "stop_conditions": [
+      "the ablation's arms sit within run-to-run noise across two consecutive batteries — no arm separates from the free-form baseline and further trials add no signal",
+      "the grammar path cannot be made lawful under our doctrine (a governed verb registry behind the rendered grammar; loud Expected/Found/Next-action refusals at the parse surface) — the silent logit-mask shape is the standing rejection",
+      "the stdlib-only client shape proves impossible against the served llama.cpp endpoint — the extra cannot stay stdlib-focused",
+      "the existing zero-dependency counting gate already achieves the atomicity the grammar targets at the floor tier — the extra adds no measurable discipline the gate lacks"
+    ],
+    "record_layout": "in-repo",
+    "landing_rhythm": "one-commit-per-increment"
+  },
+  "open_questions": [
+    {
+      "id": "Q-grammar-ablation",
+      "question": "Does grammar-constrained decomposition (verb-predicate valency via GBNF against qwen4 served at llama.cpp) measurably improve dispatch atomicity and size discipline over free-form — on our labeled battery, graded by OUR gate's counting and the ledger's cost signals (never token/step economy), under the re-designed ablation (Gemini's 4-arm matrix the starting point, our metrics substituted)?",
+      "status": "open"
+    },
+    {
+      "id": "Q-untrusted-intake",
+      "question": "How is the untrusted Gemini input interrogated before any of its claims touch this route's rulings — claim-by-claim through dispatched verification (evidence under the store's evidence home, .junro/evidence/Q-untrusted-intake/), never the file's say-so?",
+      "status": "open",
+      "rulings": [
+        {
+          "text": "The collaborator's standing posture (2026-12-20): incoming Gemini information is not trusted wholesale — they don't know us, we don't know them, they don't know how we do things here; every claim earns verification against our own measurements before it touches a ruling. The input rides docs-in/ (gitignored 2026-12-20, read-only reference, cited by absolute path, never copied — the no-poisoning law).",
+          "ruled_at": "2026-12-20",
+          "actor": "shinko"
+        }
+      ]
+    },
+    {
+      "id": "Q-grammar-doctrine",
+      "question": "Which Gemini mechanisms are adopted, rejected, or refactored into our laws — the silent logit-mask refusal vs. loud Expected/Found/Next-action at the parse surface; the ungoverned Jinja2 verb mutation vs. a ratified verb registry rendered into the grammar (content-in-configuration, the grammar as derived state); the unconstrained plan scratchpad vs. the governed packet prompt; the chars/4 token estimate vs. our own measured counts?",
+      "status": "open"
+    },
+    {
+      "id": "Q-grammar-adopt",
+      "question": "If the evidence supports it, what is the adopt-shape of decomp-with-grammars as an extra strategy — beside the renderer's four, the counting gate unchanged, stdlib-only client (urllib against the served llama.cpp endpoint), the grammar rendered from the governed verb registry?",
+      "status": "open",
+      "rulings": [
+        {
+          "text": "The collaborator ruled (2026-12-20): if adopted, decomp-with-qwen-and-grammars is an EXTRA — the zero-dependency counting gate unchanged, the strategy beside it — and stays focused on stdlib as much as possible.",
+          "ruled_at": "2026-12-20",
+          "actor": "shinko"
+        }
+      ]
+    }
+  ]
+}

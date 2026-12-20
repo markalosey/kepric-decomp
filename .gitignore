@@ -230,3 +230,6 @@ __marimo__/
 # BEGIN kepric-kiroku engine state (amendment 81 — git-hygiene)
 .plans/state/content-index/
 # END kepric-kiroku engine state
+# docs-in (2026-12-20): untrusted incoming research — read-only input,
+# never part of the tracked record tree (the no-poisoning law)
+docs-in/
