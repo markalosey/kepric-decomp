@@ -6,7 +6,7 @@
     "type": "build_route",
     "methodology": "MPIR",
     "instance": 1,
-    "status": "composed",
+    "status": "done",
     "worktree": "main (the kepric-decomp repo)",
     "inputs": [
       "The collaborator's ruling (2026-12-19): 'release' — the word given at the floor-consistency close's named boundary (the PyPI propagation rides the next release; the release timing the collaborator's own call): the 0.3.1 ship convenes now, carrying the floor-consistency completion.",
@@ -134,6 +134,14 @@
         "actor": "shinko",
         "timestamp": "2026-12-20T01:48:04Z",
         "op": "add-increment"
+      },
+      {
+        "what": "set-route-status {\"from\": \"composed\", \"status\": \"done\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T03:03:57Z",
+        "op": "set-route-status"
       }
     ],
     "stop_conditions": [
