@@ -1,0 +1,148 @@
+{
+  "junro": {
+    "schema_version": "0.2",
+    "id": "floor-consistency",
+    "title": "The kepric-decomp floor consistency — the ruled {3.12, 3.13, 3.14} through every naming surface: the classifiers' 3.14 leg (the flagged lag cured), the metadata verified consistent end-to-end, the PyPI propagation honestly named for the next release (the collaborator's 2026-12-19 'everything consistent and proper' ruling)",
+    "type": "remediation_route",
+    "methodology": "MPIR",
+    "instance": 1,
+    "status": "composed",
+    "worktree": "main (the kepric-decomp repo)",
+    "inputs": [
+      "The collaborator's ruling (2026-12-19): 'We need to make everything consistent and proper.' — read as the answer to the ci-floor close's flagged observations: the ruled matrix {3.12, 3.13, 3.14} stands (no 3.14 hold-back came), and the classifiers' missing 3.14 leg is the named lag to cure, with every naming surface verified consistent, through the full discipline.",
+      "The flagged observations this ruling answers (the ci-floor close, 2026-12-19): kensho's loud observation at the readback (packet sweep/readback) — the classifiers carry 3.12/3.13 with no 3.14 classifier while the ruled matrix is {3.12-3.14} (pyproject.toml:21-26's comment, re-baselined 2026-12-17); and the 3.14-leg judgment flagged for review ('if you want 3.14 held back, one line and it comes out') — the ruling affirms it stands.",
+      "The consistency anchor: requires-python = '>=3.12' (pyproject.toml:27) + the ruled matrix {3.12, 3.13, 3.14} (pyproject.toml:21-26) + the swept CI (ci.yml:23, commit b8dd0b9, CI #22/#23 green) — every surface naming a Python version aligns to this; the metadata reaches PyPI only at the next release (the release timing the collaborator's own call, never assumed)."
+    ],
+    "composition_factors": {
+      "complexity": "minimal",
+      "risk_surface": "the package's metadata declarations — the classifiers, the docs' floor claims, the workflows' pins: every surface naming a Python version, its consistency with the ruled floor >=3.12 and matrix {3.12, 3.13, 3.14}"
+    },
+    "members": {
+      "lead": "shinko",
+      "discover": "tansa",
+      "profile": "shindan",
+      "understand": "rikai",
+      "synthesize": "togo",
+      "assess": "hyoka",
+      "execute": "jikko",
+      "verify": "kensho",
+      "probe": "moho"
+    },
+    "structure": [
+      {
+        "id": "the-consistency",
+        "purpose": "THE FLOOR CONSISTENCY COMPLETION — the ruled {3.12, 3.13, 3.14} through every naming surface: tansa's consistency census (every Python-version naming surface, verbatim current state, consistent/lagging), jikko's exact sweep (the classifiers' 3.14 leg, the CHANGELOG convention rider), kensho's read-back (the successor consistency sweep, the local standing bar), the landing green on main — the PyPI propagation named for the next release, never assumed",
+        "entry_condition": "the birth complete; the collaborator's 2026-12-19 'everything consistent and proper' ruling standing; the CI green on the swept matrix (CI #22/#23)",
+        "increments": [
+          {
+            "id": "the-consistency/surface",
+            "owner": "jikko",
+            "gate": "G-CONSISTENT-FLOOR",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "census",
+                "member": "tansa",
+                "verification": "assessment"
+              },
+              {
+                "id": "apply",
+                "executor": "semantic",
+                "member": "jikko",
+                "verification": "gate"
+              },
+              {
+                "id": "readback",
+                "executor": "semantic",
+                "member": "kensho",
+                "verification": "assessment"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "gates": {
+      "G-CONSISTENT-FLOOR": {
+        "type": "deterministic-check",
+        "conditions": [
+          "every Python-version naming surface verified consistent with the ruled floor >=3.12 and matrix {3.12, 3.13, 3.14} — zero lags (the classifiers {3.12, 3.13, 3.14})",
+          "the landing's tracked-ref comparison reports sync success on main"
+        ]
+      }
+    },
+    "checkpoints": [],
+    "protocol": "v2.1",
+    "amendments": [
+      {
+        "what": "THE BIRTH: the store minted from the birth template — The kepric-decomp floor consistency — the ruled {3.12, 3.13, 3.14} through every naming surface: the classifiers' 3.14 leg (the flagged lag cured), the metadata verified consistent end-to-end, the PyPI propagation honestly named for the next release (the collaborator's 2026-12-19 'everything consistent and proper' ruling)",
+        "ruled_at": "2026-12-20",
+        "why": "the birth record — the founding directives and the founding data on the record before any leg fires",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T01:25:42Z",
+        "op": "store-birth"
+      },
+      {
+        "what": "add-question {\"question\": \"Q-floor-consistency\", \"text\": \"Which of the tree's Python-version naming surfaces still lag the ruled form (the floor >=3.12, the matrix {3.12, 3.13, 3.14} — the classifiers' missing 3.14 leg the known one), and what is the minimal proper sweep that brings every naming surface consistent — the tree's declaration whole, the PyPI propagation honestly named for the next release?\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T01:25:46Z",
+        "op": "add-question"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-floor-consistency\", \"ruling\": \"Everything consistent and proper — the ruled floor/matrix is the anchor: requires-python >=3.12 and the matrix {3.12, 3.13, 3.14} stand. Every naming surface carries the ruled form: the classifiers gain the 3.14 leg (the flagged lag cured; the 3.14 leg affirmed — this ruling is the answer to the hold-back flag, no hold-back came). The metadata reaches PyPI at the next release (the release timing the collaborator's own call, never assumed); the history (the stores' records) stands append-only, never rewritten; the work rides the full discipline (census, apply, readback, the green landing).\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T01:25:50Z",
+        "op": "add-ruling"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"the birth complete; the collaborator's 2026-12-19 'everything consistent and proper' ruling standing; the CI green on the swept matrix (CI #22/#23)\", \"purpose\": \"THE FLOOR CONSISTENCY COMPLETION — the ruled {3.12, 3.13, 3.14} through every naming surface: tansa's consistency census (every Python-version naming surface, verbatim current state, consistent/lagging), jikko's exact sweep (the classifiers' 3.14 leg, the CHANGELOG convention rider), kensho's read-back (the successor consistency sweep, the local standing bar), the landing green on main — the PyPI propagation named for the next release, never assumed\", \"stage\": \"the-consistency\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T01:25:54Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"every Python-version naming surface verified consistent with the ruled floor >=3.12 and matrix {3.12, 3.13, 3.14} — zero lags (the classifiers {3.12, 3.13, 3.14})\\\", \\\"the landing's tracked-ref comparison reports sync success on main\\\"]\", \"gate\": \"G-CONSISTENT-FLOOR\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T01:25:58Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-CONSISTENT-FLOOR\", \"increment\": \"the-consistency/surface\", \"owner\": \"jikko\", \"stage\": \"the-consistency\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"census\\\", \\\"member\\\": \\\"tansa\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"id\\\": \\\"apply\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"id\\\": \\\"readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"kensho\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T01:26:01Z",
+        "op": "add-increment"
+      }
+    ],
+    "stop_conditions": [
+      "every Python-version naming surface verified consistent with the ruled floor/matrix — zero lags (the classifiers {3.12, 3.13, 3.14})",
+      "the landing's tracked-ref comparison reports sync success on main"
+    ],
+    "record_layout": "in-repo",
+    "landing_rhythm": "one-commit-per-increment"
+  },
+  "open_questions": [
+    {
+      "id": "Q-floor-consistency",
+      "question": "Which of the tree's Python-version naming surfaces still lag the ruled form (the floor >=3.12, the matrix {3.12, 3.13, 3.14} — the classifiers' missing 3.14 leg the known one), and what is the minimal proper sweep that brings every naming surface consistent — the tree's declaration whole, the PyPI propagation honestly named for the next release?",
+      "status": "open",
+      "rulings": [
+        {
+          "text": "Everything consistent and proper — the ruled floor/matrix is the anchor: requires-python >=3.12 and the matrix {3.12, 3.13, 3.14} stand. Every naming surface carries the ruled form: the classifiers gain the 3.14 leg (the flagged lag cured; the 3.14 leg affirmed — this ruling is the answer to the hold-back flag, no hold-back came). The metadata reaches PyPI at the next release (the release timing the collaborator's own call, never assumed); the history (the stores' records) stands append-only, never rewritten; the work rides the full discipline (census, apply, readback, the green landing).",
+          "ruled_at": "2026-12-20",
+          "actor": "shinko"
+        }
+      ]
+    }
+  ]
+}
