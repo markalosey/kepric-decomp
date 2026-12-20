@@ -180,6 +180,12 @@ The gate is a few regular-expression passes over the text — plus, under the cu
 
 No universal number is claimed — the cost scales with the text; the instrument re-fires at any release and its receipt carries the current measurement.
 
+## What changed in 0.3.1
+
+One metadata surface, no behavior change:
+
+- **Changed:** the support classifiers name the ruled matrix whole — 3.12, 3.13, 3.14 — the 3.14 leg completing the floor-consistency arc.
+
 ## What changed in 0.3.0
 
 One additive surface, one advisory extension, a support floor, and an optional component:

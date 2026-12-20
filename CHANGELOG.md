@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 — 2026-12-19
+
+One metadata surface, no behavior change — the floor-consistency completion.
+
+- **Changed:** the trove classifiers name the ruled support matrix whole — `Programming Language :: Python :: 3.12`, `3.13`, `3.14` — the 3.14 leg completing the floor-consistency arc (the `>=3.12` floor's own range; the set ended at 3.13 until this release); no code, dependency, or behavior change rides the release.
+
 ## 0.3.0 — 2026-12-18
 
 One additive surface, one advisory extension, a support floor, and an optional component — the renderer and harness arcs.

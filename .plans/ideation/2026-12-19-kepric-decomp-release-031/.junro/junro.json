@@ -1,0 +1,160 @@
+{
+  "junro": {
+    "schema_version": "0.2",
+    "id": "release-031",
+    "title": "The kepric-decomp 0.3.1 release — the floor-consistency completion shipped: the version at the one source, the CHANGELOG's dated section + the README mirror, the walk gating the tag, the PyPI publish observed (the classifiers {3.12, 3.13, 3.14} + the badge completing — the collaborator's 2026-12-19 'release' ruling)",
+    "type": "build_route",
+    "methodology": "MPIR",
+    "instance": 1,
+    "status": "composed",
+    "worktree": "main (the kepric-decomp repo)",
+    "inputs": [
+      "The collaborator's ruling (2026-12-19): 'release' — the word given at the floor-consistency close's named boundary (the PyPI propagation rides the next release; the release timing the collaborator's own call): the 0.3.1 ship convenes now, carrying the floor-consistency completion.",
+      "The carry: the classifiers {3.12, 3.13, 3.14} (pyproject:42, commit c0d5a04 — the single-lag cure) reaching PyPI; the CHANGELOG's 0.3.1 dated section minted per the census's convention finding (newest-first dated sections, no Unreleased — the metadata bullet rides THIS release's section); the README's whats-changed mirror per the 0.3.0 precedent; the version at the one source (0.3.0 → 0.3.1, the patch line for a metadata completion).",
+      "The house laws binding the ship: the version at the one source (uv.lock regenerated, never hand-edited); the walk-gates-the-tag law (the blind walk over the built artifact green BEFORE any tag); the publish via the tag-driven release.yml (trusted-publisher, the wheel-test's shape); the hikari pin observed read-only at its absolute path (any pin move is hikari's own effort, named never assumed); the standing bar green before the tag; one-commit-per-increment."
+    ],
+    "composition_factors": {
+      "complexity": "minimal",
+      "risk_surface": "the release's ship surface — the version bump's touch set, the metadata sections' form, the built artifact's walk, the tag+publish chain: every surface the 0.3.1 ship moves, its consistency with the version-at-one-source law and the walk-gates-the-tag law"
+    },
+    "members": {
+      "lead": "shinko",
+      "discover": "tansa",
+      "profile": "shindan",
+      "understand": "rikai",
+      "synthesize": "togo",
+      "assess": "hyoka",
+      "execute": "jikko",
+      "verify": "kensho",
+      "probe": "moho"
+    },
+    "structure": [
+      {
+        "id": "the-ship",
+        "purpose": "THE 0.3.1 SHIP — the floor-consistency completion to PyPI: tansa's pre-release census (the version bump's touch set, the release form, hikari's window), jikko's exact apply (the version at the one source, the lock regenerated, the CHANGELOG's section, the README's mirror), kensho's read-back (the standing bar + the metadata whole), moho's walk over the built artifact (the walk-gates-the-tag law), the hand's tag+publish (release.yml firing, the PyPI page observed — the classifiers + the badge completing)",
+        "entry_condition": "the birth complete; the collaborator's 2026-12-19 'release' ruling standing; the floor-consistency completion landed (c0d5a04) and the CI green (CI #24)",
+        "increments": [
+          {
+            "id": "the-ship/release",
+            "owner": "shinko",
+            "gate": "G-RELEASE-031",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "census",
+                "member": "tansa",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "apply",
+                "member": "jikko",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "readback",
+                "member": "kensho",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "walk",
+                "member": "moho",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "publish",
+                "member": "shinko",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "gates": {
+      "G-RELEASE-031": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the walk green before the tag — the built artifact walked zero-findings (the walk-gates-the-tag law) and the standing bar green (ruff/pyright/the battery 0/0/0 and 75-passed class)",
+          "the publish observed — PyPI serving 0.3.1 with the classifiers {3.12, 3.13, 3.14} and the badge complete; the landing's tracked-ref sync success on main"
+        ]
+      }
+    },
+    "checkpoints": [],
+    "protocol": "v2.1",
+    "amendments": [
+      {
+        "what": "THE BIRTH: the store minted from the birth template — The kepric-decomp 0.3.1 release — the floor-consistency completion shipped: the version at the one source, the CHANGELOG's dated section + the README mirror, the walk gating the tag, the PyPI publish observed (the classifiers {3.12, 3.13, 3.14} + the badge completing — the collaborator's 2026-12-19 'release' ruling)",
+        "ruled_at": "2026-12-20",
+        "why": "the birth record — the founding directives and the founding data on the record before any leg fires",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T01:47:39Z",
+        "op": "store-birth"
+      },
+      {
+        "what": "add-question {\"question\": \"Q-release-031\", \"text\": \"What does the 0.3.1 release carry and what is the minimal proper ship through the house discipline — the version bump's exact touch set (the one source, the lock, any version-bearing literal), the CHANGELOG's dated section and the README's mirror composed per the tree's own conventions, the walk over the built artifact gating the tag, and the publish observed on PyPI (the classifiers {3.12, 3.13, 3.14} + the badge completing)?\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T01:47:43Z",
+        "op": "add-question"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-release-031\", \"ruling\": \"0.3.1 ships now — the patch line, carrying the floor-consistency completion (the classifiers {3.12, 3.13, 3.14} — a metadata completion, never a feature). The ship's form: the version at the one source (pyproject [project] version 0.3.0 → 0.3.1, uv.lock regenerated by its engine, never hand-edited); the CHANGELOG's new dated section (## 0.3.1 — 2026-12-19) carrying the metadata bullet per the file's own convention; the README's whats-changed mirror per the 0.3.0 precedent; the standing bar green; the walk over the built artifact gating the tag (the walk-gates-the-tag law); the tag firing release.yml (trusted-publisher); the publish observed — PyPI serving 0.3.1 with the classifiers {3.12, 3.13, 3.14} and the badge completing. Hikari's pin observed read-only (any move hikari's own effort, named never assumed); the stores' history append-only.\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T01:47:50Z",
+        "op": "add-ruling"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"the birth complete; the collaborator's 2026-12-19 'release' ruling standing; the floor-consistency completion landed (c0d5a04) and the CI green (CI #24)\", \"purpose\": \"THE 0.3.1 SHIP — the floor-consistency completion to PyPI: tansa's pre-release census (the version bump's touch set, the release form, hikari's window), jikko's exact apply (the version at the one source, the lock regenerated, the CHANGELOG's section, the README's mirror), kensho's read-back (the standing bar + the metadata whole), moho's walk over the built artifact (the walk-gates-the-tag law), the hand's tag+publish (release.yml firing, the PyPI page observed — the classifiers + the badge completing)\", \"stage\": \"the-ship\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T01:47:55Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the walk green before the tag — the built artifact walked zero-findings (the walk-gates-the-tag law) and the standing bar green (ruff/pyright/the battery 0/0/0 and 75-passed class)\\\", \\\"the publish observed — PyPI serving 0.3.1 with the classifiers {3.12, 3.13, 3.14} and the badge complete; the landing's tracked-ref sync success on main\\\"]\", \"gate\": \"G-RELEASE-031\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T01:48:00Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-RELEASE-031\", \"increment\": \"the-ship/release\", \"owner\": \"shinko\", \"stage\": \"the-ship\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"census\\\", \\\"member\\\": \\\"tansa\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"apply\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"readback\\\", \\\"member\\\": \\\"kensho\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"walk\\\", \\\"member\\\": \\\"moho\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"publish\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T01:48:04Z",
+        "op": "add-increment"
+      }
+    ],
+    "stop_conditions": [
+      "the 0.3.1 publish observed — PyPI serving 0.3.1 with the classifiers {3.12, 3.13, 3.14} and the badge complete",
+      "the walk green before the tag (the built artifact walked zero-findings) and the landing's tracked-ref sync success on main"
+    ],
+    "record_layout": "in-repo",
+    "landing_rhythm": "one-commit-per-increment"
+  },
+  "open_questions": [
+    {
+      "id": "Q-release-031",
+      "question": "What does the 0.3.1 release carry and what is the minimal proper ship through the house discipline — the version bump's exact touch set (the one source, the lock, any version-bearing literal), the CHANGELOG's dated section and the README's mirror composed per the tree's own conventions, the walk over the built artifact gating the tag, and the publish observed on PyPI (the classifiers {3.12, 3.13, 3.14} + the badge completing)?",
+      "status": "open",
+      "rulings": [
+        {
+          "text": "0.3.1 ships now — the patch line, carrying the floor-consistency completion (the classifiers {3.12, 3.13, 3.14} — a metadata completion, never a feature). The ship's form: the version at the one source (pyproject [project] version 0.3.0 → 0.3.1, uv.lock regenerated by its engine, never hand-edited); the CHANGELOG's new dated section (## 0.3.1 — 2026-12-19) carrying the metadata bullet per the file's own convention; the README's whats-changed mirror per the 0.3.0 precedent; the standing bar green; the walk over the built artifact gating the tag (the walk-gates-the-tag law); the tag firing release.yml (trusted-publisher); the publish observed — PyPI serving 0.3.1 with the classifiers {3.12, 3.13, 3.14} and the badge completing. Hikari's pin observed read-only (any move hikari's own effort, named never assumed); the stores' history append-only.",
+          "ruled_at": "2026-12-20",
+          "actor": "shinko"
+        }
+      ]
+    }
+  ]
+}
