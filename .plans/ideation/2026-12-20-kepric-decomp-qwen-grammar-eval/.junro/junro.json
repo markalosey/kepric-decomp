@@ -116,6 +116,14 @@
         "actor": "shinko",
         "timestamp": "2026-12-21T00:05:04Z",
         "op": "set-route-status"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-grammar-doctrine\", \"resolution\": \"Adopt the shapes, never the numbers: grammar+gate the lawful pair (the grammar a ratified-registry render, the gate the referee), loud refusals above the mask floor, measured counts throughout, the plan lane measured against thinking-on; the battery adjudicates every empirical claim.\", \"ruling\": \"The collaborator ruled (2026-12-20), on the interrogation's findings (packet intake-claims, the claim ledger) — the five dispositions, per the ledger's reads:\\n1. The valency-lock claim (\\\"mathematically impossible to bundle\\\") — REJECTED; the mechanism REFACTORED: the grammar pins the form, the gate counts the items — grammar+gate the lawful pair; grammar-alone-as-referee is the no-silent-state violation.\\n2. The silent logit-mask as the whole discipline — REJECTED; the mask ADOPTED as the floor: the envelope pinned below, loud Expected/Found/Next-action refusals at the parse surface above. Mask below, loud referee above.\\n3. The ungoverned verb-set mutation — REFACTORED: a ratified verb registry (find-before-create) rendered into the grammar as derived state, regenerated never hand-edited; a stdlib renderer, the Jinja2 dep dropped; any lexical table precomputed offline as data.\\n4. The chars/4 token estimate — REJECTED; our own receipts' measured token counts stand; any dispatch-size ceiling set from the measurement, never the guess.\\n5. The unconstrained <plan> scratchpad — measured before adopted: a plan-vs-no-plan arm against thinking-on (the serve's out-of-band incumbent); drop-or-govern by the arm's verdict.\\nNo Gemini number rides any ruling — the battery adjudicates the verbs.\", \"status\": \"ruled\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T00:08:53Z",
+        "op": "add-ruling"
       }
     ],
     "stop_conditions": [
@@ -160,7 +168,15 @@
     {
       "id": "Q-grammar-doctrine",
       "question": "Which Gemini mechanisms are adopted, rejected, or refactored into our laws — the silent logit-mask refusal vs. loud Expected/Found/Next-action at the parse surface; the ungoverned Jinja2 verb mutation vs. a ratified verb registry rendered into the grammar (content-in-configuration, the grammar as derived state); the unconstrained plan scratchpad vs. the governed packet prompt; the chars/4 token estimate vs. our own measured counts?",
-      "status": "open"
+      "status": "ruled",
+      "rulings": [
+        {
+          "text": "The collaborator ruled (2026-12-20), on the interrogation's findings (packet intake-claims, the claim ledger) — the five dispositions, per the ledger's reads:\n1. The valency-lock claim (\"mathematically impossible to bundle\") — REJECTED; the mechanism REFACTORED: the grammar pins the form, the gate counts the items — grammar+gate the lawful pair; grammar-alone-as-referee is the no-silent-state violation.\n2. The silent logit-mask as the whole discipline — REJECTED; the mask ADOPTED as the floor: the envelope pinned below, loud Expected/Found/Next-action refusals at the parse surface above. Mask below, loud referee above.\n3. The ungoverned verb-set mutation — REFACTORED: a ratified verb registry (find-before-create) rendered into the grammar as derived state, regenerated never hand-edited; a stdlib renderer, the Jinja2 dep dropped; any lexical table precomputed offline as data.\n4. The chars/4 token estimate — REJECTED; our own receipts' measured token counts stand; any dispatch-size ceiling set from the measurement, never the guess.\n5. The unconstrained <plan> scratchpad — measured before adopted: a plan-vs-no-plan arm against thinking-on (the serve's out-of-band incumbent); drop-or-govern by the arm's verdict.\nNo Gemini number rides any ruling — the battery adjudicates the verbs.",
+          "ruled_at": "2026-12-21",
+          "actor": "shinko"
+        }
+      ],
+      "resolution": "Adopt the shapes, never the numbers: grammar+gate the lawful pair (the grammar a ratified-registry render, the gate the referee), loud refusals above the mask floor, measured counts throughout, the plan lane measured against thinking-on; the battery adjudicates every empirical claim."
     },
     {
       "id": "Q-grammar-adopt",
