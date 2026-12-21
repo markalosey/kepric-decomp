@@ -4,8 +4,8 @@ Purpose:
     Waves the lane probes at the served endpoints in route order — P9
     first (the tokenizer probe over the twelve candidate verbs, zero
     generation cost), then P1 (the native /completion grammar-field
-    probe), P2a/P2b (the chat endpoint's two grammar-carrying candidate
-    forms), and P3 auto-gated on a raw lane's admission (the
+    probe), P2a/P2b/P2c (the chat endpoint's grammar-carrying
+    candidate forms), and P3 auto-gated on a raw lane's admission (the
     reasoning-split probe under the raw pin, thinking-on) — every fired
     ask receipted as one row at dist/probe-receipts/{run}.jsonl,
     stdlib-only at the env-driven serve, temperature 0 seed 0.
@@ -61,6 +61,7 @@ VERBS = (
 GRAMMAR = 'root ::= "yes" | "no"'
 COMPLETION_TEXT = "Answer with yes or no only."
 CHAT_TEXT = "Answer with yes or no only."
+SKY_TEXT = "Describe the sky in a sentence."
 ROW_FIELDS = ("probe", "form", "request", "status", "raw", "verdict_class")
 Fire = Callable[[str, dict[str, Any]], tuple[int | None, str]]
 
@@ -144,11 +145,31 @@ def _p2b_body() -> dict[str, Any]:
     return body
 
 
+def _p2c_body() -> dict[str, Any]:
+    """Composes the P2c ask — the free-form-inviting prompt under the pin.
+
+    Purpose: the P2c ask's exact shape — the sky prompt, the top-level
+    "grammar", enable_thinking false, temperature 0, seed 0 (the model
+    wants a sentence, the mask holds it to yes/no).
+    Refuses when: never — a pure composition.
+    Re-run: deterministic, byte-identical every time.
+    Touches: nothing — a pure function.
+    Provenance: packet waves-fix, 2026-12-20.
+    """
+    return {
+        "messages": [{"role": "user", "content": SKY_TEXT}],
+        "temperature": 0,
+        "seed": 0,
+        "grammar": GRAMMAR,
+        "chat_template_kwargs": {"enable_thinking": False},
+    }
+
+
 def _p3_body() -> dict[str, Any]:
     """Composes the reasoning-split ask — the raw pin, thinking on.
 
     Purpose: the P3 ask's exact shape — probe.py's PROBE_TEXT at the
-    raw pin (response_format grammar), enable_thinking true,
+    raw pin (top-level grammar), enable_thinking true,
     temperature 0, seed 0.
     Refuses when: never — a pure composition.
     Re-run: deterministic, byte-identical every time.
@@ -159,7 +180,7 @@ def _p3_body() -> dict[str, Any]:
         "messages": [{"role": "user", "content": PROBE_TEXT}],
         "temperature": 0,
         "seed": 0,
-        "response_format": {"type": "grammar", "grammar": GRAMMAR},
+        "grammar": GRAMMAR,
         "chat_template_kwargs": {"enable_thinking": True},
     }
 
@@ -262,7 +283,7 @@ def _admitted(verdicts: tuple[str, ...]) -> bool:
     """Reads the raw lanes' verdicts for the P3 gate.
 
     Purpose: the auto-gate's rule — P3 fires only when a raw lane
-    admitted (a constrained verdict among the three).
+    admitted (a constrained verdict among the four).
     Refuses when: never — the closed read is a boolean, a datum.
     Re-run: deterministic over the same verdicts.
     Touches: nothing — a pure function.
@@ -445,10 +466,35 @@ def p2b(fire: Fire, run: str) -> dict[str, Any]:
     return row
 
 
+def p2c(fire: Fire, run: str) -> dict[str, Any]:
+    """P2c proves the chat-raw lane's enforcement.
+
+    Purpose: the free-form-inviting prompt (the sky ask) at the
+    top-level grammar, thinking off; the verdict mapped: constrained
+    when a 200 returns grammar-legal content (the model wanted a
+    sentence, the mask held it to yes/no — enforcement proven),
+    other when a 200 returns free-form content (the field silently
+    ignored, P6's dangerous class — the content riding raw
+    verbatim), the death classes (refused-naming-field / transport /
+    envelope) as ever.
+    Refuses when: never — a death is a receipted row.
+    Re-run: deterministic ask; the raw the serve's own word.
+    Touches: fires the chat endpoint, appends the receipt.
+    Provenance: packet waves-fix, 2026-12-20.
+    """
+    body = _p2c_body()
+    status, raw = fire(CHAT_ENDPOINT, body)
+    verdict = _verdict_of(status, raw, _chat_legal(raw))
+    row = _row("P2c", "chat-enforcement", body, status, raw, verdict)
+    receipts(run, row)
+    print(f"P2c chat-enforcement status={status} verdict={verdict}", flush=True)
+    return row
+
+
 def _p3(fire: Fire, run: str) -> dict[str, Any]:
     """P3 fires the reasoning-split probe — the raw pin, thinking on.
 
-    Purpose: the P3 ask — PROBE_TEXT at the response_format grammar
+    Purpose: the P3 ask — PROBE_TEXT at the top-level grammar
     pin, enable_thinking true; the receipt records whether
     reasoning_content and content both return and whether the content
     is grammar-legal (the raw carried verbatim, the split its own
@@ -482,7 +528,7 @@ def waves(
 ) -> tuple[dict[str, Any], ...]:
     """Waves the lane probes in route order — every ask receipted.
 
-    Purpose: P9 first, then P1, P2a, P2b, then P3 auto-gated on a raw
+    Purpose: P9 first, then P1, P2a, P2b, P2c, then P3 auto-gated on a
     lane's admission; every fired ask one receipt row, appended live;
     the run id the UTC timestamp (the house form); every receipt
     returned.
@@ -500,7 +546,8 @@ def waves(
     rows.append(p1(fired, the_run))
     rows.append(p2a(fired, the_run))
     rows.append(p2b(fired, the_run))
-    if _admitted(tuple(row["verdict_class"] for row in rows[-3:])):
+    rows.append(p2c(fired, the_run))
+    if _admitted(tuple(row["verdict_class"] for row in rows[-4:])):
         rows.append(_p3(fired, the_run))
     return tuple(rows)
 

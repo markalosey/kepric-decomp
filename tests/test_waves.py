@@ -6,7 +6,7 @@ Purpose:
     (constrained / refused-naming-field / transport / envelope /
     other); p9's token-count parse; the P3 auto-gate logic (fires only
     on admission); the receipt row's shape and its live-appended home;
-    the wave's route order (P9 before P1/P2a/P2b before the gated P3)
+    the wave's route order (P9 before P1/P2a/P2b/P2c before the gated P3)
     and the P3 split receipt — every fixture offline, the env vars
     absent never mattering (the fake transport injected, the default
     fire never reached at the firing tests).
@@ -42,10 +42,12 @@ from kepric_decomp.harness.waves import (
     COMPLETION_TEXT,
     GRAMMAR,
     ROW_FIELDS,
+    SKY_TEXT,
     VERBS,
     p1,
     p2a,
     p2b,
+    p2c,
     p9,
     waves,
 )
@@ -119,15 +121,26 @@ def test_the_request_bodies_per_probe(
             "response_format": {"type": "grammar", "grammar": GRAMMAR},
         },
     )
+    p2c(fire, "bodies-run")
+    assert fire.calls[-1] == (
+        CHAT_ENDPOINT,
+        {
+            "messages": [{"role": "user", "content": SKY_TEXT}],
+            "temperature": 0,
+            "seed": 0,
+            "grammar": GRAMMAR,
+            "chat_template_kwargs": {"enable_thinking": False},
+        },
+    )
     gated = FakeFire()
     waves(fire=gated, run="p3-body-run")
-    assert gated.calls[15] == (
+    assert gated.calls[16] == (
         CHAT_ENDPOINT,
         {
             "messages": [{"role": "user", "content": PROBE_TEXT}],
             "temperature": 0,
             "seed": 0,
-            "response_format": {"type": "grammar", "grammar": GRAMMAR},
+            "grammar": GRAMMAR,
             "chat_template_kwargs": {"enable_thinking": True},
         },
     )
@@ -190,10 +203,14 @@ def test_the_p3_auto_gate_fires_only_on_admission(
     monkeypatch.setattr(waves_module, "RECEIPTS", tmp_path / "probe-receipts")
     dead = FakeFire(completion=(None, "boom"), chat=(None, "boom"))
     rows = waves(fire=dead, run="gate-dead-run")
-    assert [row["probe"] for row in rows] == ["P9"] * 12 + ["P1", "P2a", "P2b"]
+    assert [row["probe"] for row in rows] == (
+        ["P9"] * 12 + ["P1", "P2a", "P2b", "P2c"]
+    )
     admitted = FakeFire()
     rows = waves(fire=admitted, run="gate-live-run")
-    assert [row["probe"] for row in rows][-4:] == ["P1", "P2a", "P2b", "P3"]
+    assert [row["probe"] for row in rows][-5:] == (
+        ["P1", "P2a", "P2b", "P2c", "P3"]
+    )
 
 
 def test_the_receipt_row_shape_and_live_home(
@@ -209,13 +226,13 @@ def test_the_receipt_row_shape_and_live_home(
         )
     )
     rows = waves(fire=fire, run="shape-run")
-    assert len(rows) == 16
+    assert len(rows) == 17
     for row in rows:
         assert tuple(sorted(row)) == tuple(sorted(ROW_FIELDS))
         assert row["status"] == 200
     home = tmp_path / "probe-receipts" / "shape-run.jsonl"
     lines = home.read_text(encoding="utf-8").splitlines()
-    assert len(lines) == 16
+    assert len(lines) == 17
     assert json.loads(lines[0])["probe"] == "P9"
     assert json.loads(lines[-1])["probe"] == "P3"
     assert json.loads(lines[-1])["verdict_class"] == "constrained"
@@ -237,14 +254,17 @@ def test_the_wave_route_order_and_request_pins(
         CHAT_ENDPOINT,
         CHAT_ENDPOINT,
         CHAT_ENDPOINT,
+        CHAT_ENDPOINT,
     ]
     bodies = [body for _, body in fire.calls]
     assert [body["content"] for body in bodies[:12]] == list(VERBS)
     for body in bodies[12:]:
         assert body["temperature"] == 0
         assert body["seed"] == 0
-    assert bodies[15]["messages"] == [{"role": "user", "content": PROBE_TEXT}]
-    assert bodies[15]["chat_template_kwargs"] == {"enable_thinking": True}
+    assert bodies[15]["messages"] == [{"role": "user", "content": SKY_TEXT}]
+    assert bodies[15]["chat_template_kwargs"] == {"enable_thinking": False}
+    assert bodies[16]["messages"] == [{"role": "user", "content": PROBE_TEXT}]
+    assert bodies[16]["chat_template_kwargs"] == {"enable_thinking": True}
 
 
 def test_the_p3_split_receipt(
@@ -280,6 +300,35 @@ def test_the_p3_split_receipt(
     rows = waves(fire=illegal, run="illegal-run")
     assert rows[-1]["probe"] == "P3"
     assert rows[-1]["verdict_class"] == "other"
+
+
+def test_p2c_the_enforcement_verdicts(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The P2c pin — constrained on legal content, other on free-form
+    content (the field silently ignored, P6's dangerous class — the
+    content riding raw verbatim), the death classes as ever."""
+    monkeypatch.setattr(waves_module, "RECEIPTS", tmp_path / "probe-receipts")
+    legal = FakeFire()
+    rows = waves(fire=legal, run="p2c-legal-run")
+    assert rows[15]["probe"] == "P2c"
+    assert rows[15]["verdict_class"] == "constrained"
+    free = FakeFire(
+        chat=(
+            200,
+            {"choices": [{"message": {"content": "The sky is blue and vast."}}]},
+        )
+    )
+    rows = waves(fire=free, run="p2c-free-run")
+    p2c_row = rows[15]
+    assert p2c_row["verdict_class"] == "other"
+    assert "The sky is blue and vast." in p2c_row["raw"]
+    dead = FakeFire(chat=(None, "boom"))
+    rows = waves(fire=dead, run="p2c-dead-run")
+    assert rows[15]["verdict_class"] == "transport"
+    refused = FakeFire(chat=(400, "unknown field: grammar not allowed"))
+    rows = waves(fire=refused, run="p2c-refused-run")
+    assert rows[15]["verdict_class"] == "refused-naming-field"
 
 
 def test_the_default_fire_refuses_without_the_env(
