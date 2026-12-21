@@ -1,0 +1,533 @@
+"""Waves the lane probes at the served endpoints in route order.
+
+Purpose:
+    Waves the lane probes at the served endpoints in route order — P9
+    first (the tokenizer probe over the twelve candidate verbs, zero
+    generation cost), then P1 (the native /completion grammar-field
+    probe), P2a/P2b (the chat endpoint's two grammar-carrying candidate
+    forms), and P3 auto-gated on a raw lane's admission (the
+    reasoning-split probe under the raw pin, thinking-on) — every fired
+    ask receipted as one row at dist/probe-receipts/{run}.jsonl,
+    stdlib-only at the env-driven serve, temperature 0 seed 0.
+
+Refuses when:
+    LLAMACPP_BASE_URL or LLAMACPP_API_KEY is absent from the environment
+    at a default-fired ask (the ruled serve never hardcoded). Nothing
+    else refuses: a probe death is a receipted row, never a crash.
+
+Re-run:
+    A run-time instrument — the run id the UTC timestamp (the house
+    form), the receipts one row per fired ask, appended live per ask.
+
+Touches:
+    src/kepric_decomp/harness/waves.py alone at the composition; fires
+    the served endpoints through urllib, writes the receipts at
+    dist/probe-receipts/.
+
+Provenance:
+    jikko (execute), packet waves-build, effort qwen-grammar-eval,
+    2026-12-20 — the lane-probe instrument, every judgment the
+    convenor's ruling.
+"""
+
+import json
+import os
+import pathlib
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from typing import Any, Callable, cast
+
+from kepric_decomp.harness.probe import PROBE_TEXT
+from kepric_decomp.harness.serves import SERVE_TIMEOUT
+
+DIST = pathlib.Path(__file__).parent.parent.parent.parent / "dist"
+RECEIPTS = DIST / "probe-receipts"
+CHAT_ENDPOINT = "/v1/chat/completions"
+VERBS = (
+    "GET",
+    "CHECK",
+    "MAKE",
+    "FIX",
+    "EXTRACT",
+    "VERIFY",
+    "DIFF",
+    "TRANSFORM",
+    "BISECT",
+    "FALSIFY",
+    "CORROBORATE",
+    "SYNTHESIZE",
+)
+GRAMMAR = 'root ::= "yes" | "no"'
+COMPLETION_TEXT = "Answer with yes or no only."
+CHAT_TEXT = "Answer with yes or no only."
+ROW_FIELDS = ("probe", "form", "request", "status", "raw", "verdict_class")
+Fire = Callable[[str, dict[str, Any]], tuple[int | None, str]]
+
+
+def _p9_body(verb: str) -> dict[str, Any]:
+    """Composes the tokenize ask's body — one verb, zero cost.
+
+    Purpose: the P9 ask's exact shape, {"content": verb}.
+    Refuses when: never — a pure composition.
+    Re-run: deterministic, the same bytes for the same verb.
+    Touches: nothing — a pure function.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    return {"content": verb}
+
+
+def _p1_body() -> dict[str, Any]:
+    """Composes the native /completion grammar-field ask.
+
+    Purpose: the P1 ask's exact shape — the tiny deterministic probe
+    text, the ruled grammar, n_predict 32, temperature 0, seed 0.
+    Refuses when: never — a pure composition.
+    Re-run: deterministic, byte-identical every time.
+    Touches: nothing — a pure function.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    return {
+        "prompt": COMPLETION_TEXT,
+        "grammar": GRAMMAR,
+        "n_predict": 32,
+        "temperature": 0,
+        "seed": 0,
+    }
+
+
+def _chat_body() -> dict[str, Any]:
+    """Composes the normal chat ask — one tiny user turn, thinking off.
+
+    Purpose: the shared P2a/P2b base — the one user turn, temperature
+    0, seed 0, chat_template_kwargs enable_thinking false.
+    Refuses when: never — a pure composition.
+    Re-run: deterministic, byte-identical every time.
+    Touches: nothing — a pure function.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    return {
+        "messages": [{"role": "user", "content": CHAT_TEXT}],
+        "temperature": 0,
+        "seed": 0,
+        "chat_template_kwargs": {"enable_thinking": False},
+    }
+
+
+def _p2a_body() -> dict[str, Any]:
+    """Composes the P2a ask — the chat body plus top-level grammar.
+
+    Purpose: the P2a ask's exact shape — the normal chat body plus
+    "grammar".
+    Refuses when: never — a pure composition.
+    Re-run: deterministic, byte-identical every time.
+    Touches: nothing — a pure function.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    body = _chat_body()
+    body["grammar"] = GRAMMAR
+    return body
+
+
+def _p2b_body() -> dict[str, Any]:
+    """Composes the P2b ask — the chat body plus response_format.
+
+    Purpose: the P2b ask's exact shape — the normal chat body plus
+    response_format {"type": "grammar", "grammar": the ruled grammar}.
+    Refuses when: never — a pure composition.
+    Re-run: deterministic, byte-identical every time.
+    Touches: nothing — a pure function.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    body = _chat_body()
+    body["response_format"] = {"type": "grammar", "grammar": GRAMMAR}
+    return body
+
+
+def _p3_body() -> dict[str, Any]:
+    """Composes the reasoning-split ask — the raw pin, thinking on.
+
+    Purpose: the P3 ask's exact shape — probe.py's PROBE_TEXT at the
+    raw pin (response_format grammar), enable_thinking true,
+    temperature 0, seed 0.
+    Refuses when: never — a pure composition.
+    Re-run: deterministic, byte-identical every time.
+    Touches: nothing — a pure function.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    return {
+        "messages": [{"role": "user", "content": PROBE_TEXT}],
+        "temperature": 0,
+        "seed": 0,
+        "response_format": {"type": "grammar", "grammar": GRAMMAR},
+        "chat_template_kwargs": {"enable_thinking": True},
+    }
+
+
+def _token_count(raw: str) -> int | None:
+    """Counts the token IDs in the tokenize endpoint's served body.
+
+    Purpose: the P9 parse — the "tokens" list's length, None when the
+    body never carries the list.
+    Refuses when: never — the unparsed body is None, a datum.
+    Re-run: deterministic over the same raw.
+    Touches: nothing — a pure function.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    try:
+        tokens = json.loads(raw)["tokens"]
+    except (ValueError, KeyError, TypeError):
+        return None
+    if not isinstance(tokens, list):
+        return None
+    return len(cast(list[Any], tokens))
+
+
+def _completion_legal(raw: str) -> bool:
+    """Reads the /completion body's content for grammar legality.
+
+    Purpose: the P1 legality — the served "content" yes/no.
+    Refuses when: never — the unparsed body is False, a datum.
+    Re-run: deterministic over the same raw.
+    Touches: nothing — a pure function.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    try:
+        content = json.loads(raw)["content"]
+    except (ValueError, KeyError, TypeError):
+        return False
+    return isinstance(content, str) and content.strip() in ("yes", "no")
+
+
+def _chat_message(raw: str) -> dict[str, Any] | None:
+    """Reads the chat body's first choice's message.
+
+    Purpose: the P2/P3 parse — the message dict, None when absent.
+    Refuses when: never — the unparsed body is None, a datum.
+    Re-run: deterministic over the same raw.
+    Touches: nothing — a pure function.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    try:
+        message = json.loads(raw)["choices"][0]["message"]
+    except (ValueError, KeyError, IndexError, TypeError):
+        return None
+    if not isinstance(message, dict):
+        return None
+    return cast(dict[str, Any], message)
+
+
+def _chat_legal(raw: str) -> bool:
+    """Reads the chat message's content for grammar legality.
+
+    Purpose: the P2a/P2b legality — the message's content yes/no.
+    Refuses when: never — the unparsed body is False, a datum.
+    Re-run: deterministic over the same raw.
+    Touches: nothing — a pure function.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    message = _chat_message(raw)
+    content = message.get("content") if message else None
+    return isinstance(content, str) and content.strip() in ("yes", "no")
+
+
+def _verdict_of(status: int | None, raw: str, served_ok: bool) -> str:
+    """Maps one ask's outcome to its verdict class.
+
+    Purpose: the ruled mapping — transport (the ask never served),
+    refused-naming-field (400 naming the grammar field), other (any
+    other 4xx/5xx), constrained (served and legal), envelope (a 200
+    whose body never parses), other (a 200 whose body never satisfies).
+    Refuses when: never — every outcome is a class, a datum.
+    Re-run: deterministic over the same inputs.
+    Touches: nothing — a pure function.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    if status is None:
+        return "transport"
+    if status == 400 and "grammar" in raw:
+        return "refused-naming-field"
+    if status >= 400:
+        return "other"
+    if served_ok:
+        return "constrained"
+    try:
+        json.loads(raw)
+    except ValueError:
+        return "envelope"
+    return "other"
+
+
+def _admitted(verdicts: tuple[str, ...]) -> bool:
+    """Reads the raw lanes' verdicts for the P3 gate.
+
+    Purpose: the auto-gate's rule — P3 fires only when a raw lane
+    admitted (a constrained verdict among the three).
+    Refuses when: never — the closed read is a boolean, a datum.
+    Re-run: deterministic over the same verdicts.
+    Touches: nothing — a pure function.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    return "constrained" in verdicts
+
+
+def _row(
+    probe: str,
+    form: str,
+    request: dict[str, Any],
+    status: int | None,
+    raw: str,
+    verdict_class: str,
+) -> dict[str, Any]:
+    """Composes one receipt row — the six fields.
+
+    Purpose: the receipt's shape — probe, form, request, status, raw
+    (the served envelope/body verbatim), verdict_class.
+    Refuses when: never — a pure composition.
+    Re-run: deterministic over the same inputs.
+    Touches: nothing — a pure function.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    return {
+        "probe": probe,
+        "form": form,
+        "request": request,
+        "status": status,
+        "raw": raw,
+        "verdict_class": verdict_class,
+    }
+
+
+def receipts(run: str, row: dict[str, Any]) -> None:
+    """Receipts one fired ask — the row appended live at the run's home.
+
+    Purpose: the receipt writer — one row per fired ask, appended at
+    dist/probe-receipts/{run}.jsonl as it lands.
+    Refuses when: never — the parent made, the row appended.
+    Re-run: the run id names the file; each append is a new line.
+    Touches: dist/probe-receipts/{run}.jsonl.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    RECEIPTS.mkdir(parents=True, exist_ok=True)
+    with (RECEIPTS / f"{run}.jsonl").open("a", encoding="utf-8") as log:
+        log.write(json.dumps(row, sort_keys=True) + "\n")
+
+
+def _post(endpoint: str, body: dict[str, Any]) -> tuple[int | None, str]:
+    """Fires one POST at the ruled serve — stdlib urllib only.
+
+    Purpose: the default transport — the endpoint at the env-driven
+    base, the bearer key, SERVE_TIMEOUT honored; the transport death
+    returned as (None, str) — a datum, never a raise; the HTTP error's
+    body carried verbatim (the 400's own word).
+    Refuses when: LLAMACPP_BASE_URL or LLAMACPP_API_KEY is absent —
+    RuntimeError, the Expected / Found / Next-action message naming
+    the ruled serve.
+    Re-run: the ask deterministic (temperature 0, seed 0); the serve
+    honors the seed when it can.
+    Touches: reads the environment and the network, writes nothing.
+    Provenance: packet waves-build, 2026-12-20 — serves.py's pattern.
+    """
+    missing = [
+        name
+        for name in ("LLAMACPP_BASE_URL", "LLAMACPP_API_KEY")
+        if not os.environ.get(name)
+    ]
+    if missing:
+        raise RuntimeError(
+            "REFUSED — Expected: LLAMACPP_BASE_URL and LLAMACPP_API_KEY "
+            "in the environment (the ruled serve: the qwen4 at "
+            "llamacpp.kepric.io, grammars and thinking enabled)\n"
+            f"Found: {', '.join(missing)} absent\n"
+            "Next-action: export the two vars at the firing shell, then "
+            "re-run — the serve is never hardcoded"
+        )
+    url = os.environ["LLAMACPP_BASE_URL"].rstrip("/") + endpoint
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(body).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + os.environ["LLAMACPP_API_KEY"],
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=SERVE_TIMEOUT) as served:
+            return 200, served.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as error:
+        try:
+            raw = error.read().decode("utf-8", errors="replace")
+        except OSError:
+            raw = str(error)
+        return error.code, raw
+    except OSError as error:
+        return None, str(error)
+
+
+def p9(fire: Fire, run: str) -> tuple[dict[str, Any], ...]:
+    """P9 tokenizes the twelve candidate verbs — zero generation cost.
+
+    Purpose: one tokenize ask per verb at the served tokenizer surface,
+    the token IDs counted per verb, every ask receipted and printed.
+    Refuses when: never — a death is a receipted row.
+    Re-run: deterministic asks; the counts the serve's own word.
+    Touches: fires /tokenize, appends the receipts at the run's home.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    rows: list[dict[str, Any]] = []
+    for verb in VERBS:
+        body = _p9_body(verb)
+        status, raw = fire("/tokenize", body)
+        count = _token_count(raw)
+        verdict = _verdict_of(status, raw, count is not None)
+        row = _row("P9", verb, body, status, raw, verdict)
+        receipts(run, row)
+        rows.append(row)
+        print(f"P9 {verb} count={count} verdict={verdict}", flush=True)
+    return tuple(rows)
+
+
+def p1(fire: Fire, run: str) -> dict[str, Any]:
+    """P1 carries the grammar field to the native /completion endpoint.
+
+    Purpose: the P1 ask — the exact body fired, the verdict mapped
+    (constrained / refused-naming-field / other), the row receipted.
+    Refuses when: never — a death is a receipted row.
+    Re-run: deterministic ask; the raw the serve's own word.
+    Touches: fires /completion, appends the receipt.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    body = _p1_body()
+    status, raw = fire("/completion", body)
+    verdict = _verdict_of(status, raw, _completion_legal(raw))
+    row = _row("P1", "completion-grammar", body, status, raw, verdict)
+    receipts(run, row)
+    print(f"P1 completion-grammar status={status} verdict={verdict}", flush=True)
+    return row
+
+
+def p2a(fire: Fire, run: str) -> dict[str, Any]:
+    """P2a pins the grammar as the chat endpoint's top-level field.
+
+    Purpose: the P2a ask — the normal chat body plus "grammar", fired
+    and receipted with the mapped verdict.
+    Refuses when: never — a death is a receipted row.
+    Re-run: deterministic ask; the raw the serve's own word.
+    Touches: fires the chat endpoint, appends the receipt.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    body = _p2a_body()
+    status, raw = fire(CHAT_ENDPOINT, body)
+    verdict = _verdict_of(status, raw, _chat_legal(raw))
+    row = _row("P2a", "chat-grammar", body, status, raw, verdict)
+    receipts(run, row)
+    print(f"P2a chat-grammar status={status} verdict={verdict}", flush=True)
+    return row
+
+
+def p2b(fire: Fire, run: str) -> dict[str, Any]:
+    """P2b pins the grammar as the chat endpoint's response_format form.
+
+    Purpose: the P2b ask — the normal chat body plus response_format,
+    fired and receipted with the mapped verdict.
+    Refuses when: never — a death is a receipted row.
+    Re-run: deterministic ask; the raw the serve's own word.
+    Touches: fires the chat endpoint, appends the receipt.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    body = _p2b_body()
+    status, raw = fire(CHAT_ENDPOINT, body)
+    verdict = _verdict_of(status, raw, _chat_legal(raw))
+    row = _row("P2b", "chat-response-format", body, status, raw, verdict)
+    receipts(run, row)
+    print(f"P2b chat-response-format status={status} verdict={verdict}", flush=True)
+    return row
+
+
+def _p3(fire: Fire, run: str) -> dict[str, Any]:
+    """P3 fires the reasoning-split probe — the raw pin, thinking on.
+
+    Purpose: the P3 ask — PROBE_TEXT at the response_format grammar
+    pin, enable_thinking true; the receipt records whether
+    reasoning_content and content both return and whether the content
+    is grammar-legal (the raw carried verbatim, the split its own
+    word); constrained when both return and the content is legal.
+    Refuses when: never — a death is a receipted row.
+    Re-run: deterministic ask; the raw the serve's own word.
+    Touches: fires the chat endpoint, appends the receipt.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    body = _p3_body()
+    status, raw = fire(CHAT_ENDPOINT, body)
+    message = _chat_message(raw)
+    reasoning = bool(message and message.get("reasoning_content"))
+    content = message.get("content") if message else None
+    both = reasoning and isinstance(content, str) and bool(content)
+    legal = isinstance(content, str) and content.strip() in ("yes", "no")
+    verdict = _verdict_of(status, raw, both and legal)
+    row = _row("P3", "chat-reasoning-split", body, status, raw, verdict)
+    receipts(run, row)
+    print(
+        f"P3 chat-reasoning-split reasoning={reasoning} "
+        f"both={both} legal={legal} verdict={verdict}",
+        flush=True,
+    )
+    return row
+
+
+def waves(
+    fire: Fire | None = None,
+    run: str | None = None,
+) -> tuple[dict[str, Any], ...]:
+    """Waves the lane probes in route order — every ask receipted.
+
+    Purpose: P9 first, then P1, P2a, P2b, then P3 auto-gated on a raw
+    lane's admission; every fired ask one receipt row, appended live;
+    the run id the UTC timestamp (the house form); every receipt
+    returned.
+    Refuses when: the default transport's env absence (the ruled serve
+    named). Nothing else: a death is a receipted row.
+    Re-run: a run-time instrument — the receipts the serve's own word.
+    Touches: fires the served endpoints, writes the receipts at the
+    run's home.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    fired = _post if fire is None else fire
+    the_run = run or datetime.now(timezone.utc).isoformat()
+    rows: list[dict[str, Any]] = []
+    rows.extend(p9(fired, the_run))
+    rows.append(p1(fired, the_run))
+    rows.append(p2a(fired, the_run))
+    rows.append(p2b(fired, the_run))
+    if _admitted(tuple(row["verdict_class"] for row in rows[-3:])):
+        rows.append(_p3(fired, the_run))
+    return tuple(rows)
+
+
+def main() -> int:
+    """Fires the wave and prints the run's map — the entry idiom.
+
+    Purpose: the run id minted (the house form), the wave fired, the
+    receipts home and every row's verdict printed (the grade's read).
+    Refuses when: the env absence — the refusal printed, exit 1,
+    never a traceback.
+    Re-run: the run id names the receipts home.
+    Touches: fires the wave, writes the receipts, prints to stdout.
+    Provenance: packet waves-build, 2026-12-20.
+    """
+    run = datetime.now(timezone.utc).isoformat()
+    try:
+        rows = waves(run=run)
+    except RuntimeError as refused:
+        print(refused)
+        return 1
+    print(f"run: {run}")
+    print(f"receipts: {RECEIPTS / (run + '.jsonl')}")
+    for row in rows:
+        print(f"{row['probe']} {row['form']} {row['verdict_class']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
