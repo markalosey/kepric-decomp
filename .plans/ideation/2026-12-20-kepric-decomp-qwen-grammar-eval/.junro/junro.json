@@ -1101,6 +1101,14 @@
         "actor": "shinko",
         "timestamp": "2026-12-21T08:46:57Z",
         "op": "add-ruling"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-grammar-ablation\", \"ruling\": \"The ratification (the ruling party, 2026-12-21, on the validates read — 11 staged entries, evidence pointers verified): the eleven arm verbs — GET, CHECK, MAKE, FIX, EXTRACT, VERIFY, DIFF, TRANSFORM, BISECT, FALSIFY, CORROBORATE, with their ruled valencies — are RATIFIED: the registry's first ratified entries, the rendered grammar's sole input (B2's renderer consumes only ratified entries). SYNTHESIZE stays staged-absent (no arm, no valency minted; its path is a future measuring arm, ruled on evidence not yet gathered). The ratify stage complete; the build's grammar arms now have their vocabulary.\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T10:16:35Z",
+        "op": "add-ruling"
       }
     ],
     "stop_conditions": [
@@ -1155,6 +1163,11 @@
         },
         {
           "text": "The serve facts receipted (the fourth wave, run 2026-12-21T08:27:28, the collaborator's hand; the read: packet wave-read-4): (1) THE WINDOW RECEIPTED — n_ctx 131072 at the serve's own props (GET /props), confirming the operator card's number; the ruled denominator now carries the serve's own word, not the card's alone. (2) THE DEFAULT GENERATION UNLIMITED — the props' default n_predict −1 / max_tokens −1; P8's 2000-word ask stopped naturally at 2,664 completion tokens (finish_reason stop, 54.35s at 48.996 tok/s, draft acceptance 50.95%); the window and the 300s timeout are the ONLY bounds — the completion-reserve term of the window budget is settled: the timeout remains THE binding constraint on completion (~14.7-17.5k tokens at the measured 49-58 tok/s rates); the finish==\"length\" rework lane can never fire from the serve's default. (3) BYTE-DETERMINISM PROVEN — P10's twin fires byte-identical (\"yes\" x2, two separate asks), joining the 162-pair zero-diff crossing: the serve is deterministic at both grains at temperature 0 seed 0. (4) The P6 pattern hang class 2-of-2 (the identical 302s death both runs) — a stable serve behavior; any pattern re-fire is a timeout-policy ruling, never a blind retry. (5) P9 four-for-four identical; the shapes stable across all four runs. The band-size checkpoint's entry evidence (P8 + P11) is now BANKED — the rule-band-sizes gate is ready to fire.",
+          "ruled_at": "2026-12-21",
+          "actor": "shinko"
+        },
+        {
+          "text": "The ratification (the ruling party, 2026-12-21, on the validates read — 11 staged entries, evidence pointers verified): the eleven arm verbs — GET, CHECK, MAKE, FIX, EXTRACT, VERIFY, DIFF, TRANSFORM, BISECT, FALSIFY, CORROBORATE, with their ruled valencies — are RATIFIED: the registry's first ratified entries, the rendered grammar's sole input (B2's renderer consumes only ratified entries). SYNTHESIZE stays staged-absent (no arm, no valency minted; its path is a future measuring arm, ruled on evidence not yet gathered). The ratify stage complete; the build's grammar arms now have their vocabulary.",
           "ruled_at": "2026-12-21",
           "actor": "shinko"
         }
