@@ -13,6 +13,23 @@ The route's task fields are single-sentence prose — no line-start numbering, n
 
 ## The verdict
 
+## THE REFLEXIVE TEST, FIRED AT THE HAND (the collaborator, 2026-12-21 — the predicted behavior, confirmed live)
+
+The demo (amendment 124's ruled invocation, the CLI at the source-tree editable):
+
+```
+uv run python -m kepric_decomp --cues "Do three things:
+1) build the renderer
+2) build the parse
+3) write the ask file"
+Expected: at most 2 work items per dispatch (the policy ceiling, max_p=2)
+Found: 3 work items counted from numbered lines: build the renderer; build the parse; write the ask file
+Next-action: decompose the dispatch into separate dispatches of one work item each, one at a time (the ceiling, max_p=2, is policy)
+Exit: 1
+```
+
+THE GATE REFUSED THE RULING PARTY'S OWN FAT INSTRUCTION — the counted three, the found line naming them, the decomposition named in the next-action, exit 1 pre-record: the reflexive test's predicted behavior, confirmed byte-for-byte at the hand. The dogfooding verified in one command.
+
 REAL measurement at the grain it grades (the full counting grammar, deterministic — no clock, no randomness, no environment read; the refusal branches live and battery-pinned); the grain is the ruled one at the law's letter (amendment 124: the gate fires over the task text; amendment 125: the [sizing] line IS the pre-flight) and NARROWER than the fat's residence at the intent: the prompt field — where the fat lives — is guarded only by the ask-ceiling (ASK_CEILING=3, the imperative-verb counter, additive+grandfathered, composed with the decomp gate). The prompt lane's measure-only posture is RULED (the birth's banked default: the prompt tier measures and never refuses — a veto is the consumer's policy); the coverage gap is the named, open friction (FR-MEM-0045 — the blind spot and its cure lane the record's own naming).
 
 ## The reflexive test's predicted behavior (cited)

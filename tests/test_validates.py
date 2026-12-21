@@ -41,7 +41,13 @@ import pathlib
 import pytest
 
 from kepric_decomp.harness import validates as validates_module
-from kepric_decomp.harness.validates import Entry, main, validates
+from kepric_decomp.harness.validates import (
+    REGISTRY_PATH,
+    STATUSES,
+    Entry,
+    main,
+    validates,
+)
 
 RATIFIED: dict[str, object] = {
     "verb": "inspect",
@@ -76,16 +82,32 @@ def _registry_at(tmp_path: pathlib.Path, body: object) -> pathlib.Path:
     return path
 
 
-# --- the born-empty registry: the tree's real data file, the read alone ---
+# --- the live registry: the tree's real data file, the read alone ---
 
 
-def test_born_empty_registry_serves_nothing_and_main_reads_zero(
+def test_real_registry_serves_the_ratified_and_main_reads(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    assert validates() == ()
+    body = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+    expected = tuple(
+        Entry(
+            verb=row["verb"],
+            satellites=list(row["satellites"]),
+            payload_class=row["payload_class"],
+            status=row["status"],
+            evidence=row["evidence"],
+        )
+        for row in body["entries"]
+        if row["status"] == "ratified"
+    )
+    assert validates() == expected
     assert main() == 0
-    assert capsys.readouterr().out == (
-        "registry: 0 entries — staged 0, ratified 0, retired 0\n"
+    counts = {status: 0 for status in STATUSES}
+    for row in body["entries"]:
+        counts[row["status"]] += 1
+    assert capsys.readouterr().out.splitlines()[0] == (
+        f"registry: {len(body['entries'])} entries — "
+        + ", ".join(f"{status} {counts[status]}" for status in STATUSES)
     )
 
 

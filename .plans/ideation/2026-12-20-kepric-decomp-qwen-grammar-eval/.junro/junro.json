@@ -1122,6 +1122,27 @@
         "actor": "shinko",
         "timestamp": "2026-12-21T13:21:32Z",
         "op": "add-ruling"
+      },
+      {
+        "what": "The seam ruling (the collaborator, 2026-12-21, on the verified picture — packets sizing-line + install-state): the thin wrapper EXISTS as the package's CLI (uv run python -m kepric_decomp --cues — amendment 124's ruled form, byte-verified); the reflexive demo FIRED at the collaborator's hand and the gate refused the fat three-item instruction exactly as predicted (exit 1, three counted from numbered lines, the decomposition named) — the dogfooding verified in one command; the seat-side in-session gap is real and its lawful cure is the HIKARI-SIDE SEAM (the pack tool and/or the engine's prompt-sidecar measure-only — FR-MEM-0045's named cure lane), QUEUED to open as its own hikari effort when the ruling party chooses; no wrapper built in this tree (one engine, many seams — the reimplementation risk refused); the ask-ceiling is the prompt field's actual guard (verified); the dispatch discipline continues: task fields single-act, prompts bounded at the ceiling.",
+        "ruled_at": "2026-12-21",
+        "why": "The collaborator's ruling on the reflexive verification: the dogfooding chain confirmed at the bytes (the source-tree editable — every sizing line and test runs the current source), the CLI surfaced as the already-built wrapper, the demo confirming the gate's live refusal at the hand, the seat-side gap's cure located in the hikari tree where the pack generation and the engine live."
+      },
+      {
+        "what": "add-question {\"question\": \"Q-dispatch-boundedness\", \"text\": \"The decomposition model's unmeasured dimension — the collaborator's forming ideas, parked (logged 2026-12-21, not acted): (1) the gate counts work items, but each counted item's problem/solution space can still be UNBOUNDED — boundedness as the primary mental model for decomposition; (2) a forced template or format on dispatches might make fat dispatches (and unboundedness) easier to detect. What would a boundedness measure look like at the gate's grain — and does a forced dispatch template make fat detectable where free prose hides it (the ablation's own hypothesis, generalized to the engineering-dispatch plane)?\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T14:21:05Z",
+        "op": "add-question"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-dispatch-boundedness\", \"ruling\": \"The collaborator's forming ideas, logged verbatim and parked (2026-12-21): (1) THE UNBOUNDED SPACE — \\\"all 3 of those things still have a problem/solution space that is unbounded... it's the primary mental model I use for decomposition\\\": the gate's count measures cardinality, never depth — each of the demo's three refused items (build the renderer; build the parse; write the ask file) would each PASS today as a single dispatch, each carrying an unbounded problem/solution space. The house's current boundedness discipline is human and structural (one-sized dispatches by convention, the byte-exact ruled specs, the ask-ceiling) — the forming idea points at mechanizing what is now practiced. (2) THE TEMPLATE HYPOTHESIS — \\\"forcing dispatches into a template or format seems like it would make it easier to detect a fat dispatch\\\": a forced structure as a fat-detection (and unboundedness-exposure) aid. THE CONNECTIONS NAMED: the template hypothesis is the ablation's own thesis arrived at independently — the verb-predicate grammar IS a forced template, and the arms measure whether it makes bundling detectable where free-form hides it (the ablation's verdict will be this parked idea's first adjacent evidence, at the model-output plane); at the engineering-dispatch plane the same family is FR-MEM-0045's cure lane (structured prompt surfaces make fat measurable — the hikari-side seam: the pack tool / the prompt sidecar). The values-side named with it: the golden-goose doctrine (per-step clarity, never step-count compression) — clarity is the goal, count is the proxy, boundedness the deeper property the proxy points at. PARKED per the collaborator: logged, not acted; the current efforts unchanged.\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T14:21:35Z",
+        "op": "add-ruling"
       }
     ],
     "stop_conditions": [
@@ -1229,6 +1250,18 @@
         {
           "text": "The collaborator ruled (2026-12-20): if adopted, decomp-with-qwen-and-grammars is an EXTRA — the zero-dependency counting gate unchanged, the strategy beside it — and stays focused on stdlib as much as possible.",
           "ruled_at": "2026-12-20",
+          "actor": "shinko"
+        }
+      ]
+    },
+    {
+      "id": "Q-dispatch-boundedness",
+      "question": "The decomposition model's unmeasured dimension — the collaborator's forming ideas, parked (logged 2026-12-21, not acted): (1) the gate counts work items, but each counted item's problem/solution space can still be UNBOUNDED — boundedness as the primary mental model for decomposition; (2) a forced template or format on dispatches might make fat dispatches (and unboundedness) easier to detect. What would a boundedness measure look like at the gate's grain — and does a forced dispatch template make fat detectable where free prose hides it (the ablation's own hypothesis, generalized to the engineering-dispatch plane)?",
+      "status": "open",
+      "rulings": [
+        {
+          "text": "The collaborator's forming ideas, logged verbatim and parked (2026-12-21): (1) THE UNBOUNDED SPACE — \"all 3 of those things still have a problem/solution space that is unbounded... it's the primary mental model I use for decomposition\": the gate's count measures cardinality, never depth — each of the demo's three refused items (build the renderer; build the parse; write the ask file) would each PASS today as a single dispatch, each carrying an unbounded problem/solution space. The house's current boundedness discipline is human and structural (one-sized dispatches by convention, the byte-exact ruled specs, the ask-ceiling) — the forming idea points at mechanizing what is now practiced. (2) THE TEMPLATE HYPOTHESIS — \"forcing dispatches into a template or format seems like it would make it easier to detect a fat dispatch\": a forced structure as a fat-detection (and unboundedness-exposure) aid. THE CONNECTIONS NAMED: the template hypothesis is the ablation's own thesis arrived at independently — the verb-predicate grammar IS a forced template, and the arms measure whether it makes bundling detectable where free-form hides it (the ablation's verdict will be this parked idea's first adjacent evidence, at the model-output plane); at the engineering-dispatch plane the same family is FR-MEM-0045's cure lane (structured prompt surfaces make fat measurable — the hikari-side seam: the pack tool / the prompt sidecar). The values-side named with it: the golden-goose doctrine (per-step clarity, never step-count compression) — clarity is the goal, count is the proxy, boundedness the deeper property the proxy points at. PARKED per the collaborator: logged, not acted; the current efforts unchanged.",
+          "ruled_at": "2026-12-21",
           "actor": "shinko"
         }
       ]
