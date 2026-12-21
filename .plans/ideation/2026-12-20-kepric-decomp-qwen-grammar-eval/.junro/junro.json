@@ -129,6 +129,14 @@
         "what": "The ablation design work's seat discipline: the design proceeds discover (tansa) → understand (rikai) → synthesize (togo) → and only then route composition (keikaku) — keikaku composes routes from the synthesis; design work never lands on keikaku directly (the facilitator's mis-dispatch corrected).",
         "ruled_at": "2026-12-20",
         "why": "The collaborator's correction (2026-12-20): keikaku plans routes, it doesn't plan things — the spec-to-plan handoff takes a spec; the spec is built by the discover/understand/synthesize chain first."
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-grammar-ablation\", \"ruling\": \"The lane posture ruled (2026-12-20, on the mechanism analysis's fork): the spec carries BOTH lane options — the raw-GBNF lane and the JSON-shaped redesign inside the proven lane — and the pre-flight probes (P1-P3) settle it with evidence at build time. No lane is assumed; the no-speculation law applies to our own design as much as to the corpus's claims.\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T00:51:35Z",
+        "op": "add-ruling"
       }
     ],
     "stop_conditions": [
@@ -149,6 +157,11 @@
         {
           "text": "The stack facts ruled (2026-12-20): our qwen4 is served via llama.cpp with a 136k context window; thinking AND grammar both run on it (validated by the collaborator's own installation, re-validatable live as necessary). The ablation starts LARGER — the battery's inputs begin at the large end of the 136k window, the regime the spec claims to serve; toy inputs are not the test.",
           "ruled_at": "2026-12-20",
+          "actor": "shinko"
+        },
+        {
+          "text": "The lane posture ruled (2026-12-20, on the mechanism analysis's fork): the spec carries BOTH lane options — the raw-GBNF lane and the JSON-shaped redesign inside the proven lane — and the pre-flight probes (P1-P3) settle it with evidence at build time. No lane is assumed; the no-speculation law applies to our own design as much as to the corpus's claims.",
+          "ruled_at": "2026-12-21",
           "actor": "shinko"
         }
       ]
