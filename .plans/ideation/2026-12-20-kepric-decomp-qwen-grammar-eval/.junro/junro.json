@@ -1041,6 +1041,16 @@
         "actor": "shinko",
         "timestamp": "2026-12-21T01:13:33Z",
         "op": "add-increment"
+      },
+      {
+        "what": "The preflight stage's instrument act: the lane-probe ask shapes (P1, P2a/P2b, P3, P9) are built into the harness as a stdlib module by jikko — one sized build, patch-verified, offline tests at the zero-findings bar — then fired live by moho; the composition's probe steps assume the instrument, and the build is the implied first act, recorded here so it is never silent.",
+        "ruled_at": "2026-12-20",
+        "why": "The harness (probe.py) carries only the thinking-form probe; the fork probes need new ask shapes against the served endpoints, and members cannot fire asks that do not exist — the instrument precedes the blind walk."
+      },
+      {
+        "what": "The seat-discipline correction — the naming act returned to the team before the build re-fires: the lane-probe module's name is settled by the team's recommendation lane (suisen) and the ruling party's ruling, never by the executing seat's judgment; the probe-build dispatch embedded an open naming judgment (\"collision-aware\"), which is a facilitator failure — executors execute, never figure; every judgment in an executor's dispatch must be settled before the dispatch fires.",
+        "ruled_at": "2026-12-20",
+        "why": "The collaborator's correction (2026-12-20): \"jikko is trying to figure out naming cause there are collisions. Jikko does not figure things out... jikko executes/acts applies patches. We need to put this back to the team... cause this should not happen.\""
       }
     ],
     "stop_conditions": [
