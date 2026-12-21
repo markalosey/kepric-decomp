@@ -32,8 +32,616 @@
       "verify": "kensho",
       "probe": "moho"
     },
-    "structure": [],
-    "gates": {},
+    "structure": [
+      {
+        "id": "ratify",
+        "purpose": "Ratify the arm verb sets (B: GET, CHECK, MAKE, FIX · C: EXTRACT, VERIFY, DIFF, TRANSFORM · D: BISECT, FALSIFY, CORROBORATE) as the empty registry's FIRST entries through the governed lane — the ruling party ratifies, the build never self-ratifies; SYNTHESIZE stays a staged candidate only (brief §6, §3)",
+        "entry_condition": "P9's tokenizer-alignment datum has sorted the candidates and the lane×thinking and arm-D checkpoints have ruled (the sets cannot be rendered before the grammar shape is settled); the ratification increments exist (B1's lane is built)",
+        "increments": [
+          {
+            "id": "ratify-verbs",
+            "owner": "shinko",
+            "gate": "check-registry-schema",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "ratify-first-entries",
+                "member": "shinko",
+                "verification": "assessment"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "preflight",
+        "purpose": "Fire the eleven probes (P1-P11) as receipted asks in three waves — settle the lane fork (P1-P3, Wave 1) before any lane-surface contract (Wave 2) and serve facts (Wave 3) — so every build item gates on probe evidence, not speculation (brief §1; ruling: lane-posture)",
+        "entry_condition": "The route is executing and the synthesis brief has landed; Wave 1 fires first (P1 and P2 independent of each other, P3 after them); P9 costs nothing and fires first among Wave 3's lane-independent probes; P6 is independent and may fire in Wave 1",
+        "increments": [
+          {
+            "id": "probe-contracts",
+            "owner": "moho",
+            "gate": "fork-lane",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "deterministic",
+                "id": "fire-p4",
+                "tool": "harness",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "fire-p5",
+                "tool": "harness",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "fire-p6",
+                "tool": "harness",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "fire-p7",
+                "tool": "harness",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "probe-serve",
+            "owner": "moho",
+            "gate": "fork-lane",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "deterministic",
+                "id": "fire-p9",
+                "tool": "harness",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "fire-p8",
+                "tool": "harness",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "fire-p10",
+                "tool": "harness",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "fire-p11",
+                "tool": "harness",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "probe-fork",
+            "owner": "moho",
+            "gate": "fork-lane",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "deterministic",
+                "id": "fire-p1",
+                "tool": "harness",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "fire-p2",
+                "tool": "harness",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "fire-p3",
+                "tool": "harness",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "settle-fork",
+                "member": "shinko",
+                "verification": "assessment"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "verdict",
+        "purpose": "Read the metrics inside B8's measured band — counted_items (primary), purity, agreement, the three-class empty/death taxonomy — compute the improves predicate at the matched-row grain, evaluate SC1-SC4 as computed verdicts, and return the per-verb battery evidence to the registry (brief §5, §6, §8)",
+        "entry_condition": "Two consecutive arm batteries have landed as receipts on disk (SC1's grain); B7's join and B8's band are computed",
+        "increments": [
+          {
+            "id": "verdict-read",
+            "owner": "togo",
+            "gate": "assess-sc",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "deterministic",
+                "id": "compute-signals",
+                "tool": "harness",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "compute-improves",
+                "tool": "harness",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "compute-sc",
+                "member": "shindan",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "return-to-registry",
+                "member": "shinko",
+                "verification": "assessment"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fire",
+        "purpose": "Fire the arms × inputs at matched rows — Arm A (control, free-form), the grammar arms under the settled lane (B, C, D), and C+plan as one additional cell on the C carrier — over the as-is battery (95 rows) and the ruled large bands (L0/L1/L2), temperature 0 seed 0, thinking-on, every ask receipted, two consecutive batteries (brief §3-§4, SC1)",
+        "entry_condition": "The ratification stage is done (arms render from ratified entries only) and the large-band sizes have been ruled (checkpoint); B2/B3/B4 verified; the probe re-earn law re-fires P8/P9/P11 first at every battery (brief §9 item 2)",
+        "increments": [
+          {
+            "id": "fire-arms",
+            "owner": "moho",
+            "gate": "rule-band-sizes",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "deterministic",
+                "id": "re-earn-probes",
+                "tool": "harness",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "fire-battery-1",
+                "tool": "harness",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "fire-battery-2",
+                "tool": "harness",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "build",
+        "purpose": "Build the seven carried items — B1 (the registry lane) and B8 (the noise-band instrument) first (probe-independent), then B2+B3 co-designed after the fork, B4 through B1's lane after P9's sort, B5 after P3, B7 last — B6 (the DAG) is NOT carried (brief §2)",
+        "entry_condition": "The fork is settled by P1-P3's receipts (the fork-lane gate closed green); nothing renders an arm grammar before the fork settles",
+        "increments": [
+          {
+            "id": "build/b1",
+            "owner": "jikko",
+            "gate": "check-registry-schema",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "deterministic",
+                "id": "b1-registry",
+                "tool": "patch",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "build/b8",
+            "owner": "jikko",
+            "gate": "check-band-instrument",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "deterministic",
+                "id": "b8-band",
+                "tool": "harness",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "build/b3",
+            "owner": "jikko",
+            "gate": "parse-loud",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "deterministic",
+                "id": "b3-parse",
+                "tool": "patch",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "b3-assess-texts",
+                "member": "hyoka",
+                "verification": "assessment"
+              }
+            ]
+          },
+          {
+            "id": "build/b2",
+            "owner": "jikko",
+            "gate": "validate-render",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "deterministic",
+                "id": "b2-renderer",
+                "tool": "patch",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "b2-assess-contract",
+                "member": "hyoka",
+                "verification": "assessment"
+              }
+            ]
+          },
+          {
+            "id": "build/b4",
+            "owner": "shinko",
+            "gate": "check-registry-schema",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "deterministic",
+                "id": "b4-propose",
+                "tool": "junro",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "build/b7",
+            "owner": "jikko",
+            "gate": "check-join",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "deterministic",
+                "id": "b7-referee",
+                "tool": "patch",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "b7-assess-read",
+                "member": "hyoka",
+                "verification": "assessment"
+              }
+            ]
+          },
+          {
+            "id": "build/b5",
+            "owner": "jikko",
+            "gate": "check-toggle",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "deterministic",
+                "id": "b5-toggle",
+                "tool": "patch",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pipeline",
+        "purpose": "THE PER-UNIT PIPELINE (engine-stamped, amendment 19): each build unit's discover → understand → synthesize before its build — discover/understand ride ungated packets; the synthesis is the gated increment here closing its own G-<UNIT>-BRIEF; THE PRECEDENCE: no build unit's dispatch fires until its brief gate is green",
+        "entry_condition": "the route is composed through the engine's post-amendment-19 machinery — each unit's pipeline precedes its build; no build dispatch fires until its unit's brief gate is green",
+        "increments": [
+          {
+            "id": "synthesize/b1",
+            "owner": "togo",
+            "gate": "G-B1-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "synthesize/b8",
+            "owner": "togo",
+            "gate": "G-B8-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "synthesize/b3",
+            "owner": "togo",
+            "gate": "G-B3-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "synthesize/b2",
+            "owner": "togo",
+            "gate": "G-B2-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "synthesize/b4",
+            "owner": "togo",
+            "gate": "G-B4-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "synthesize/b7",
+            "owner": "togo",
+            "gate": "G-B7-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "synthesize/b5",
+            "owner": "togo",
+            "gate": "G-B5-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "gates": {
+      "fork-lane": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "P1's receipt records the serve's response to a per-request grammar field on POST /completion (200 vs 400 naming the field)",
+          "P2's two receipts record whether the chat endpoint accepts a GBNF pin, and in which form",
+          "P3's receipt (fires only if a raw lane is admitted) records whether the reasoning_content/content split survives the raw pin",
+          "The fork's settlement logic applied to that evidence names ONE lane (chat-raw / completion-raw / JSON-shaped fallback) per brief §1's three branches — the ruling party rules the lane, the evidence prices it"
+        ]
+      },
+      "assess-refusal-texts": {
+        "type": "assessment",
+        "conditions": [
+          "Each refusal class's Next-action names the right next action for the member operating the lane (B3's member-judgment verification)"
+        ]
+      },
+      "check-registry-schema": {
+        "type": "deterministic-check",
+        "conditions": [
+          "Schema check: every ratified entry carries verb/satellites/payload-class; unknown fields refuse",
+          "Duplicate verb names refuse (find-before-create)",
+          "Every ratification recorded with its evidence pointer; the corpus's verbs cited by absolute path, never copied"
+        ]
+      },
+      "check-toggle": {
+        "type": "deterministic-check",
+        "conditions": [
+          "The plan-lane toggle composes the ask with/without the plan lane at render time — the registry unchanged",
+          "The receipts carry the toggle state",
+          "The pair's signals land at the gate's grain (counted items, purity, agreement) plus usage.completion_tokens per receipt"
+        ]
+      },
+      "assess-arm-form": {
+        "type": "assessment",
+        "conditions": [
+          "The primary signal's arm-form read: counted_items at the dispatch grain (the share of dispatches the gate counts within max_p, Wilson-bounded at z=1.96) plus the counted-item distribution — read inside B8's band, never a bare percentage (CL R28)"
+        ]
+      },
+      "check-band-instrument": {
+        "type": "deterministic-check",
+        "conditions": [
+          "The pairing key is exact on post-cure receipts ((family, label, ordinal, lane))",
+          "The band is computed from receipts on disk with traces carried; P10's result fixes the interpretation (byte-determinism vs sampling noise as a band term)",
+          "Fire 1's join grain is named honestly (label-grain, positional, or the arms' own two consecutive post-cure batteries)"
+        ]
+      },
+      "check-join": {
+        "type": "deterministic-check",
+        "conditions": [
+          "The join key (run, family, label, ordinal, arm) is present on every arm receipt — never the label alone (§9 item 10)",
+          "Wilson bounds recomputed from receipts; None honored on missing data on either arm",
+          "The improves form holds: strict improvement on the primary signal AND no disjoint worsening on the guard rails (Wilson-disjoint form)"
+        ]
+      },
+      "parse-loud": {
+        "type": "deterministic-check",
+        "conditions": [
+          "Fixture tests per violation class (missing verb, verb outside the ratified set, payload framing violation, count/payload mismatch if length-prefixed) each produce the three-line Expected/Found/Next-action refusal",
+          "The arm lanes never return silent nulls — the parse validates what the mask guaranteed and refuses loudly on any residual (M §3's invariant)"
+        ]
+      },
+      "validate-render": {
+        "type": "deterministic-check",
+        "conditions": [
+          "Hash-equality on re-render: the same registry bytes re-render to the same grammar bytes (grammar_hash provenance, CL R21)",
+          "The renderer consumes only ratified registry entries — no verb enters the grammar except through ratification",
+          "Stdlib-only: the renderer's imports are urllib/json at most (posture 6)",
+          "A bad render is a receipt class, not a battery-killer, per P4's validation contract"
+        ]
+      },
+      "rule-band-sizes": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "ENTRY EVIDENCE: P8's receipt (default n_predict, configured ctx) and P11's receipt (served n_ctx re-earned) have landed — §4's budget and §4's denominator are priced before the ladder's concrete sizes are ruled",
+          "The ruling names: which stores' material, how many rows per band (L0/L1/L2 ladder is the proposal)"
+        ]
+      },
+      "assess-sc": {
+        "type": "assessment",
+        "conditions": [
+          "SC1: no improves(arm, control) escapes B8's band on counted-items and no guard-rail separates outside the band across two consecutive batteries — computed, not judged",
+          "SC4: Arm A's counted-item distribution at matched rows already sits at the rate the grammar arms do",
+          "SC2: B1-B4 exist and hold (governed registry, loud parse, third class live) on the settled lane",
+          "SC3: every probe lane and build item stdlib-reachable"
+        ]
+      },
+      "rule-full-window": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "ENTRY EVIDENCE: P8's finish_reason data on long unpinned asks plus §4's measured timeout arithmetic (≈180s prefill + ≈7k completion inside the 300s wall)",
+          "The ruling names: whether a ~136k band fires at all; whether SERVE_TIMEOUT changes for large-band fires — either choice priced by the deaths-are-data discipline"
+        ]
+      },
+      "rule-lane-thinking": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "ENTRY EVIDENCE: P3's receipt on the raw lane (the split's survival) — fires ONLY on the only-P1-admits branch of the fork",
+          "The ruling prices the tension: hand-rolled template (CL R25's named defect) vs thinking-off (breaking posture 5's baseline)"
+        ]
+      },
+      "rule-arm-d": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "ENTRY EVIDENCE: P9's tokenizer-alignment datum over the candidate verbs (fires first among Wave 3)",
+          "The ruling names: confirm three (BISECT, FALSIFY, CORROBORATE after TRANSPOSING's drop) or supply a fourth imperative rare verb through the proposal lane; the set-size difference named honestly"
+        ]
+      },
+      "rule-synthesize-standing": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "ENTRY EVIDENCE: the ablation's battery evidence is on disk — the ruling on SYNTHESIZE's standing (staged vs a future measuring arm) is a ruling on evidence not yet gathered; before that, it stays a staged proposal candidate only"
+        ]
+      },
+      "rule-tps": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "ENTRY EVIDENCE: P7's compile-tax timing distributions plus the receipts' timing data, reckoning with the named covariates (draft-accelerated TPS, cache-state confound, timeout as the operational bound)",
+          "Until ruled: token/step economy is NEVER a metric (posture 9); the <15% criterion is not admitted"
+        ]
+      },
+      "rule-plan-lane": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "ENTRY EVIDENCE: the C+plan vs C pair's verdict has landed (B7's improves on the matched pair)",
+          "The ruling names: drop-or-govern the plan lane (Doctrine 5's closing shape)"
+        ]
+      },
+      "rule-canary": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "ENTRY EVIDENCE: the arm battery's first fired run — the unchanged strategy lane's priced ask cost is measured against its role as agreement's home and the serve-drift detector",
+          "The ruling names: trim or keep; if trimmed, agreement needs a new home (named in the ruling)"
+        ]
+      },
+      "G-B1-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit b1 LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/b1) + mechanism analysis (understand/b1) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      },
+      "G-B8-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit b8 LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/b8) + mechanism analysis (understand/b8) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      },
+      "G-B3-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit b3 LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/b3) + mechanism analysis (understand/b3) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      },
+      "G-B2-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit b2 LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/b2) + mechanism analysis (understand/b2) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      },
+      "G-B4-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit b4 LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/b4) + mechanism analysis (understand/b4) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      },
+      "G-B7-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit b7 LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/b7) + mechanism analysis (understand/b7) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      },
+      "G-B5-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit b5 LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/b5) + mechanism analysis (understand/b5) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      }
+    },
     "checkpoints": [],
     "protocol": "v2.1",
     "amendments": [
@@ -137,6 +745,302 @@
         "actor": "shinko",
         "timestamp": "2026-12-21T00:51:35Z",
         "op": "add-ruling"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-grammar-ablation\", \"ruling\": \"The composition posture ruled (2026-12-20, on the synthesis brief): keikaku composes now; the eight §7 decision points ride as route checkpoints — each fires as its probe or battery evidence lands (P8/P11's data before the band-size ruling; P3's data before any lane×thinking posture; the pair's verdict before the plan lane's drop-or-govern) — never speculated ahead of evidence.\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:04:39Z",
+        "op": "add-ruling"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"P9's tokenizer-alignment datum has sorted the candidates and the lane×thinking and arm-D checkpoints have ruled (the sets cannot be rendered before the grammar shape is settled); the ratification increments exist (B1's lane is built)\", \"purpose\": \"Ratify the arm verb sets (B: GET, CHECK, MAKE, FIX · C: EXTRACT, VERIFY, DIFF, TRANSFORM · D: BISECT, FALSIFY, CORROBORATE) as the empty registry's FIRST entries through the governed lane — the ruling party ratifies, the build never self-ratifies; SYNTHESIZE stays a staged candidate only (brief §6, §3)\", \"stage\": \"ratify\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:11:54Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"The route is executing and the synthesis brief has landed; Wave 1 fires first (P1 and P2 independent of each other, P3 after them); P9 costs nothing and fires first among Wave 3's lane-independent probes; P6 is independent and may fire in Wave 1\", \"purpose\": \"Fire the eleven probes (P1-P11) as receipted asks in three waves — settle the lane fork (P1-P3, Wave 1) before any lane-surface contract (Wave 2) and serve facts (Wave 3) — so every build item gates on probe evidence, not speculation (brief §1; ruling: lane-posture)\", \"stage\": \"preflight\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:11:54Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"Two consecutive arm batteries have landed as receipts on disk (SC1's grain); B7's join and B8's band are computed\", \"purpose\": \"Read the metrics inside B8's measured band — counted_items (primary), purity, agreement, the three-class empty/death taxonomy — compute the improves predicate at the matched-row grain, evaluate SC1-SC4 as computed verdicts, and return the per-verb battery evidence to the registry (brief §5, §6, §8)\", \"stage\": \"verdict\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:11:54Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"The ratification stage is done (arms render from ratified entries only) and the large-band sizes have been ruled (checkpoint); B2/B3/B4 verified; the probe re-earn law re-fires P8/P9/P11 first at every battery (brief §9 item 2)\", \"purpose\": \"Fire the arms × inputs at matched rows — Arm A (control, free-form), the grammar arms under the settled lane (B, C, D), and C+plan as one additional cell on the C carrier — over the as-is battery (95 rows) and the ruled large bands (L0/L1/L2), temperature 0 seed 0, thinking-on, every ask receipted, two consecutive batteries (brief §3-§4, SC1)\", \"stage\": \"fire\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:11:54Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"The fork is settled by P1-P3's receipts (the fork-lane gate closed green); nothing renders an arm grammar before the fork settles\", \"purpose\": \"Build the seven carried items — B1 (the registry lane) and B8 (the noise-band instrument) first (probe-independent), then B2+B3 co-designed after the fork, B4 through B1's lane after P9's sort, B5 after P3, B7 last — B6 (the DAG) is NOT carried (brief §2)\", \"stage\": \"build\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:11:54Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"P1's receipt records the serve's response to a per-request grammar field on POST /completion (200 vs 400 naming the field)\\\", \\\"P2's two receipts record whether the chat endpoint accepts a GBNF pin, and in which form\\\", \\\"P3's receipt (fires only if a raw lane is admitted) records whether the reasoning_content/content split survives the raw pin\\\", \\\"The fork's settlement logic applied to that evidence names ONE lane (chat-raw / completion-raw / JSON-shaped fallback) per brief §1's three branches — the ruling party rules the lane, the evidence prices it\\\"]\", \"gate\": \"fork-lane\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:12:15Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"Each refusal class's Next-action names the right next action for the member operating the lane (B3's member-judgment verification)\\\"]\", \"gate\": \"assess-refusal-texts\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:12:15Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"Schema check: every ratified entry carries verb/satellites/payload-class; unknown fields refuse\\\", \\\"Duplicate verb names refuse (find-before-create)\\\", \\\"Every ratification recorded with its evidence pointer; the corpus's verbs cited by absolute path, never copied\\\"]\", \"gate\": \"check-registry-schema\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:12:15Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"The plan-lane toggle composes the ask with/without the plan lane at render time — the registry unchanged\\\", \\\"The receipts carry the toggle state\\\", \\\"The pair's signals land at the gate's grain (counted items, purity, agreement) plus usage.completion_tokens per receipt\\\"]\", \"gate\": \"check-toggle\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:12:15Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"The primary signal's arm-form read: counted_items at the dispatch grain (the share of dispatches the gate counts within max_p, Wilson-bounded at z=1.96) plus the counted-item distribution — read inside B8's band, never a bare percentage (CL R28)\\\"]\", \"gate\": \"assess-arm-form\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:12:15Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"The pairing key is exact on post-cure receipts ((family, label, ordinal, lane))\\\", \\\"The band is computed from receipts on disk with traces carried; P10's result fixes the interpretation (byte-determinism vs sampling noise as a band term)\\\", \\\"Fire 1's join grain is named honestly (label-grain, positional, or the arms' own two consecutive post-cure batteries)\\\"]\", \"gate\": \"check-band-instrument\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:12:15Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"The join key (run, family, label, ordinal, arm) is present on every arm receipt — never the label alone (§9 item 10)\\\", \\\"Wilson bounds recomputed from receipts; None honored on missing data on either arm\\\", \\\"The improves form holds: strict improvement on the primary signal AND no disjoint worsening on the guard rails (Wilson-disjoint form)\\\"]\", \"gate\": \"check-join\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:12:15Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"Fixture tests per violation class (missing verb, verb outside the ratified set, payload framing violation, count/payload mismatch if length-prefixed) each produce the three-line Expected/Found/Next-action refusal\\\", \\\"The arm lanes never return silent nulls — the parse validates what the mask guaranteed and refuses loudly on any residual (M §3's invariant)\\\"]\", \"gate\": \"parse-loud\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:12:15Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"Hash-equality on re-render: the same registry bytes re-render to the same grammar bytes (grammar_hash provenance, CL R21)\\\", \\\"The renderer consumes only ratified registry entries — no verb enters the grammar except through ratification\\\", \\\"Stdlib-only: the renderer's imports are urllib/json at most (posture 6)\\\", \\\"A bad render is a receipt class, not a battery-killer, per P4's validation contract\\\"]\", \"gate\": \"validate-render\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:12:15Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"ENTRY EVIDENCE: P8's receipt (default n_predict, configured ctx) and P11's receipt (served n_ctx re-earned) have landed — §4's budget and §4's denominator are priced before the ladder's concrete sizes are ruled\\\", \\\"The ruling names: which stores' material, how many rows per band (L0/L1/L2 ladder is the proposal)\\\"]\", \"gate\": \"rule-band-sizes\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:12:23Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"SC1: no improves(arm, control) escapes B8's band on counted-items and no guard-rail separates outside the band across two consecutive batteries — computed, not judged\\\", \\\"SC4: Arm A's counted-item distribution at matched rows already sits at the rate the grammar arms do\\\", \\\"SC2: B1-B4 exist and hold (governed registry, loud parse, third class live) on the settled lane\\\", \\\"SC3: every probe lane and build item stdlib-reachable\\\"]\", \"gate\": \"assess-sc\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:12:24Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"ENTRY EVIDENCE: P8's finish_reason data on long unpinned asks plus §4's measured timeout arithmetic (≈180s prefill + ≈7k completion inside the 300s wall)\\\", \\\"The ruling names: whether a ~136k band fires at all; whether SERVE_TIMEOUT changes for large-band fires — either choice priced by the deaths-are-data discipline\\\"]\", \"gate\": \"rule-full-window\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:12:24Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"ENTRY EVIDENCE: P3's receipt on the raw lane (the split's survival) — fires ONLY on the only-P1-admits branch of the fork\\\", \\\"The ruling prices the tension: hand-rolled template (CL R25's named defect) vs thinking-off (breaking posture 5's baseline)\\\"]\", \"gate\": \"rule-lane-thinking\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:12:24Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"ENTRY EVIDENCE: P9's tokenizer-alignment datum over the candidate verbs (fires first among Wave 3)\\\", \\\"The ruling names: confirm three (BISECT, FALSIFY, CORROBORATE after TRANSPOSING's drop) or supply a fourth imperative rare verb through the proposal lane; the set-size difference named honestly\\\"]\", \"gate\": \"rule-arm-d\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:12:24Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"ENTRY EVIDENCE: the ablation's battery evidence is on disk — the ruling on SYNTHESIZE's standing (staged vs a future measuring arm) is a ruling on evidence not yet gathered; before that, it stays a staged proposal candidate only\\\"]\", \"gate\": \"rule-synthesize-standing\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:12:24Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"ENTRY EVIDENCE: P7's compile-tax timing distributions plus the receipts' timing data, reckoning with the named covariates (draft-accelerated TPS, cache-state confound, timeout as the operational bound)\\\", \\\"Until ruled: token/step economy is NEVER a metric (posture 9); the <15% criterion is not admitted\\\"]\", \"gate\": \"rule-tps\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:12:24Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"ENTRY EVIDENCE: the C+plan vs C pair's verdict has landed (B7's improves on the matched pair)\\\", \\\"The ruling names: drop-or-govern the plan lane (Doctrine 5's closing shape)\\\"]\", \"gate\": \"rule-plan-lane\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:12:24Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"ENTRY EVIDENCE: the arm battery's first fired run — the unchanged strategy lane's priced ask cost is measured against its role as agreement's home and the serve-drift detector\\\", \\\"The ruling names: trim or keep; if trimmed, agreement needs a new home (named in the ruling)\\\"]\", \"gate\": \"rule-canary\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:12:24Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"fork-lane\", \"increment\": \"probe-contracts\", \"owner\": \"moho\", \"stage\": \"preflight\", \"steps\": \"[{\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"fire-p4\\\", \\\"tool\\\": \\\"harness\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"fire-p5\\\", \\\"tool\\\": \\\"harness\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"fire-p6\\\", \\\"tool\\\": \\\"harness\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"fire-p7\\\", \\\"tool\\\": \\\"harness\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:13:12Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"fork-lane\", \"increment\": \"probe-serve\", \"owner\": \"moho\", \"stage\": \"preflight\", \"steps\": \"[{\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"fire-p9\\\", \\\"tool\\\": \\\"harness\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"fire-p8\\\", \\\"tool\\\": \\\"harness\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"fire-p10\\\", \\\"tool\\\": \\\"harness\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"fire-p11\\\", \\\"tool\\\": \\\"harness\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:13:12Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"fork-lane\", \"increment\": \"probe-fork\", \"owner\": \"moho\", \"stage\": \"preflight\", \"steps\": \"[{\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"fire-p1\\\", \\\"tool\\\": \\\"harness\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"fire-p2\\\", \\\"tool\\\": \\\"harness\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"fire-p3\\\", \\\"tool\\\": \\\"harness\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"settle-fork\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:13:12Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"check-registry-schema\", \"increment\": \"build/b1\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-B1-BRIEF\", \"packets\": [\"discover/b1\", \"understand/b1\"], \"synthesize_increment\": \"synthesize/b1\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"b1-registry\\\", \\\"tool\\\": \\\"patch\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:13:19Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"check-band-instrument\", \"increment\": \"build/b8\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-B8-BRIEF\", \"packets\": [\"discover/b8\", \"understand/b8\"], \"synthesize_increment\": \"synthesize/b8\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"b8-band\\\", \\\"tool\\\": \\\"harness\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:13:19Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"parse-loud\", \"increment\": \"build/b3\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-B3-BRIEF\", \"packets\": [\"discover/b3\", \"understand/b3\"], \"synthesize_increment\": \"synthesize/b3\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"b3-parse\\\", \\\"tool\\\": \\\"patch\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"b3-assess-texts\\\", \\\"member\\\": \\\"hyoka\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:13:19Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"validate-render\", \"increment\": \"build/b2\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-B2-BRIEF\", \"packets\": [\"discover/b2\", \"understand/b2\"], \"synthesize_increment\": \"synthesize/b2\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"b2-renderer\\\", \\\"tool\\\": \\\"patch\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"b2-assess-contract\\\", \\\"member\\\": \\\"hyoka\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:13:19Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"check-registry-schema\", \"increment\": \"build/b4\", \"owner\": \"shinko\", \"pipeline\": {\"brief_gate\": \"G-B4-BRIEF\", \"packets\": [\"discover/b4\", \"understand/b4\"], \"synthesize_increment\": \"synthesize/b4\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"b4-propose\\\", \\\"tool\\\": \\\"junro\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:13:27Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"check-join\", \"increment\": \"build/b7\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-B7-BRIEF\", \"packets\": [\"discover/b7\", \"understand/b7\"], \"synthesize_increment\": \"synthesize/b7\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"b7-referee\\\", \\\"tool\\\": \\\"patch\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"b7-assess-read\\\", \\\"member\\\": \\\"hyoka\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:13:27Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"check-registry-schema\", \"increment\": \"ratify-verbs\", \"owner\": \"shinko\", \"stage\": \"ratify\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"ratify-first-entries\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:13:27Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"check-toggle\", \"increment\": \"build/b5\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-B5-BRIEF\", \"packets\": [\"discover/b5\", \"understand/b5\"], \"synthesize_increment\": \"synthesize/b5\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"b5-toggle\\\", \\\"tool\\\": \\\"patch\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:13:27Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"rule-band-sizes\", \"increment\": \"fire-arms\", \"owner\": \"moho\", \"stage\": \"fire\", \"steps\": \"[{\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"re-earn-probes\\\", \\\"tool\\\": \\\"harness\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"fire-battery-1\\\", \\\"tool\\\": \\\"harness\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"fire-battery-2\\\", \\\"tool\\\": \\\"harness\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:13:33Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"assess-sc\", \"increment\": \"verdict-read\", \"owner\": \"togo\", \"stage\": \"verdict\", \"steps\": \"[{\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"compute-signals\\\", \\\"tool\\\": \\\"harness\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"compute-improves\\\", \\\"tool\\\": \\\"harness\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"compute-sc\\\", \\\"member\\\": \\\"shindan\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"return-to-registry\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T01:13:33Z",
+        "op": "add-increment"
       }
     ],
     "stop_conditions": [
@@ -161,6 +1065,11 @@
         },
         {
           "text": "The lane posture ruled (2026-12-20, on the mechanism analysis's fork): the spec carries BOTH lane options — the raw-GBNF lane and the JSON-shaped redesign inside the proven lane — and the pre-flight probes (P1-P3) settle it with evidence at build time. No lane is assumed; the no-speculation law applies to our own design as much as to the corpus's claims.",
+          "ruled_at": "2026-12-21",
+          "actor": "shinko"
+        },
+        {
+          "text": "The composition posture ruled (2026-12-20, on the synthesis brief): keikaku composes now; the eight §7 decision points ride as route checkpoints — each fires as its probe or battery evidence lands (P8/P11's data before the band-size ruling; P3's data before any lane×thinking posture; the pair's verdict before the plan lane's drop-or-govern) — never speculated ahead of evidence.",
           "ruled_at": "2026-12-21",
           "actor": "shinko"
         }
