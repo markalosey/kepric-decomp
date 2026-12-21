@@ -41,6 +41,12 @@ Provenance:
     envelope ruling (Q-grammar-ablation's 10th) with the valency
     ruling (the 7th); the byte-exact layout the build's draft, pinned
     by the hash and judged at the validate-render gate.
+    jikko (execute), packet build/b5-b7, effort qwen-grammar-eval,
+    2026-12-21 — the B5 plan parameter (amendment 66's naming, the
+    fire-design ruling): the plan block a framing constant of the
+    same grammar (plan ::= "\n<plan>\n" payload "\n</plan>", exactly
+    one, before the dispatches), the grammar_hash pinning each
+    (arm, plan) pair; ARM_SETS unchanged (the plan is not a verb).
 """
 
 import hashlib
@@ -164,13 +170,19 @@ def _op_rule(entry: Entry) -> str:
     return f"{_rule_id(entry.verb)} ::= " + " ".join(parts)
 
 
-def _grammar_of(entries: tuple[Entry, ...]) -> str:
+def _grammar_of(entries: tuple[Entry, ...], plan: bool) -> str:
     """Purpose:
         The arm's grammar composed — root ::= dispatch+ (minimum
         one, unbounded), the wrapper rule, the verb-op alternation
         (the arm's entries in the arm-set order), each entry's op
         rule, and the two content classes (safe-line, payload) —
         ONE static GBNF string.
+        The plan parameter toggles the plan block: at plan=True
+        root ::= plan dispatch+ and the plan rule composed (the
+        plan block FIRST, exactly one, before the dispatches —
+        plan-then-work the semantic claim, never optional); at
+        plan=False the standing form — the grammar_hash pinning
+        each (arm, plan) pair.
     Refuses when:
         Nothing here — the composition is pure; the structural
         check judges the composed bytes at the render.
@@ -185,13 +197,22 @@ def _grammar_of(entries: tuple[Entry, ...]) -> str:
         (renderer-design.md's wrapper and cardinality sections);
         the byte-exact layout the build's draft, pinned by the
         hash.
+        The plan parameter per the fire-design ruling (packet
+        build/b5-b7, 2026-12-21 — the plan rule rides the
+        plan=True form alone; the standing bytes unchanged).
     """
     lines = [
-        "root ::= dispatch+",
-        'dispatch ::= "\\n<dispatch>\\n" verb-op "\\n</dispatch>"',
-        "verb-op ::= "
-        + " | ".join(_rule_id(entry.verb) for entry in entries),
+        "root ::= plan dispatch+" if plan else "root ::= dispatch+",
     ]
+    if plan:
+        lines.append('plan ::= "\\n<plan>\\n" payload "\\n</plan>"')
+    lines.extend(
+        [
+            'dispatch ::= "\\n<dispatch>\\n" verb-op "\\n</dispatch>"',
+            "verb-op ::= "
+            + " | ".join(_rule_id(entry.verb) for entry in entries),
+        ]
+    )
     lines.extend(_op_rule(entry) for entry in entries)
     lines.append("safe-line ::= [^<\\n]+")
     lines.append('payload ::= ([^<] | "<" [^/])*')
@@ -298,7 +319,7 @@ def _checked_structure(grammar: str) -> None:
         )
 
 
-def renders(arm: str, path: pathlib.Path | None = None) -> str:
+def renders(arm: str, path: pathlib.Path | None = None, plan: bool = False) -> str:
     """Purpose:
         The public render — the arm's verb set selecting the
         registry's ratified entries (validates' served rows, never
@@ -307,6 +328,11 @@ def renders(arm: str, path: pathlib.Path | None = None) -> str:
         composed and the structural self-check fired — ONE
         static GBNF string returned, deterministic given the
         registry bytes.
+        The plan parameter toggles the plan block (B5): at
+        plan=True the grammar composes the plan rule and
+        root ::= plan dispatch+ (the plan block FIRST, exactly
+        one, before the dispatches); at plan=False the standing
+        form — the grammar_hash pinning each (arm, plan) pair.
     Refuses when:
         The arm outside ARM_SETS (the three ruled arms named); an
         arm verb missing its ratification (naming the
@@ -326,6 +352,10 @@ def renders(arm: str, path: pathlib.Path | None = None) -> str:
         qwen-grammar-eval, 2026-12-21 — the B2 public surface per
         amendment 61 (renders(arm); the registry served through
         validates, sha256[:12] the grammar_hash carried).
+        jikko (execute), packet build/b5-b7, effort
+        qwen-grammar-eval, 2026-12-21 — the plan parameter (the
+        fire-design ruling's B5 toggle; the one composition site,
+        never a second function).
     """
     if arm not in ARM_SETS:
         raise _refusal(
@@ -348,7 +378,7 @@ def renders(arm: str, path: pathlib.Path | None = None) -> str:
             "the build never self-ratifies)",
         )
     entries = tuple(by_verb[verb] for verb in ARM_SETS[arm])
-    grammar = _grammar_of(entries)
+    grammar = _grammar_of(entries, plan)
     _checked_structure(grammar)
     return grammar
 
@@ -359,6 +389,8 @@ def main() -> int:
         structural check fired per render, each arm's grammar_hash
         and verb count printed; a malformed render refuses loudly
         (the three-line form printed, exit 1), the read exit 0.
+        The plan-pair hashes printed (both forms per arm — the
+        (arm, plan) pairs pinned at the read).
     Refuses when:
         Nothing here refuses — the render's refusals are caught
         and printed (the exit code the refusal's price), never a
@@ -378,11 +410,13 @@ def main() -> int:
     """
     try:
         for arm in ARMS:
-            grammar = renders(arm)
-            print(
-                f"arm {arm}: {grammar_hash(grammar)} "
-                f"({len(ARM_SETS[arm])} verbs)"
-            )
+            for plan in (False, True):
+                grammar = renders(arm, plan=plan)
+                suffix = "" if not plan else " plan=True"
+                print(
+                    f"arm {arm}{suffix}: {grammar_hash(grammar)} "
+                    f"({len(ARM_SETS[arm])} verbs)"
+                )
     except (OSError, ValueError) as refused:
         print(refused)
         return 1

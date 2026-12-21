@@ -7,6 +7,12 @@ Purpose:
     per-request pin (response_format, the strategy grammar's json_schema)
     toggled by the ask's lane; the thinking mode carried by the
     request's chat_template_kwargs (the probe's both-forms lane);
+    the raw-GBNF grammar carried as the top-level "grammar" field
+    (the P2a/P2c-proven form, the arms' chat-raw lane) — pinned XOR
+    grammar refused loudly at ONE enforcement site (the operator
+    card's law: never mix response_format and the grammar field in
+    one request); grammar=None the default: the standing path
+    byte-identical;
     temperature 0 and seed 0 pinned on every request (the determinism
     law — the batteries comparable). The serve's
     death is a MEASURED empty, never a crash: the transport classes
@@ -36,6 +42,11 @@ Provenance:
     (Q-harness-ruling's shape, the brief's unit (b) carried).
     The thinking lane added 2026-12-18 (the probe's rider — the
     enable_thinking parameter, the both-forms law carried).
+    jikko (execute), packet build/b5-b7, effort qwen-grammar-eval,
+    2026-12-21 — the grammar parameter (the fire-design ruling's
+    client extension; the 581-receipt path byte-identical at
+    grammar=None — the operator card's don't-mix law enforced at
+    one site).
 """
 
 import json
@@ -91,11 +102,16 @@ def serve_ask(
     messages: tuple[tuple[str, str], ...],
     pinned: bool,
     enable_thinking: bool = True,
+    grammar: str | None = None,
 ) -> Measured:
     """Serve one ask at the ruled serve — the pin toggling the
     response_format, the thinking mode toggled by the caller (the
     probe's both-forms lane), the death classes measured, never
-    raised."""
+    raised. The grammar parameter carries the raw-GBNF form as
+    the top-level "grammar" field (the arms' chat-raw lane);
+    pinned XOR grammar refused loudly (the operator card's law,
+    one enforcement site — never mix response_format and the
+    grammar field in one request)."""
     missing = [
         name
         for name in ("LLAMACPP_BASE_URL", "LLAMACPP_API_KEY")
@@ -110,6 +126,16 @@ def serve_ask(
             "Next-action: export the two vars at the firing shell, then "
             "re-run — the serve is never hardcoded"
         )
+    if pinned and grammar is not None:
+        raise ValueError(
+            "REFUSED — Expected: pinned XOR grammar, never both "
+            "(the operator card's law: never mix response_format "
+            "and the grammar field in one request)\n"
+            "Found: pinned=True with a grammar given\n"
+            "Next-action: send the json_schema pin alone "
+            "(pinned=True, grammar=None) or the raw-GBNF grammar "
+            "alone (pinned=False, grammar=<the rendered grammar>)"
+        )
     body: dict[str, object] = {
         "messages": [
             {"role": role, "content": content}
@@ -120,6 +146,8 @@ def serve_ask(
     }
     if pinned:
         body["response_format"] = STRATEGY_JSON_SCHEMA
+    if grammar is not None:
+        body["grammar"] = grammar
     body["chat_template_kwargs"] = {"enable_thinking": enable_thinking}
     url = (
         os.environ["LLAMACPP_BASE_URL"].rstrip("/")

@@ -175,9 +175,10 @@ def test_main_prints_the_read_and_prices_the_refusal(
 ) -> None:
     assert main() == 0
     expected = "".join(
-        f"arm {arm}: {grammar_hash(renders(arm))} "
+        f"arm {arm}{suffix}: {grammar_hash(renders(arm, plan=plan))} "
         f"({len(ARM_SETS[arm])} verbs)\n"
         for arm in ARMS
+        for plan, suffix in ((False, ""), (True, " plan=True"))
     )
     assert capsys.readouterr().out == expected
     monkeypatch.setattr(
@@ -191,3 +192,20 @@ def test_main_prints_the_read_and_prices_the_refusal(
         "REFUSED — Expected: the registry data file at "
     )
     assert "Found: absent" in refusal
+
+
+# --- the plan toggle: the plan rule composed, the pair's hashes ---
+
+
+def test_plan_true_render_composes_the_plan_rule() -> None:
+    standing = renders("C")
+    planned = renders("C", plan=True)
+    assert 'plan ::= "\\n<plan>\\n" payload "\\n</plan>"' in planned
+    assert "root ::= plan dispatch+" in planned
+    assert "plan ::=" not in standing
+    assert "root ::= dispatch+" in standing
+    assert grammar_hash(planned) != grammar_hash(standing)
+    for arm in ARMS:
+        for plan in (False, True):
+            grammar = renders(arm, plan=plan)
+            assert grammar == renders(arm, plan=plan)

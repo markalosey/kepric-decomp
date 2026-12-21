@@ -43,6 +43,14 @@ Provenance:
     2026-12-21 — the B3 build per amendment 61's naming; the
     parse derives its expectations from the registry data (the
     grammar/parse agreement, the dispatch's ruled law).
+    jikko (execute), packet build/b5-b7, effort qwen-grammar-eval,
+    2026-12-21 — the B5 plan parameter mirrored (the agreement
+    law at the signature grain): at plan=True the stream must
+    open with the ruled block (missing or </-breached → the
+    three-line refusal), the text validated, then CONSUMED AS
+    FRAMING (the product stays the dispatch list, arm-invariant);
+    at plan=False a plan block refuses loudly (the grammar
+    guaranteed none).
 """
 
 import pathlib
@@ -447,6 +455,7 @@ def parses(
     arm: str,
     content: str,
     path: pathlib.Path | None = None,
+    plan: bool = False,
 ) -> tuple[Dispatch, ...]:
     """Purpose:
         The public parse — the served content string read
@@ -459,6 +468,14 @@ def parses(
         safe-line discipline) — the dispatch list returned
         (each: the verb, the satellites' texts in order) or
         the loud refusal.
+        The plan parameter mirrored (B5): at plan=True the
+        stream must open with the ruled plan block — the
+        block's text validated under the </-prefix exclusion,
+        then CONSUMED AS FRAMING (the product stays the
+        dispatch list, arm-invariant — the referee's join
+        identical across cells); at plan=False a plan block
+        in the stream refuses loudly (the grammar guaranteed
+        none).
     Refuses when:
         The content empty; the stream that never opens; the
         trailing residue (between dispatches or after the
@@ -469,6 +486,10 @@ def parses(
         verb unratted (the valency read's own refusals) —
         every refusal the three-line Expected/Found/
         Next-action form, never a silent null.
+        At plan=True: the stream never opening with the ruled
+        plan block; a </ inside the plan payload; the stream
+        carrying no dispatch after the plan block. At
+        plan=False: a plan block in the stream.
     Re-run:
         Deterministic given the registry's bytes and the
         content given — the same inputs parse to the same
@@ -482,8 +503,58 @@ def parses(
         qwen-grammar-eval, 2026-12-21 — the B3 public
         surface per amendment 61 (parses(arm, content); the
         loud parse, the route's own named concept).
+        jikko (execute), packet build/b5-b7, effort
+        qwen-grammar-eval, 2026-12-21 — the plan parameter
+        mirrored (the fire-design ruling's B5 parse side: NOT
+        extraction — no ruled signal reads a parsed plan
+        field; NOT a silent skip — loud on breach).
     """
     valency = _valency_of(arm, path)
+    if plan:
+        if not content.startswith("\n<plan>\n"):
+            raise refuses(
+                "the plan-arm's stream opening with the ruled "
+                "plan block (exactly one, before the dispatches)",
+                repr(content[:40]) if content else "an empty stream",
+                "the plan grammar pins the block first — its "
+                "absence is the pin's failure: receipt it once, "
+                "never a blind retry, never a silent null",
+            )
+        plan_text, cursor = _closed(
+            content, len("\n<plan>\n"), "\n</plan>", "plan block"
+        )
+        if "</" in plan_text:
+            raise refuses(
+                "the plan payload <plan> under the </-prefix "
+                "exclusion (the payload alphabet)",
+                f"the excluded sequence </ inside the plan "
+                f"payload ({plan_text!r})",
+                "the grammar's mask excludes </ inside payloads "
+                "— if this fired, the pin silently failed; "
+                "receipt the third class once, never a blind "
+                "retry, never a silent null",
+            )
+        content = content[cursor:]
+        if not content:
+            raise refuses(
+                "the plan-arm's stream carrying at least one "
+                "dispatch after the plan block (dispatch+ — "
+                "the minimum one, unbounded)",
+                "the stream consumed whole by the plan block",
+                "the grammar pins the minimum one — the "
+                "honest-zero case surfaces as a countable "
+                "disagreement datum, receipt it, never a "
+                "silent null",
+            )
+    elif content.startswith("\n<plan>"):
+        raise refuses(
+            "a stream with no plan block (root ::= dispatch+ — "
+            "the standing form's grammar guarantees none)",
+            "the stream opens with a plan block",
+            "the arm was rendered at plan=False — a plan block "
+            "is the pin's failure: receipt it once, never a "
+            "blind retry, never a silent null",
+        )
     if not content:
         raise refuses(
             "the served stream carrying at least one "

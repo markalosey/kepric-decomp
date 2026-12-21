@@ -342,3 +342,50 @@ def test_main_prices_the_refusal(
     assert usage.startswith(
         "REFUSED — Expected: the offline lane as "
     )
+
+
+# --- the plan toggle: the block consumed as framing, the refusals ---
+
+
+def test_plan_true_parse_consumes_the_block() -> None:
+    stream = _block(
+        "GET",
+        [("target", "t"), ("source_slice", "s")],
+    )
+    planned = "\n<plan>\nfirst read the slice\n</plan>" + stream
+    assert parses("B", planned, plan=True) == parses("B", stream)
+
+
+def test_plan_true_missing_block_refuses() -> None:
+    stream = _block("GET", [("target", "t"), ("source_slice", "s")])
+    with pytest.raises(ValueError) as refused:
+        parses("B", stream, plan=True)
+    lines = _refused_lines(refused)
+    assert lines[0] == (
+        "REFUSED — Expected: the plan-arm's stream opening with "
+        "the ruled plan block (exactly one, before the dispatches)"
+    )
+    assert lines[1].startswith("Found: '")
+
+
+def test_plan_true_breach_refuses() -> None:
+    stream = _block("GET", [("target", "t"), ("source_slice", "s")])
+    with pytest.raises(ValueError) as refused:
+        parses("B", "\n<plan>\nsee the </b> tag\n</plan>" + stream, plan=True)
+    lines = _refused_lines(refused)
+    assert lines[0] == (
+        "REFUSED — Expected: the plan payload <plan> under the "
+        "</-prefix exclusion (the payload alphabet)"
+    )
+
+
+def test_plan_false_plan_block_refuses() -> None:
+    stream = _block("GET", [("target", "t"), ("source_slice", "s")])
+    with pytest.raises(ValueError) as refused:
+        parses("B", "\n<plan>\nthe plan\n</plan>" + stream)
+    lines = _refused_lines(refused)
+    assert lines[0] == (
+        "REFUSED — Expected: a stream with no plan block "
+        "(root ::= dispatch+ — the standing form's grammar "
+        "guarantees none)"
+    )
