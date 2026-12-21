@@ -6,7 +6,7 @@
     "type": "research_route",
     "methodology": "MPIR",
     "instance": 1,
-    "status": "composed",
+    "status": "executing",
     "worktree": "main (the kepric-decomp repo)",
     "inputs": [
       "The untrusted input (the collaborator, 2026-12-20): \"We've done some research with google gemini. Conversation really. We do not trust incoming information. They don't know us, we don't know them. They don't know how we do things here.\" — the corpus: docs-in/google-research.md, gitignored 2026-12-20 (read-only reference, cited by absolute path, never copied — the no-poisoning law): the Verb-Predicate GBNF spec (valency-locked dispatch schemas, the five-verb satellite grammar), the Jinja2 dynamic grammar compiler (the verb_ontology as data), the 4-arm ablation matrix (JSON free-form / high-polysemy / low-polysemy / rare verbs), the success-criteria table (the <1,000-token ceiling, >95% atomicity, <15% TPS delta, tokenizer alignment).",
@@ -92,6 +92,30 @@
         "actor": "shinko",
         "timestamp": "2026-12-20T23:31:05Z",
         "op": "add-ruling"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-untrusted-intake\", \"ruling\": \"The collaborator determined (2026-12-20): the Gemini side ran none of their experiments — they talked about them; the spec is a proposal, not results. Every empirical claim in the file (atomicity compliance, polysemy effects, TPS overhead, tokenizer alignment, worker pass rates) is an unmeasured hypothesis — our own ablation adjudicates them; the file's say-so is never evidence.\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T23:53:18Z",
+        "op": "add-ruling"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-grammar-ablation\", \"ruling\": \"The stack facts ruled (2026-12-20): our qwen4 is served via llama.cpp with a 136k context window; thinking AND grammar both run on it (validated by the collaborator's own installation, re-validatable live as necessary). The ablation starts LARGER — the battery's inputs begin at the large end of the 136k window, the regime the spec claims to serve; toy inputs are not the test.\"}",
+        "ruled_at": "2026-12-20",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-20T23:53:18Z",
+        "op": "add-ruling"
+      },
+      {
+        "what": "set-route-status {\"from\": \"composed\", \"status\": \"executing\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T00:05:04Z",
+        "op": "set-route-status"
       }
     ],
     "stop_conditions": [
@@ -107,7 +131,14 @@
     {
       "id": "Q-grammar-ablation",
       "question": "Does grammar-constrained decomposition (verb-predicate valency via GBNF against qwen4 served at llama.cpp) measurably improve dispatch atomicity and size discipline over free-form — on our labeled battery, graded by OUR gate's counting and the ledger's cost signals (never token/step economy), under the re-designed ablation (Gemini's 4-arm matrix the starting point, our metrics substituted)?",
-      "status": "open"
+      "status": "open",
+      "rulings": [
+        {
+          "text": "The stack facts ruled (2026-12-20): our qwen4 is served via llama.cpp with a 136k context window; thinking AND grammar both run on it (validated by the collaborator's own installation, re-validatable live as necessary). The ablation starts LARGER — the battery's inputs begin at the large end of the 136k window, the regime the spec claims to serve; toy inputs are not the test.",
+          "ruled_at": "2026-12-20",
+          "actor": "shinko"
+        }
+      ]
     },
     {
       "id": "Q-untrusted-intake",
@@ -116,6 +147,11 @@
       "rulings": [
         {
           "text": "The collaborator's standing posture (2026-12-20): incoming Gemini information is not trusted wholesale — they don't know us, we don't know them, they don't know how we do things here; every claim earns verification against our own measurements before it touches a ruling. The input rides docs-in/ (gitignored 2026-12-20, read-only reference, cited by absolute path, never copied — the no-poisoning law).",
+          "ruled_at": "2026-12-20",
+          "actor": "shinko"
+        },
+        {
+          "text": "The collaborator determined (2026-12-20): the Gemini side ran none of their experiments — they talked about them; the spec is a proposal, not results. Every empirical claim in the file (atomicity compliance, polysemy effects, TPS overhead, tokenizer alignment, worker pass rates) is an unmeasured hypothesis — our own ablation adjudicates them; the file's say-so is never evidence.",
           "ruled_at": "2026-12-20",
           "actor": "shinko"
         }
