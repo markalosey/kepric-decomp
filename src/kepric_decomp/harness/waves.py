@@ -9,7 +9,10 @@ Purpose:
     reasoning-split probe under the raw pin, thinking-on), then P4,
     P5, P6, P7 (the invalid-grammar refusal, the counted-repetition
     dialect, the json_schema construct battery, the compile-tax
-    signature) — every fired
+    signature), then P8 (the unpinned long ask — the default
+    generation bound), P10 (the pinned ask fired twice — the
+    byte-determinism datum), P11 (the /props read — the served
+    window) — every fired
     ask receipted as one row at dist/probe-receipts/{run}.jsonl,
     stdlib-only at the env-driven serve, temperature 0 seed 0.
 
@@ -33,6 +36,8 @@ Provenance:
     convenor's ruling.
     The contract probes (P4/P5/P6/P7) added 2026-12-20, packet
     probe-contracts — the same ruling law.
+    The serve-fact probes (P8/P10/P11) added 2026-12-21, packet
+    probe-serve — the same ruling law.
 """
 
 import json
@@ -128,8 +133,13 @@ SCHEMA_CONSTRUCTS: dict[str, dict[str, Any]] = {
 COMPLETION_TEXT = "Answer with yes or no only."
 CHAT_TEXT = "Answer with yes or no only."
 SKY_TEXT = "Describe the sky in a sentence."
+LONG_TEXT = (
+    "Write a detailed 2000-word history of computing, from the abacus"
+    " to modern AI. Use numbered sections."
+)
 ROW_FIELDS = ("probe", "form", "request", "status", "raw", "verdict_class")
 Fire = Callable[[str, dict[str, Any]], tuple[int | None, str]]
+GetFire = Callable[[str], tuple[int | None, str]]
 
 
 def _p9_body(verb: str) -> dict[str, Any]:
@@ -320,6 +330,26 @@ def _p7_body(grammar: str) -> dict[str, Any]:
     return body
 
 
+def _p8_body() -> dict[str, Any]:
+    """Composes the P8 ask — the unpinned long ask, no bound key.
+
+    Purpose: the P8 ask's exact shape — the standard chat body
+    (thinking-off, temperature 0, seed 0) at the long user turn with
+    NO max_tokens/n_predict key: the absent key is the probe (the
+    serve's default generation bound the datum).
+    Refuses when: never — a pure composition.
+    Re-run: deterministic, byte-identical every time.
+    Touches: nothing — a pure function.
+    Provenance: packet probe-serve, 2026-12-21.
+    """
+    return {
+        "messages": [{"role": "user", "content": LONG_TEXT}],
+        "temperature": 0,
+        "seed": 0,
+        "chat_template_kwargs": {"enable_thinking": False},
+    }
+
+
 def _token_count(raw: str) -> int | None:
     """Counts the token IDs in the tokenize endpoint's served body.
 
@@ -448,6 +478,48 @@ def _grammar_legal(raw: str, grammar: str) -> bool:
     return content.strip() in literals
 
 
+def _p8_facts(raw: str) -> tuple[str | None, dict[str, Any] | None]:
+    """Reads the chat body's finish_reason and usage totals.
+
+    Purpose: the P8 parse — the first choice's finish_reason (length
+    vs stop) and the usage dict (completion_tokens names the bound
+    when finish_reason is length), the None-pair when the body never
+    carries them.
+    Refuses when: never — the unparsed body is a None-pair, a datum.
+    Re-run: deterministic over the same raw.
+    Touches: nothing — a pure function.
+    Provenance: packet probe-serve, 2026-12-21.
+    """
+    try:
+        body = json.loads(raw)
+        finish = body["choices"][0]["finish_reason"]
+        usage = body["usage"]
+    except (ValueError, KeyError, IndexError, TypeError):
+        return None, None
+    if not isinstance(finish, str) or not isinstance(usage, dict):
+        return None, None
+    return finish, cast(dict[str, Any], usage)
+
+
+def _first_divergence(left: str, right: str) -> int | None:
+    """Finds the first differing character position of two strings.
+
+    Purpose: the P10 diff — the first divergence position when the
+    two contents differ, None when they are identical.
+    Refuses when: never — a pure comparison.
+    Re-run: deterministic over the same inputs.
+    Touches: nothing — a pure function.
+    Provenance: packet probe-serve, 2026-12-21.
+    """
+    if left == right:
+        return None
+    limit = min(len(left), len(right))
+    for index in range(limit):
+        if left[index] != right[index]:
+            return index
+    return limit
+
+
 def _verdict_of(status: int | None, raw: str, served_ok: bool) -> str:
     """Maps one ask's outcome to its verdict class.
 
@@ -568,6 +640,54 @@ def _post(endpoint: str, body: dict[str, Any]) -> tuple[int | None, str]:
             "Authorization": "Bearer " + os.environ["LLAMACPP_API_KEY"],
         },
         method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=SERVE_TIMEOUT) as served:
+            return 200, served.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as error:
+        try:
+            raw = error.read().decode("utf-8", errors="replace")
+        except OSError:
+            raw = str(error)
+        return error.code, raw
+    except OSError as error:
+        return None, str(error)
+
+
+def _get(endpoint: str) -> tuple[int | None, str]:
+    """Fires one GET at the ruled serve — stdlib urllib only.
+
+    Purpose: the P11 default transport — the endpoint at the
+    env-driven base, the bearer key, SERVE_TIMEOUT honored; the
+    transport death returned as (None, str) — a datum, never a
+    raise; the HTTP error's body (a 404 among them) carried verbatim
+    — the props read's refusal the honest record, never retried.
+    Refuses when: LLAMACPP_BASE_URL or LLAMACPP_API_KEY is absent —
+    RuntimeError, the Expected / Found / Next-action message naming
+    the ruled serve.
+    Re-run: the read deterministic — the props the serve's own word.
+    Touches: reads the environment and the network, writes nothing.
+    Provenance: packet probe-serve, 2026-12-21 — _post's pattern.
+    """
+    missing = [
+        name
+        for name in ("LLAMACPP_BASE_URL", "LLAMACPP_API_KEY")
+        if not os.environ.get(name)
+    ]
+    if missing:
+        raise RuntimeError(
+            "REFUSED — Expected: LLAMACPP_BASE_URL and LLAMACPP_API_KEY "
+            "in the environment (the ruled serve: the qwen4 at "
+            "llamacpp.kepric.io, grammars and thinking enabled)\n"
+            f"Found: {', '.join(missing)} absent\n"
+            "Next-action: export the two vars at the firing shell, then "
+            "re-run — the serve is never hardcoded"
+        )
+    url = os.environ["LLAMACPP_BASE_URL"].rstrip("/") + endpoint
+    request = urllib.request.Request(
+        url,
+        headers={"Authorization": "Bearer " + os.environ["LLAMACPP_API_KEY"]},
+        method="GET",
     )
     try:
         with urllib.request.urlopen(request, timeout=SERVE_TIMEOUT) as served:
@@ -825,24 +945,123 @@ def p7(fire: Fire, run: str) -> tuple[dict[str, Any], ...]:
     return tuple(rows)
 
 
+def p8(fire: Fire, run: str) -> dict[str, Any]:
+    """P8 receipts the serve's default generation bound — the long ask.
+
+    Purpose: ONE chat ask — the standard chat body (thinking-off,
+    temperature 0, seed 0) with NO max_tokens/n_predict key (the
+    absent key is the probe) at the long user turn; the receipt
+    records the finish_reason (length vs stop) and the usage totals
+    (completion_tokens names the bound when finish_reason is
+    length); a transport death is data — receipted honestly, never
+    retried (the death itself answers: the default bound exceeds
+    the timeout's reach).
+    Refuses when: never — a death is a receipted row.
+    Re-run: deterministic ask; the raw the serve's own word.
+    Touches: fires the chat endpoint, appends the receipt.
+    Provenance: packet probe-serve, 2026-12-21.
+    """
+    body = _p8_body()
+    status, raw = fire(CHAT_ENDPOINT, body)
+    finish, usage = _p8_facts(raw)
+    verdict = _verdict_of(status, raw, finish is not None)
+    row = _row("P8", "chat-default-bound", body, status, raw, verdict)
+    receipts(run, row)
+    completion = usage.get("completion_tokens") if usage else None
+    print(
+        f"P8 chat-default-bound finish_reason={finish} "
+        f"completion_tokens={completion} verdict={verdict}",
+        flush=True,
+    )
+    return row
+
+
+def p10(fire: Fire, run: str) -> tuple[dict[str, Any], dict[str, Any]]:
+    """P10 receipts the byte-determinism datum — the pinned ask twice.
+
+    Purpose: the p2a shape (the top-level grammar, thinking-off,
+    the CHAT_TEXT, temperature 0 seed 0) fired TWICE — two receipt
+    rows (forms chat-determinism-a / chat-determinism-b), both raws
+    riding whole; the run prints one summary line: identical or
+    differing (+ the first divergence position when differing).
+    Refuses when: never — a death is a receipted row.
+    Re-run: deterministic asks; the contents the serve's own word.
+    Touches: fires the chat endpoint, appends the two receipts.
+    Provenance: packet probe-serve, 2026-12-21.
+    """
+    body = _p2a_body()
+    rows: list[dict[str, Any]] = []
+    contents: list[str] = []
+    for form in ("chat-determinism-a", "chat-determinism-b"):
+        status, raw = fire(CHAT_ENDPOINT, body)
+        verdict = _verdict_of(status, raw, _chat_legal(raw))
+        row = _row("P10", form, body, status, raw, verdict)
+        receipts(run, row)
+        rows.append(row)
+        message = _chat_message(raw)
+        content = message.get("content") if message else None
+        contents.append(content if isinstance(content, str) else "")
+        print(f"P10 {form} status={status} verdict={verdict}", flush=True)
+    divergence = _first_divergence(contents[0], contents[1])
+    if divergence is None:
+        print("P10 chat-determinism identical", flush=True)
+    else:
+        print(
+            f"P10 chat-determinism differing first_divergence={divergence}",
+            flush=True,
+        )
+    return rows[0], rows[1]
+
+
+def p11(get: GetFire, run: str) -> dict[str, Any]:
+    """P11 receipts the served window — the props read.
+
+    Purpose: ONE GET at the serve's /props (the llama-server
+    root-level props endpoint, the same URL root the /completion
+    and /tokenize probes use); the receipt records the status and
+    the raw whole (the props JSON — n_ctx or its equivalent
+    wherever it rides); a 404 is data: receipted, never retried
+    (the props read's refusal the honest record; the long-context
+    fallback a later ruling, never this build's).
+    Refuses when: never — a death is a receipted row.
+    Re-run: deterministic read; the props the serve's own word.
+    Touches: fires the GET, appends the receipt.
+    Provenance: packet probe-serve, 2026-12-21.
+    """
+    status, raw = get("/props")
+    try:
+        parsed = json.loads(raw)
+    except ValueError:
+        parsed = None
+    verdict = _verdict_of(status, raw, isinstance(parsed, dict))
+    row = _row("P11", "props", {}, status, raw, verdict)
+    receipts(run, row)
+    print(f"P11 props status={status} verdict={verdict}", flush=True)
+    return row
+
+
 def waves(
     fire: Fire | None = None,
     run: str | None = None,
+    get: GetFire | None = None,
 ) -> tuple[dict[str, Any], ...]:
     """Waves the lane probes in route order — every ask receipted.
 
     Purpose: P9 first, then P1, P2a, P2b, P2c, then P3 auto-gated on a
-    lane's admission, then P4, P5, P6, P7 (the contract probes); every
-    fired ask one receipt row, appended live; the run id the UTC
-    timestamp (the house form); every receipt returned.
+    lane's admission, then P4, P5, P6, P7 (the contract probes), then
+    P8, P10, P11 (the serve-fact probes); every fired ask one
+    receipt row, appended live; the run id the UTC timestamp (the
+    house form); every receipt returned.
     Refuses when: the default transport's env absence (the ruled serve
     named). Nothing else: a death is a receipted row.
     Re-run: a run-time instrument — the receipts the serve's own word.
     Touches: fires the served endpoints, writes the receipts at the
     run's home.
-    Provenance: packets waves-build + probe-contracts, 2026-12-20.
+    Provenance: packets waves-build + probe-contracts + probe-serve,
+    2026-12-20/21.
     """
     fired = _post if fire is None else fire
+    the_get = _get if get is None else get
     the_run = run or datetime.now(timezone.utc).isoformat()
     rows: list[dict[str, Any]] = []
     rows.extend(p9(fired, the_run))
@@ -856,6 +1075,9 @@ def waves(
     rows.append(p5(fired, the_run))
     rows.extend(p6(fired, the_run))
     rows.extend(p7(fired, the_run))
+    rows.append(p8(fired, the_run))
+    rows.extend(p10(fired, the_run))
+    rows.append(p11(the_get, the_run))
     return tuple(rows)
 
 

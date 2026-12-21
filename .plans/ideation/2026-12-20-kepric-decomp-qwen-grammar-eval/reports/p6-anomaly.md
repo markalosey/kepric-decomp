@@ -1,0 +1,26 @@
+<!-- regen: uv run python scripts/generation/kumi_views.py -->
+# Packet Report — p6-anomaly
+
+**Route:** qwen-grammar-eval (executing) | **Events:** 3 | **Reports:** 2
+
+## The packet's chain (ledger order)
+
+| # | Op | Actor | Timestamp |
+|---|---|---|---|
+| 1 | dispatch | shinko | 2026-12-21T06:27:54Z |
+| 2 | report | rikai | 2026-12-21T06:57:06Z |
+| 3 | report | rikai | 2026-12-21T06:57:41Z |
+## Reported by rikai — 2026-12-21T06:57:06Z
+
+The P6 anomaly settled: NO ANOMALY — a quoting artifact. The content of both rows is a JSON object whose value is the sentence (row 22 byte-exact: {"answer":"The sky stretched overhead..."}; row 25 byte-identical) — the earlier read quoted the inner value as the whole content. The serve honored both constructs (row 22's object carries exactly the one declared property; row 25's carries the required key); the battery corroborates enforcement throughout (enum bound "no" against the prompt's pull; oneOf/anyOf bound; the arrays held; pattern a transport death, not a refusal). _json_legal correctly returns True (the code trace: the content parses, isinstance dict — waves.py:408-427); the fixture pinned exactly this shape from the start; the verdict "constrained" stands.
+
+Why the sentences are identical: the two schemas differ only in constructs binding the KEY SET and KEY PRESENCE — neither touches the answer string's value; the prompt identical, the decode greedy — both masks admit the same highest-probability continuation, the free value decodes identically inside the same conformant wrapper (38 tokens, byte-identical). The battery's signature: where the construct leaves the value free, the free value repeats (22=25, 24=29, 26=27); where it binds the value, the output obeys (21 "no").
+
+THE CONSEQUENCES (real, carried forward): B3's design input — the mask guaranteed the FULL SCHEMA (key set / required presence); the current check validated only the ROOT SHAPE (isinstance dict). A serve enforcing only "must be a JSON object" while ignoring additionalProperties/required would ALSO class constrained on these rows — the loud parse's contract ("validate what the mask guaranteed") is wider than the current check's surface by exactly these constructs: the parse must validate the parsed content against the request's schema, not the root shape alone. The named floor: schema-validating the output certifies the OUTPUT'S CONFORMANCE, not the MASK'S REJECTION POWER — P6 fires no deliberately-violating probe, so mask-rejection remains unmeasured by design. The fallback lane's expressible space: no converter limit for these constructs (both converted, 200, conformant); all nine accepted; pattern unmeasured by this run (the transport death — a re-run datum). The correction to wave-read-3's anomaly section rides the record: the dangerous class did NOT fire; the deterministic prose is the greedy-decode signature, itself a content-grain determinism datum.
+## Reported by rikai — 2026-12-21T06:57:41Z
+
+The P6 anomaly settled (the re-filed report — the parallel block's write was lost; the FR-MEM-0057 race's second instance, the query verified the gap): NO ANOMALY — a quoting artifact. The content of both rows is a JSON object whose value is the sentence (row 22 byte-exact: {"answer":"The sky stretched overhead..."}; row 25 byte-identical) — the earlier read quoted the inner value as the whole content. The serve honored both constructs (row 22's object carries exactly the one declared property; row 25's carries the required key); the battery corroborates enforcement throughout (enum bound "no" against the prompt's pull; oneOf/anyOf bound; the arrays held; pattern a transport death, not a refusal). _json_legal correctly returns True (the code trace: the content parses, isinstance dict — waves.py:408-427); the fixture pinned exactly this shape from the start; the verdict "constrained" stands.
+
+Why the sentences are identical: the two schemas differ only in constructs binding the KEY SET and KEY PRESENCE — neither touches the answer string's value; the prompt identical, the decode greedy — both masks admit the same highest-probability continuation, the free value decodes identically inside the same conformant wrapper (38 tokens, byte-identical).
+
+THE CONSEQUENCES (carried forward): B3's design input — the mask guaranteed the FULL SCHEMA; the current check validated only the ROOT SHAPE. A serve enforcing only "must be a JSON object" while ignoring additionalProperties/required would ALSO class constrained on these rows — the loud parse's contract is wider than the current check's surface by exactly these constructs: the parse must validate the parsed content against the request's schema, not the root shape alone. The named floor: schema-validating the output certifies the OUTPUT'S CONFORMANCE, not the MASK'S REJECTION POWER — P6 fires no deliberately-violating probe, so mask-rejection remains unmeasured by design. The fallback lane: no converter limit for these constructs; all nine accepted; pattern unmeasured by this run (the transport death — a re-run datum). The correction to wave-read-3's anomaly section rides the record: the dangerous class did NOT fire; the deterministic prose is the greedy-decode signature, itself a content-grain determinism datum.
