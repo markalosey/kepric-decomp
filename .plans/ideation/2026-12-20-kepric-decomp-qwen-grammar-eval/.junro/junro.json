@@ -1064,6 +1064,14 @@
         "actor": "shinko",
         "timestamp": "2026-12-21T03:26:07Z",
         "op": "add-ruling"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-grammar-ablation\", \"ruling\": \"The window correction (2026-12-21, SUPERSEDING the stack-facts ruling's figure — the dated-records law, append never rewrite): the serve's context window is 131,072 tokens per request — the ai-homelab operator's client instructions (the collaborator's own infrastructure; the card landed verbatim with the cross-walk at evidence/Q-grammar-ablation/serve-operator-instructions.md) — not the 136,000 that rode the quarantined corpus's config text through the 2026-12-20 stack-facts ruling. The 136,000 was the made-up class (the claim ledger's finding: none of their experiments ran; their config.yaml was proposal text). The consequences: the fractions shift (the heaviest battery input 1,572 tokens = 1.20% of the window; headroom at the heaviest row 129,500 tokens); NO design decision flips — the timeout still binds (~17.5k completion tokens inside 300s at the measured ~58-60 t/s; the card's ~60 t/s matches our measured mean 58.20), the L0/L1/L2 ladder unchanged, the start-larger ruling unchanged in kind. P11 still fires at the next battery to receipt the served value — the mutable-serve law: the card is the operator's word, the receipt is the serve's. Also named as operational laws from the card: single-slot serial firing (no fan-out — load-bearing since kepric-clarity shares this serve's one slot); never mix the grammar field and response_format in one request; the schema disciplines (plain schemas, anchored patterns, repeat_penalty 1.0, generous max_tokens) bind the json_schema fallback lane only — the arms ride the raw lane per the fork ruling.\"}",
+        "ruled_at": "2026-12-21",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-21T03:33:23Z",
+        "op": "add-ruling"
       }
     ],
     "stop_conditions": [
@@ -1098,6 +1106,11 @@
         },
         {
           "text": "The fork-lane ruling (the collaborator, 2026-12-21, on the measured lane×thinking matrix — the wave's receipts, runs 2026-12-21T02:47:07 and 2026-12-21T03:14:36): the verb-predicate arms ride the CHAT-RAW LANE — the top-level grammar field on /v1/chat/completions — with THINKING-OFF across every arm fire (A/B/C/D + the plan pair): the constant holds, the matched-row contrast stays clean. The evidence: P2a/P2c (acceptance + enforcement proven at thinking-off — the sky prompt held to \"no\"); P3 (the raw grammar and thinking-on do not compose at this serve — the mask binds the whole sampled stream, the content lane empties, the reasoning itself is mask-bound); the measured matrix landed at evidence/Q-grammar-ablation/wave-read-2.md §5. The plan-lane consequence: at thinking-off, the C+plan vs C pair measures the in-band substitute against NO out-of-band incumbent — the honest form of the corpus's <plan> claim. The fallbacks standing: the native /completion grammar lane (accepted + echo-proven via generation_settings) as the content-only fallback; the json_schema lane (the 581-receipt-proven battery lane) as the thinking-on shape for any JSON-shaped variant. The response_format grammar-type form is refused (the serve's own 400).",
+          "ruled_at": "2026-12-21",
+          "actor": "shinko"
+        },
+        {
+          "text": "The window correction (2026-12-21, SUPERSEDING the stack-facts ruling's figure — the dated-records law, append never rewrite): the serve's context window is 131,072 tokens per request — the ai-homelab operator's client instructions (the collaborator's own infrastructure; the card landed verbatim with the cross-walk at evidence/Q-grammar-ablation/serve-operator-instructions.md) — not the 136,000 that rode the quarantined corpus's config text through the 2026-12-20 stack-facts ruling. The 136,000 was the made-up class (the claim ledger's finding: none of their experiments ran; their config.yaml was proposal text). The consequences: the fractions shift (the heaviest battery input 1,572 tokens = 1.20% of the window; headroom at the heaviest row 129,500 tokens); NO design decision flips — the timeout still binds (~17.5k completion tokens inside 300s at the measured ~58-60 t/s; the card's ~60 t/s matches our measured mean 58.20), the L0/L1/L2 ladder unchanged, the start-larger ruling unchanged in kind. P11 still fires at the next battery to receipt the served value — the mutable-serve law: the card is the operator's word, the receipt is the serve's. Also named as operational laws from the card: single-slot serial firing (no fan-out — load-bearing since kepric-clarity shares this serve's one slot); never mix the grammar field and response_format in one request; the schema disciplines (plain schemas, anchored patterns, repeat_penalty 1.0, generous max_tokens) bind the json_schema fallback lane only — the arms ride the raw lane per the fork ruling.",
           "ruled_at": "2026-12-21",
           "actor": "shinko"
         }
