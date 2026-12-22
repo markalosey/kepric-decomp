@@ -22,14 +22,20 @@ Purpose:
     matched rows (strict primary improvement AND no disjoint
     guard-rail worsening — the Wilson-disjoint form; missing data on
     either cell → None, never a verdict); the contrasts B/A, C/A,
-    D/A, C+plan/C; the skip counter's structural blindness NAMED
+    D/A, C+plan/C — the matched rows read LAST-RUN-WINS: per
+    (family, label, ordinal, arm) key the latest run's terminal
+    receipts the contrast's input (the run field's ISO string
+    compared lexically; within a run the max-attempt terminal the
+    current rule), re-fired cells supersede their earlier runs; the
+    skip counter's structural blindness NAMED
     wherever skips would ride (the arm battery threads no row items —
     never a silent zero); and the plan pair's priced cost
     (usage.completion_tokens per cell — the totals, the means, the
     matched-row delta C+plan-minus-C) carried BESIDE the signals,
-    never inside improves; the entry's re-derive lane reads the
-    canonical receipts and lands the summary standalone at
-    dist/arm-summary.json.
+    never inside improves; the summary's notes name the last-run-wins
+    rule and the per-cell run counts (which runs contributed); the
+    entry's re-derive lane reads the canonical receipts and lands the
+    summary standalone at dist/arm-summary.json.
 
 Refuses when:
     The canonical receipts home is absent at the entry's re-derive
@@ -58,7 +64,9 @@ Provenance:
     the A cell's free-form stream graded whole as its single unit
     (the mechanism analysis's law: whatever the arm's grammar admits
     is just text to measure()) — the build's composition, judged at
-    check-join.
+    check-join. Packet cure-c, 2026-12-22 — the last-run-wins read
+    (the run dimension across fires; the notes carry the rule and
+    the per-cell run counts).
 """
 
 import json
@@ -85,6 +93,10 @@ SKIPS_NOTE = (
     "threads no row items — the receipts carry the cell's dispatches, "
     "never the strategy lane's parsed items, so the skip signal is "
     "ABSENT at this battery (a named absence, never a silent zero)"
+)
+LAST_RUN_WINS_NOTE = (
+    "last-run-wins per (family, label, ordinal, arm) — re-fired cells "
+    "supersede their earlier runs"
 )
 
 def _rate_of(k: int, n: int) -> dict[str, Any]:
@@ -209,36 +221,73 @@ def _class_of(receipt: dict[str, Any]) -> str | None:
     return None
 
 
-def _row_key(receipt: dict[str, Any]) -> tuple[str, str]:
-    """Purpose: the receipt's row key — (label, ordinal), the cured
-    label#ordinal grain inherited, never the label alone (the
-    label-collision dead at the row grain).
+def _row_key(receipt: dict[str, Any]) -> tuple[str, str, str, str]:
+    """Purpose: the receipt's row key — (family, label, ordinal, arm),
+    the receipts' identity five-tuple minus the run (the run the
+    across-fire dimension, never the key itself); the cured
+    label#ordinal grain inherited, never the label alone — the family
+    joined so two families' same (label, ordinal) never collide.
     Refuses when: nothing — a pure read.
     Re-run: deterministic given the receipt.
     Touches: nothing — a pure read.
-    Provenance: packet build/b5-b7, 2026-12-21 — the b7-referee
-    gate's cured key law (the label#ordinal grain inherited).
+    Provenance: packet cure-c, 2026-12-22 — the last-run-wins read's
+    key extension (the receipts' five identity fields; the run the
+    across-fire dimension, kept out of the key).
     """
-    return (str(receipt["label"]), str(receipt["ordinal"]))
+    return (
+        str(receipt["family"]),
+        str(receipt["label"]),
+        str(receipt["ordinal"]),
+        str(receipt["arm"]),
+    )
+
+
+def _join_key(receipt: dict[str, Any]) -> tuple[str, str, str]:
+    """Purpose: the join key of a matched row — the row key minus the
+    arm (family, label, ordinal), the grain two arms share: a cell's
+    row and its control's row are the SAME row, never two (the arm
+    dropped at the join, kept at the grouping).
+    Refuses when: nothing — a pure read.
+    Re-run: deterministic given the receipt.
+    Touches: nothing — a pure read.
+    Provenance: packet cure-c, 2026-12-22 — the key extension's join
+    face (the matched-row join at the arm-free grain).
+    """
+    return (
+        str(receipt["family"]),
+        str(receipt["label"]),
+        str(receipt["ordinal"]),
+    )
 
 
 def _terminal_of(receipts: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Purpose: the row-terminal receipts — the last attempt per
-    row key (the rework chain's final state; the matched-row
-    grain's unit — a retried row read once, at its landing).
+    """Purpose: the row-terminal receipts, LAST-RUN-WINS — within each
+    (row key, run) the max-attempt terminal (the rework chain's final
+    state, the current rule unchanged), then across the runs of each
+    (family, label, ordinal, arm) key the LATEST run's terminal alone
+    (the run field's ISO string compared lexically, the later
+    timestamp wins — re-fired cells supersede their earlier runs; the
+    across-run selection applied after the within-run terminal).
     Refuses when: nothing — a pure grouping.
     Re-run: deterministic given the receipts.
     Touches: nothing — a pure grouping.
-    Provenance: packet build/b5-b7, 2026-12-21 — the matched-row
-    discipline's row grain (the terminal state, never padded).
+    Provenance: jikko (execute), packet cure-c, effort
+    qwen-grammar-eval, 2026-12-22 — the last-run-wins read (the run
+    dimension across fires: the within-run terminal first, the latest
+    run after).
     """
-    by_key: dict[tuple[str, str], dict[str, Any]] = {}
+    within: dict[tuple[tuple[str, str, str, str], str], dict[str, Any]] = {}
     for receipt in receipts:
-        key = _row_key(receipt)
-        held = by_key.get(key)
+        key = (_row_key(receipt), str(receipt["run"]))
+        held = within.get(key)
         if held is None or int(receipt["attempt"]) > int(held["attempt"]):
-            by_key[key] = receipt
-    return list(by_key.values())
+            within[key] = receipt
+    latest: dict[tuple[str, str, str, str], str] = {}
+    for row_key, run in within:
+        held = latest.get(row_key)
+        if held is None or run > held:
+            latest[row_key] = run
+    return [within[(row_key, latest[row_key])] for row_key in latest]
 
 
 def _dispatches_of(receipt: dict[str, Any]) -> list[dict[str, Any]]:
@@ -266,8 +315,8 @@ def _signals_of(receipts: list[dict[str, Any]]) -> dict[str, Any]:
         sums), the three-class taxonomy (each class's rate over the
         asks), rework per ask, and the row-grain agreement (the
         parsed dispatch count vs the row verdict's counted_items at
-        the landed denominator — the rows whose terminal receipt
-        parsed ≥ 1 dispatch).
+        the landed denominator — the rows whose last-run terminal
+        receipt parsed ≥ 1 dispatch).
     Refuses when:
         Nothing — a pure computation; the empty battery carried as
         the None rates (the missing datum, never a verdict).
@@ -279,7 +328,8 @@ def _signals_of(receipts: list[dict[str, Any]]) -> dict[str, Any]:
         jikko (execute), packet build/b5-b7, effort
         qwen-grammar-eval, 2026-12-21 — the fire-design ruling's
         per-cell signal set (the primary, the purity, the taxonomy,
-        rework, the agreement).
+        rework, the agreement). Packet cure-c, 2026-12-22 — the row
+        grain's last-run-wins law (the terminal's new read).
     """
     units = _units_of(receipts)
     asks = len(receipts)
@@ -428,9 +478,10 @@ def _matched_of(
     control_receipts: list[dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Purpose:
-        The matched rows' terminal receipts — the (label, ordinal)
-        keys present in BOTH cells (the cured label#ordinal grain),
-        each side's terminal receipts at the shared keys — the
+        The matched rows' terminal receipts — the (family, label,
+        ordinal) keys present in BOTH cells (the row key minus the
+        arm: a cell's row and its control's the SAME row), each
+        side's LAST-RUN terminal receipts at the shared keys — the
         improves form's matched-row discipline (the contrast read
         over the same rows, never a composition-confounded pair).
     Refuses when:
@@ -444,18 +495,19 @@ def _matched_of(
         jikko (execute), packet build/b5-b7, effort
         qwen-grammar-eval, 2026-12-21 — the matched-row join (the
         fire-design ruling's improves-at-the-family-grain-over-
-        matched-rows form).
+        matched-rows form). Packet cure-c, 2026-12-22 — the join at
+        the arm-free grain (the key extension's face).
     """
     cell_terminal = _terminal_of(cell_receipts)
     control_terminal = _terminal_of(control_receipts)
-    cell_keys = {_row_key(receipt) for receipt in cell_terminal}
-    control_keys = {_row_key(receipt) for receipt in control_terminal}
+    cell_keys = {_join_key(receipt) for receipt in cell_terminal}
+    control_keys = {_join_key(receipt) for receipt in control_terminal}
     shared = cell_keys & control_keys
     cell_side = [
-        receipt for receipt in cell_terminal if _row_key(receipt) in shared
+        receipt for receipt in cell_terminal if _join_key(receipt) in shared
     ]
     control_side = [
-        receipt for receipt in control_terminal if _row_key(receipt) in shared
+        receipt for receipt in control_terminal if _join_key(receipt) in shared
     ]
     return cell_side, control_side
 
@@ -486,8 +538,8 @@ def _plan_cost(receipts: tuple[dict[str, Any], ...]) -> dict[str, Any]:
         The plan pair's priced cost — usage.completion_tokens per
         cell (the totals, the means, the receipt counts) and the
         matched-row delta C+plan-minus-C (the pair's own rows,
-        both sides' terminal receipts at the shared keys, the rows
-        where both carry usage) — carried BESIDE the signals,
+        both sides' last-run terminals at the shared join keys, the
+        rows where both carry usage) — carried BESIDE the signals,
         never inside improves (the drop-or-govern ruling's input,
         never a metric).
     Refuses when:
@@ -501,6 +553,8 @@ def _plan_cost(receipts: tuple[dict[str, Any], ...]) -> dict[str, Any]:
         jikko (execute), packet build/b5-b7, effort
         qwen-grammar-eval, 2026-12-21 — the fire-design ruling's
         plan-cost lane (the totals/means/the matched-row delta).
+        Packet cure-c, 2026-12-22 — the matched-row maps at the
+        join key (the key extension's face).
     """
     cost: dict[str, Any] = {}
     for cell in PLAN_PAIR:
@@ -523,10 +577,10 @@ def _plan_cost(receipts: tuple[dict[str, Any], ...]) -> dict[str, Any]:
         [r for r in receipts if str(r["arm"]) == PLAN_PAIR[1]],
     )
     cell_map = {
-        _row_key(receipt): _completion_of(receipt) for receipt in cell_side
+        _join_key(receipt): _completion_of(receipt) for receipt in cell_side
     }
     plan_map = {
-        _row_key(receipt): _completion_of(receipt) for receipt in plan_side
+        _join_key(receipt): _completion_of(receipt) for receipt in plan_side
     }
     cell_values: list[int] = []
     plan_values: list[int] = []
@@ -552,6 +606,30 @@ def _plan_cost(receipts: tuple[dict[str, Any], ...]) -> dict[str, Any]:
     return cost
 
 
+def _run_counts(receipts: list[dict[str, Any]]) -> dict[str, int]:
+    """Purpose:
+        The run counts over one cell's receipts — which runs
+        contributed (the run field's value → its receipts' count),
+        the census the last-run-wins note rides (named, never a
+        silent mixture).
+    Refuses when:
+        Nothing — a pure census.
+    Re-run:
+        Deterministic given the receipts.
+    Touches:
+        Nothing — a pure census.
+    Provenance:
+        jikko (execute), packet cure-c, effort qwen-grammar-eval,
+        2026-12-22 — the notes' run-counts lane (the dispatch's
+        which-runs-contributed note).
+    """
+    counts: dict[str, int] = {}
+    for receipt in receipts:
+        run = str(receipt["run"])
+        counts[run] = counts.get(run, 0) + 1
+    return counts
+
+
 def referees(receipts: tuple[dict[str, Any], ...]) -> dict[str, Any]:
     """Purpose:
         The arm battery's summary — the per-cell signals recomputed
@@ -559,9 +637,11 @@ def referees(receipts: tuple[dict[str, Any], ...]) -> dict[str, Any]:
         the counted distribution, the purity hits and fork sums,
         the three-class taxonomy, rework per ask, the row-grain
         agreement), the contrasts (B/A, C/A, D/A, C+plan/C) each at
-        the family grain over matched rows via improves, the plan
-        pair's cost beside the signals, and the skips' named-absent
-        rail — a pure computation over the receipts, deterministic,
+        the family grain over LAST-RUN matched rows via improves
+        (re-fired cells supersede their earlier runs), the plan
+        pair's cost beside the signals, and the notes — the skips'
+        named-absent rail, the last-run-wins rule, the per-cell run
+        counts — a pure computation over the receipts, deterministic,
         never a re-fire.
     Refuses when:
         Nothing — a pure scorer; the receipts' shapes governed at
@@ -577,6 +657,8 @@ def referees(receipts: tuple[dict[str, Any], ...]) -> dict[str, Any]:
         qwen-grammar-eval, 2026-12-21 — the B7 referee per
         amendment 66's naming (referees(receipts) · improves the
         arm form · main; the fire-design ruling's signal set).
+        Packet cure-c, 2026-12-22 — the last-run-wins read (the
+        notes carry the rule and the per-cell run counts).
     """
     by_cell: dict[str, list[dict[str, Any]]] = {}
     for receipt in receipts:
@@ -612,6 +694,11 @@ def referees(receipts: tuple[dict[str, Any], ...]) -> dict[str, Any]:
         "contrasts": contrasts,
         "plan_cost": _plan_cost(receipts),
         "skips_note": SKIPS_NOTE,
+        "last_run_wins_note": LAST_RUN_WINS_NOTE,
+        "run_counts": {
+            cell: _run_counts(cell_receipts)
+            for cell, cell_receipts in by_cell.items()
+        },
     }
 
 

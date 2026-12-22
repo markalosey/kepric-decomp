@@ -12,6 +12,9 @@ Purpose:
     the improves form's four verdicts (improvement / not-strict /
     disjoint-worsening / None-on-missing), the contrasts at the
     family grain over matched rows, the skips' named-absent note,
+    the last-run-wins read (the later run's verdicts win, the
+    earlier run's rows not counted; the within-run rework terminal
+    preserved; the run-counts note),
     the plan pair's cost beside the signals (never inside
     improves), and the re-derive lane (the canonical read, the
     summary recomputed and printed, dist/arm-summary.json landed
@@ -35,7 +38,8 @@ Provenance:
     qwen-grammar-eval, 2026-12-21 — the dispatch's ruled fixture
     set, authored with the module in one patch (green on
     landing, never RED); the test_harness.py counter-fixture
-    precedent's shape.
+    precedent's shape. Packet cure-c, 2026-12-22 — the
+    last-run-wins fixtures.
 """
 
 import json
@@ -79,6 +83,7 @@ def _receipt(
     label: str,
     ordinal: int = 0,
     family: str = "band",
+    run: str = "test-run",
     attempt: int = 1,
     content: str | None = "the stream",
     death: str | None = None,
@@ -92,7 +97,7 @@ def _receipt(
     """One synthetic arm receipt — the ten fields whole, the
     measured shape composed from the counters' inputs."""
     return {
-        "run": "test-run",
+        "run": run,
         "ordinal": ordinal,
         "family": family,
         "label": label,
@@ -294,6 +299,118 @@ def test_the_contrasts_at_the_family_grain() -> None:
     assert set(summary["contrasts"]) == {"B/A", "C/A", "D/A", "C+plan/C"}
     assert summary["contrasts"]["B/A"] == {"band": True, "bundle": None}
     assert summary["contrasts"]["C+plan/C"] == {"band": True, "bundle": None}
+
+
+def test_last_run_wins_two_runs_of_one_cell() -> None:
+    """The last-run-wins pin — two runs of the same cell in one
+    receipts set: the later run's verdicts win (the contrast's
+    input), the earlier run's rows not counted."""
+    early = (
+        _receipt(
+            "A", "r1", run="2026-12-21T10:00:00", verdicts=[_unit(0)]
+        ),
+        _receipt(
+            "B",
+            "r1",
+            run="2026-12-21T10:00:00",
+            verdicts=[_unit(5)],
+            dispatches=[{"verb": "GET", "satellites": []}],
+            row_counted=1,
+        ),
+    )
+    late = (
+        _receipt(
+            "A", "r1", run="2026-12-22T11:00:00", verdicts=[_unit(5)]
+        ),
+        _receipt(
+            "B",
+            "r1",
+            run="2026-12-22T11:00:00",
+            verdicts=[_unit(0)],
+            dispatches=[{"verb": "GET", "satellites": []}],
+            row_counted=2,
+        ),
+    )
+    summary = referees(early + late)
+    assert summary["contrasts"]["B/A"]["band"] is True
+    assert summary["cells"]["B"]["row_agreement"] == {
+        "agree": 0,
+        "disagree": 1,
+        "denominator": 1,
+    }
+
+
+def test_the_within_run_rework_terminal_preserved() -> None:
+    """The within-run terminal pin — the later run carries a
+    multi-attempt chain: its max-attempt terminal the row (the
+    current rule, unchanged), the earlier run superseded whole
+    (the run comparison over the attempt — the later run wins)."""
+    chain_first = _receipt(
+        "B",
+        "r1",
+        run="2026-12-22T11:00:00",
+        attempt=1,
+        verdicts=[_unit(5)],
+        dispatches=[{"verb": "GET", "satellites": []}],
+        row_counted=2,
+    )
+    chain_terminal = _receipt(
+        "B",
+        "r1",
+        run="2026-12-22T11:00:00",
+        attempt=2,
+        verdicts=[_unit(0)],
+        dispatches=[
+            {"verb": "GET", "satellites": []},
+            {"verb": "CHECK", "satellites": []},
+        ],
+        row_counted=2,
+    )
+    superseded = _receipt(
+        "B",
+        "r1",
+        run="2026-12-21T10:00:00",
+        attempt=3,
+        verdicts=[_unit(5)],
+        dispatches=[{"verb": "GET", "satellites": []}],
+        row_counted=9,
+    )
+    summary = referees((superseded, chain_first, chain_terminal))
+    assert summary["cells"]["B"]["row_agreement"] == {
+        "agree": 1,
+        "disagree": 0,
+        "denominator": 1,
+    }
+
+
+def test_the_run_counts_note() -> None:
+    """The run-counts pin — the summary's notes name the
+    last-run-wins rule and the per-cell run counts (which runs
+    contributed)."""
+    receipts = (
+        _receipt(
+            "B", "r1", run="2026-12-21T10:00:00", verdicts=[_unit(0)]
+        ),
+        _receipt(
+            "B", "r2", run="2026-12-22T11:00:00", verdicts=[_unit(0)]
+        ),
+        _receipt(
+            "B", "r2", run="2026-12-22T11:00:00", attempt=2,
+            verdicts=[_unit(0)]
+        ),
+        _receipt(
+            "A", "r1", run="2026-12-22T11:00:00", verdicts=[_unit(5)]
+        ),
+    )
+    summary = referees(receipts)
+    assert summary["last_run_wins_note"] == (
+        "last-run-wins per (family, label, ordinal, arm) — re-fired cells "
+        "supersede their earlier runs"
+    )
+    assert summary["run_counts"] == {
+        "A": {"2026-12-22T11:00:00": 1},
+        "B": {"2026-12-21T10:00:00": 1, "2026-12-22T11:00:00": 2},
+    }
 
 
 def test_the_skips_named_absent_note() -> None:

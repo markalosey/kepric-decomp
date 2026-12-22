@@ -13,8 +13,14 @@ Purpose:
     its single unit), the row's ten fields + the (run, family,
     label, ordinal, arm) five-tuple, the archive/canonical/
     runs-log discipline (the archive appended live and preserved
-    per run, the canonical regenerated per fire), and the summary
-    at the close.
+    per run, the canonical accumulated across fires — the
+    existing rows plus this fire's at the close, the absent
+    case the fire's rows alone), and the summary at the close.
+    The cell selector's pins (cure-b2): one cell fires just that
+    cell's rows; the selection always the roster's order (the
+    argv reversed still roster order — the entry's parse and the
+    fire's loop both); the unknown name's three-line refusal at
+    the entry (exit 1, nothing fired); no argument all five.
 
 Refuses when:
     A pin fails — the assertion names the surface and the
@@ -37,6 +43,13 @@ Provenance:
     set, authored with the module in one patch (green on landing,
     never RED); the test_waves.py fake-transport precedent's
     shape.
+    The cell selector's fixtures (jikko, packet cure-b2, effort
+    qwen-grammar-eval, 2026-12-22): the cells parameter and the
+    entry's argv lane pinned offline.
+    The accumulated canonical's fixtures (jikko, packet
+    cure-b3, effort qwen-grammar-eval, 2026-12-22): the prior
+    rows plus the fire's both present after the close, the
+    absent case the standing form.
 """
 
 import json
@@ -222,6 +235,21 @@ def test_the_preflight_refusal_nothing_fired(
     assert serve.calls == []
 
 
+def test_the_run_print_first(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: pathlib.Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The run print pin — the fire's first stdout the run's own
+    line, printed BEFORE the pre-flight hash lines."""
+    _patched(monkeypatch, tmp_path)
+    serve = FakeServe(_answers())
+    arms(serve=serve, rows=ROWS, run="first-run")
+    out = capsys.readouterr().out.splitlines()
+    assert out[0] == "run: first-run"
+    assert out[1] == f"pre-flight B: {grammar_hash(renders('B'))}"
+
+
 def test_the_arm_major_order(
     monkeypatch: pytest.MonkeyPatch, tmp_path: pathlib.Path
 ) -> None:
@@ -356,17 +384,32 @@ def test_the_archive_canonical_and_runs_log(
     monkeypatch: pytest.MonkeyPatch, tmp_path: pathlib.Path
 ) -> None:
     """The homes pin — the archive appended live (one line per
-    receipt, preserved per run), the canonical regenerated per
-    fire (the same bytes), the runs log carrying the pre-flight
-    hashes, the cell openers, and the per-ask progress lines."""
+    receipt, preserved per run), the canonical accumulated
+    across fires (a prior canonical's rows plus this fire's,
+    written whole at the close — the prior rows' run field
+    differing; the summary still this fire's receipts alone),
+    the runs log carrying the pre-flight hashes, the cell
+    openers, and the per-ask progress lines."""
     _patched(monkeypatch, tmp_path)
+    prior = json.dumps({"run": "prior-run", "arm": "A"}, sort_keys=True)
+    home = tmp_path / "arm-receipts.jsonl"
+    home.write_text(prior + "\n", encoding="utf-8")
     serve = FakeServe(_answers())
     receipts = arms(serve=serve, rows=ROWS, run="homes-run")
     archive = tmp_path / "arm-receipts" / "homes-run.jsonl"
     lines = archive.read_text(encoding="utf-8").splitlines()
     assert len(lines) == len(receipts)
-    canonical = (tmp_path / "arm-receipts.jsonl").read_text(encoding="utf-8")
-    assert canonical == archive.read_text(encoding="utf-8")
+    canonical = home.read_text(encoding="utf-8").splitlines()
+    assert canonical[0] == prior
+    assert canonical[1:] == lines
+    assert {json.loads(row)["run"] for row in canonical} == {
+        "prior-run",
+        "homes-run",
+    }
+    summary = json.loads(
+        (tmp_path / "arm-summary.json").read_text(encoding="utf-8")
+    )
+    assert summary["cells"]["A"]["asks"] == 2
     log = (tmp_path / "arm-runs.log").read_text(encoding="utf-8")
     assert f"pre-flight B: {grammar_hash(renders('B'))}" in log
     assert f"pre-flight C: {grammar_hash(renders('C'))}" in log
@@ -379,6 +422,20 @@ def test_the_archive_canonical_and_runs_log(
         assert f"=== cell {cell}: 2 rows" in log
     assert "[1] A band r1 attempt=1" in log
     assert "[10] D bundle r2 attempt=1" in log
+
+
+def test_the_absent_canonical_no_prior(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: pathlib.Path
+) -> None:
+    """The absent-canonical pin — no prior canonical at the close:
+    the fire's rows alone (the standing form — the canonical the
+    same bytes as the run's archive)."""
+    _patched(monkeypatch, tmp_path)
+    serve = FakeServe(_answers())
+    arms(serve=serve, rows=ROW_ONE, cells=("B",), run="absent-run")
+    archive = tmp_path / "arm-receipts" / "absent-run.jsonl"
+    canonical = (tmp_path / "arm-receipts.jsonl").read_text(encoding="utf-8")
+    assert canonical == archive.read_text(encoding="utf-8")
 
 
 def test_the_summary_at_the_close(
@@ -403,3 +460,85 @@ def test_the_summary_at_the_close(
     assert summary["cells"]["A"]["units"] == 2
     assert summary["cells"]["A"]["primary"]["k"] == 2
     assert summary["cells"]["A"]["primary"]["n"] == 2
+
+
+def test_one_cell_fires_just_that_cell(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: pathlib.Path
+) -> None:
+    """The one-cell pin — the cells parameter honored: just that
+    cell's block, the receipts' arm values all the one cell, the
+    battery's rows in loads' order within it."""
+    _patched(monkeypatch, tmp_path)
+    serve = FakeServe(_answers())
+    receipts = arms(serve=serve, rows=ROWS, cells=("B",), run="one-run")
+    assert [r["arm"] for r in receipts] == ["B", "B"]
+    assert [call["grammar"] for call in serve.calls] == [
+        renders("B"),
+        renders("B"),
+    ]
+
+
+def test_multiple_cells_roster_order_never_argv(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: pathlib.Path
+) -> None:
+    """The selection pin — the argv reversed (D, B) still the
+    roster's order (B's block then D's): the entry's parse and
+    the fire's loop both, never argv's."""
+    _patched(monkeypatch, tmp_path)
+    serve = FakeServe(_answers())
+    receipts = arms(serve=serve, rows=ROWS, cells=("D", "B"), run="roster-run")
+    assert [r["arm"] for r in receipts] == ["B", "B", "D", "D"]
+    assert [call["grammar"] for call in serve.calls] == [
+        renders("B"),
+        renders("B"),
+        renders("D"),
+        renders("D"),
+    ]
+    seen: dict[str, Any] = {}
+
+    def stub(run: str, cells: tuple[str, ...]) -> tuple[dict[str, Any], ...]:
+        seen["cells"] = cells
+        return ()
+
+    monkeypatch.setattr(arms_module, "arms", stub)
+    (tmp_path / "arm-summary.json").write_text("{}", encoding="utf-8")
+    assert arms_module.main(["D", "B"]) == 0
+    assert seen["cells"] == ("B", "D")
+
+
+def test_the_unknown_cell_refusal_three_line(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: pathlib.Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The refusal pin — an unknown cell name refuses loudly at
+    the entry: the three-line Expected/Found/Next-action form,
+    the legal set named, exit 1, nothing fired."""
+    _patched(monkeypatch, tmp_path)
+    assert arms_module.main(["nope"]) == 1
+    out = capsys.readouterr().out
+    assert out.startswith(
+        "REFUSED — Expected: cell names from the roster"
+        " (A, B, C, C+plan, D)"
+    )
+    assert "Found: nope" in out
+    assert "Next-action: name the cells to fire, or none for all five" in out
+    assert not (tmp_path / "arm-runs.log").exists()
+
+
+def test_no_argument_all_five(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: pathlib.Path
+) -> None:
+    """The standing-form pin — no cells named (the empty argv at
+    the entry) selects all five, the standing fire unchanged."""
+    _patched(monkeypatch, tmp_path)
+    seen: dict[str, Any] = {}
+
+    def stub(run: str, cells: tuple[str, ...]) -> tuple[dict[str, Any], ...]:
+        seen["cells"] = cells
+        return ()
+
+    monkeypatch.setattr(arms_module, "arms", stub)
+    (tmp_path / "arm-summary.json").write_text("{}", encoding="utf-8")
+    assert arms_module.main([]) == 0
+    assert seen["cells"] == CELLS

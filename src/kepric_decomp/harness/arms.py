@@ -30,34 +30,42 @@ Purpose:
     the arm's grammar admits is just text to measure()); every
     ask receipted as one row at dist/arm-receipts/{run}.jsonl
     (appended live; the archive preserved per run), the
-    canonical dist/arm-receipts.jsonl regenerated per fire, the
+    canonical dist/arm-receipts.jsonl accumulated across fires
+    (the existing rows plus this fire's, written whole at the
+    close), the
     runs log dist/arm-runs.log (the live tally + banner — the
     fires.py precedent), and the summary computed at the close
     (referees called on the receipts; dist/arm-summary.json
     written).
+    The cell selector (cure-b2): the optional cell names parsed
+    at the entry (no argument all five — the standing form; an
+    unknown name the three-line refusal, exit 1, nothing fired),
+    arms' cells parameter the same subset — the selected cells
+    fire in the roster's order, never the caller's.
 
 Refuses when:
-    The pre-flight's malformed render (nothing fired — the whole
-    fire refused, never a partial battery); the corpus's absence
-    (loads' own loud refusals); the environment's absence at the
-    default serve (serve_ask's own refusal, the two vars named);
-    the both-pins composition error (serve_ask's pinned XOR
-    grammar law). Nothing else: a dead ask is a measured receipt,
-    never a crash.
+    The unknown cell name (the selector's three-line refusal,
+    the legal set named); the pre-flight's malformed render
+    (nothing fired — the whole fire refused, never a partial
+    battery); the corpus's absence (loads' own loud refusals);
+    the environment's absence at the default serve (serve_ask's
+    own refusal, the two vars named); the both-pins composition
+    error (serve_ask's pinned XOR grammar law). Nothing else: a
+    dead ask is a measured receipt, never a crash.
 
 Re-run:
     A run-time instrument — the run id the receipt's own identity
     (the UTC timestamp), the corpus bytes and the serve's word
-    the truth; the receipts regenerated per fire, the archive
-    preserved per run.
+    the truth; the canonical accumulated across fires, the
+    archive preserved per run.
 
 Touches:
     src/kepric_decomp/harness/arms.py alone at the composition;
     reads arm-ask.md and the corpus through loads, fires the
     serve through the callable given (the default serve_ask),
     writes the receipts at dist/ (the archive appended live, the
-    canonical and the summary regenerated per fire, the runs log
-    appended).
+    canonical accumulated across fires, the summary regenerated
+    per fire, the runs log appended).
 
 Provenance:
     jikko (execute), packet build/b5-b7, effort
@@ -66,17 +74,25 @@ Provenance:
     arm-major ordering, the rework policy, the ten-field row,
     the fire-time join); NO LIVE ASKS at the build — the fire is
     the collaborator's hand, never this build's.
+    The cell selector (jikko, packet cure-b2, effort
+    qwen-grammar-eval, 2026-12-22): main's argv lane and arms'
+    cells parameter — the roster's order always, never argv's.
+    The accumulated canonical (jikko, packet cure-b3, effort
+    qwen-grammar-eval, 2026-12-22): the close's canonical write
+    the existing rows plus this fire's, whole — the summary
+    still this fire's alone.
 """
 
 import json
 import pathlib
+import sys
 import time
 from datetime import datetime, timezone
 from typing import Any, Callable, cast
 
 from kepric_decomp import DecompConfig, run_decomp
 from kepric_decomp.harness.loads import Row, healthy, loads
-from kepric_decomp.harness.parses import Dispatch, parses
+from kepric_decomp.harness.parses import Dispatch, parses, refuses
 from kepric_decomp.harness.referees import referees
 from kepric_decomp.harness.renders import grammar_hash, renders
 from kepric_decomp.harness.scores import REWORK_BOUND
@@ -98,6 +114,39 @@ _RENDER_OF: dict[str, tuple[str | None, bool]] = {
     "D": ("D", False),
 }
 Serve = Callable[..., Measured]
+
+
+def _select(names: list[str] | tuple[str, ...] | None) -> tuple[str, ...]:
+    """Purpose:
+        Selects the fire's cells — the names parsed against the
+        roster (None or empty the standing form: all five), an
+        unknown name refusing loudly (the three-line form, the
+        legal set named), the selection always the ROSTER's
+        order, never the names' (argv reversed still roster
+        order; duplicates collapse).
+    Refuses when:
+        A name outside the roster — refuses(expected, found,
+        next_action), the legal set named in the Expected line.
+    Re-run:
+        Deterministic — the same names select the same cells.
+    Touches:
+        Nothing — a pure derivation over the roster.
+    Provenance:
+        jikko (execute), packet cure-b2, effort
+        qwen-grammar-eval, 2026-12-22 — the cell selector (the
+        roster-order law: the selected cells fire in the
+        roster's order, never argv's).
+    """
+    if not names:
+        return CELLS
+    unknown = [name for name in names if name not in CELLS]
+    if unknown:
+        raise refuses(
+            f"cell names from the roster ({', '.join(CELLS)})",
+            " ".join(unknown),
+            "name the cells to fire, or none for all five",
+        )
+    return tuple(cell for cell in CELLS if cell in set(names))
 
 
 def _preflight() -> dict[str, str]:
@@ -424,26 +473,38 @@ def _ask(
 
 def _write(receipts: tuple[dict[str, Any], ...], run: str) -> None:
     """Purpose:
-        The receipts' canonical home regenerated per fire — the
-        archive preserved per run (appended live through the
+        The receipts' canonical home accumulated across fires —
+        the archive preserved per run (appended live through the
         fire, never overwritten by a later fire), the canonical
-        rewritten whole from the fire's receipts (the same bytes
-        the live appends landed — the close's rewrite
-        idempotent).
+        rewritten whole at the close as the existing rows (a
+        prior canonical's, read if present) plus this fire's
+        (the accumulation the canonical's only change — the
+        summary still computed from this fire's receipts alone).
     Refuses when:
-        Nothing — a pure write at the path given (the parent
-        created at the fire's start).
+        Nothing — a pure read+write at the path given (the
+        parent created at the fire's start).
     Re-run:
-        Deterministic given the receipts — the same bytes.
+        Deterministic given the existing canonical and the
+        receipts — the same bytes.
     Touches:
-        dist/arm-receipts.jsonl written whole.
+        dist/arm-receipts.jsonl read (the existing rows) and
+        written whole.
     Provenance:
         jikko (execute), packet build/b5-b7, effort
         qwen-grammar-eval, 2026-12-21 — the dispatch's receipts
         discipline (the archive appended live, the canonical
-        regenerated per fire).
+        accumulated across fires).
+        The accumulated close (jikko, packet cure-b3, effort
+        qwen-grammar-eval, 2026-12-22): the existing rows plus
+        this fire's, written whole — superseding the
+        regenerated-per-fire law.
     """
-    body = "".join(
+    prior = ""
+    if CANONICAL.exists():
+        prior = CANONICAL.read_text(encoding="utf-8")
+    if prior and not prior.endswith("\n"):
+        prior += "\n"
+    body = prior + "".join(
         json.dumps(receipt, sort_keys=True) + "\n" for receipt in receipts
     )
     CANONICAL.write_text(body, encoding="utf-8")
@@ -453,15 +514,18 @@ def arms(
     serve: Serve = serve_ask,
     rows: tuple[Row, ...] | None = None,
     run: str | None = None,
+    cells: tuple[str, ...] | None = None,
 ) -> tuple[dict[str, Any], ...]:
     """Purpose:
-        Fires the arm battery — the five cells (A the unpinned
-        control, B, C, C+plan, D) at the battery's rows (the
-        95-row as-is battery per the band-size ruling: loads'
-        must-fire rows plus the healthy map's; the rows given
-        honored at the fixtures' lane) in the ARM-MAJOR order
-        (A's whole block, then B, C, C+plan, D — the rows in
-        loads' order within each block), each ask the chat-raw
+        Fires the arm battery — the cells selected (all five at
+        the default — the standing form; the cells parameter's
+        subset honored, always the roster's order, never the
+        caller's: A the unpinned control, B, C, C+plan, D) at
+        the battery's rows (the 95-row as-is battery per the
+        band-size ruling: loads' must-fire rows plus the healthy
+        map's; the rows given honored at the fixtures' lane) in
+        the ARM-MAJOR order (each cell's whole block — the rows
+        in loads' order within each block), each ask the chat-raw
         lane (thinking-off per the fork ruling, temperature 0
         seed 0 the client's law, the system turn arm-ask.md the
         constant, the user turn the row's text), the pre-flight
@@ -469,21 +533,24 @@ def arms(
         checked, the hash printed — a malformed render refusing
         loudly with nothing fired), the rework loop at the ruled
         bound, every ask receipted (appended live at the
-        archive, the canonical regenerated at the close), and
-        the summary computed at the close (referees called on
-        the receipts; dist/arm-summary.json written).
+        archive, the canonical accumulated across fires at the
+        close — the existing rows plus this fire's, written
+        whole), and the summary computed at the close (referees
+        called on this fire's receipts; dist/arm-summary.json
+        written).
     Refuses when:
-        The pre-flight's malformed render (nothing fired); the
-        corpus's absence (loads' own loud refusals); the
-        environment's absence at the default serve (serve_ask's
-        own refusal). Nothing else: a dead ask is a measured
-        receipt, never a crash.
+        The unknown cell name (the selector's three-line
+        refusal, the legal set named); the pre-flight's
+        malformed render (nothing fired); the corpus's absence
+        (loads' own loud refusals); the environment's absence at
+        the default serve (serve_ask's own refusal). Nothing
+        else: a dead ask is a measured receipt, never a crash.
     Re-run:
         A run-time instrument — the run id the receipt's own
         identity (the UTC timestamp at the default), the corpus
         bytes and the serve's word the truth; the archive
-        preserved per run, the canonical and the summary
-        regenerated per fire.
+        preserved per run, the canonical accumulated across
+        fires, the summary regenerated per fire.
     Touches:
         arm-ask.md and the corpus read through loads; the serve
         fired through the callable given; the receipts at
@@ -496,9 +563,18 @@ def arms(
         66's naming and the fire-design ruling; NO LIVE ASKS at
         the build — the fire is the collaborator's hand, never
         this build's.
+        The cell selector (jikko, packet cure-b2, effort
+        qwen-grammar-eval, 2026-12-22): main's argv lane and
+        arms' cells parameter — the roster's order always.
+        The accumulated canonical (jikko, packet cure-b3,
+        effort qwen-grammar-eval, 2026-12-22): the close's
+        canonical write the existing rows plus this fire's,
+        whole — the summary still this fire's alone.
     """
+    selected = _select(cells)
     if run is None:
         run = datetime.now(timezone.utc).isoformat()
+    print(f"run: {run}", flush=True)
     battery = rows if rows is not None else tuple(loads()) + tuple(healthy())
     RUNS.parent.mkdir(parents=True, exist_ok=True)
     ARCHIVE.mkdir(parents=True, exist_ok=True)
@@ -506,7 +582,7 @@ def arms(
     system = ASK_PATH.read_text(encoding="utf-8")
     tally = _tally_of(battery)
     receipts: list[dict[str, Any]] = []
-    for cell in CELLS:
+    for cell in selected:
         grammar = grammars.get(cell)
         digest = grammar_hash(grammar) if grammar is not None else None
         opener = f"=== cell {cell}: {len(battery)} rows"
@@ -536,14 +612,17 @@ def arms(
     return tuple(receipts)
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     """Purpose:
-        The entry's read — the battery fired at the default serve
-        (the env-driven ruled serve), the summary's read printed
-        at the close (the grade's read: the per-cell signals, the
-        contrasts, the plan pair's cost); the refusals CAUGHT at
-        the entry (the ThreePart law: the message always the
-        envelope, never a traceback).
+        The entry's read — the optional cell names parsed from
+        argv (no argument all five — the standing form; an
+        unknown name the three-line refusal, exit 1, nothing
+        fired), the selected cells' battery fired at the default
+        serve (the env-driven ruled serve), the summary's read
+        printed at the close (the grade's read: the per-cell
+        signals, the contrasts, the plan pair's cost); the
+        refusals CAUGHT at the entry (the ThreePart law: the
+        message always the envelope, never a traceback).
     Refuses when:
         Nothing here refuses — the fire's refusals are caught
         and printed (the exit code the refusal's price), never
@@ -558,13 +637,24 @@ def main() -> int:
         jikko (execute), packet build/b5-b7, effort
         qwen-grammar-eval, 2026-12-21 — the entry idiom (the
         fires.py precedent): raise SystemExit(main()).
+        The argv lane (jikko, packet cure-b2, 2026-12-22): the
+        cell names parsed, the roster's order, an unknown name
+        the three-line refusal.
     """
+    run = datetime.now(timezone.utc).isoformat()
+    names = list(sys.argv[1:]) if argv is None else list(argv)
     try:
-        arms()
+        cells = _select(names)
+    except ValueError as refused:
+        print(refused)
+        return 1
+    try:
+        arms(run=run, cells=cells)
     except (OSError, RuntimeError, ValueError, KeyError, TypeError) as refused:
         print(f"REFUSED — {refused}")
         return 1
     print(SUMMARY.read_text(encoding="utf-8"))
+    print(f"close: {run}")
     return 0
 
 

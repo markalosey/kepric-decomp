@@ -13,6 +13,13 @@ Purpose:
     from the SAME registry data the renderer consumes (validates'
     served entries) — never a duplicated rule set (the corpus's
     grammar-vs-parser disagreement the cautionary shape).
+    The measured head at the stream's start tolerated in both
+    forms (the head cure): the serve strips the completion's
+    leading newline — 172/172 of the first fire's completions;
+    the parse tolerates the stripped head at byte 0 (the first
+    dispatch's opener on a no-plan arm, the plan block's on a
+    plan arm — each with OR without its leading newline), the
+    mid-stream separators exact.
 
 Refuses when:
     The arm unknown or a verb unratted (the valency read's own
@@ -51,6 +58,13 @@ Provenance:
     FRAMING (the product stays the dispatch list, arm-invariant);
     at plan=False a plan block refuses loudly (the grammar
     guaranteed none).
+    jikko (execute), packet cure-a, effort qwen-grammar-eval,
+    2026-12-22 — the head cure (the first-fire evidence's
+    named gap 1, the parse side of the co-design law): the
+    serve strips the completion's leading newline — 172/172
+    of the first fire's completions; the parse tolerates the
+    stripped head at byte 0, the mid-stream separators
+    exact.
 """
 
 import pathlib
@@ -451,6 +465,37 @@ def _dispatch_of(body: str, valency: dict[str, Entry]) -> Dispatch:
     return Dispatch(verb=verb, satellites=tuple(slots))
 
 
+def _opener_at(content: str, cursor: int, stream_start: bool) -> str | None:
+    """Purpose:
+        The dispatch opener at the cursor — the stream's start
+        alone carrying the head's two forms (the full opener
+        OR the stripped one: the serve strips the completion's
+        leading newline, 172/172 of the first fire's
+        completions), the full opener alone beyond it (the
+        mid-stream separators exact) — the matched opener
+        returned, or None when the bytes there open no dispatch
+        (the caller's refusal).
+    Refuses when:
+        Nothing — a pure read; the None the caller's refusal
+        input.
+    Re-run:
+        Deterministic given the content and the cursor.
+    Touches:
+        Nothing — a pure read.
+    Provenance:
+        jikko (execute), packet cure-a, effort
+        qwen-grammar-eval, 2026-12-22 — the head cure's reader
+        (the first-fire evidence's named gap 1, the parse
+        side): the bare head tolerated at the stream's start,
+        the separation newlines beyond it standing exact.
+    """
+    if stream_start and cursor == 0 and content.startswith("<dispatch>\n"):
+        return "<dispatch>\n"
+    if content.startswith("\n<dispatch>\n", cursor):
+        return "\n<dispatch>\n"
+    return None
+
+
 def parses(
     arm: str,
     content: str,
@@ -476,20 +521,30 @@ def parses(
         identical across cells); at plan=False a plan block
         in the stream refuses loudly (the grammar guaranteed
         none).
+        The measured head at the stream's start tolerated in
+        both forms (the head cure): the serve strips the
+        completion's leading newline — 172/172 of the first
+        fire's completions; the parse tolerates the stripped
+        head at byte 0 (the first dispatch's opener on a
+        no-plan arm, the plan block's on a plan arm — each
+        with OR without its leading newline), the mid-stream
+        separators exact (dispatch N+1 demands its leading
+        newline).
     Refuses when:
-        The content empty; the stream that never opens; the
-        trailing residue (between dispatches or after the
-        last); a <dispatch> without its </dispatch>; the
-        verb outside the arm's ratified set; a slot missing,
-        extra, or out of order; a </ inside a payload; a
-        newline inside a directive; the arm unknown or a
-        verb unratted (the valency read's own refusals) —
-        every refusal the three-line Expected/Found/
-        Next-action form, never a silent null.
+        The content empty; the stream that never opens (neither
+        head form at the stream's start); the trailing residue
+        (between dispatches or after the last); a <dispatch>
+        without its </dispatch>; the verb outside the arm's
+        ratified set; a slot missing, extra, or out of order; a
+        </ inside a payload; a newline inside a directive; the
+        arm unknown or a verb unratted (the valency read's own
+        refusals) — every refusal the three-line Expected/
+        Found/Next-action form, never a silent null.
         At plan=True: the stream never opening with the ruled
-        plan block; a </ inside the plan payload; the stream
-        carrying no dispatch after the plan block. At
-        plan=False: a plan block in the stream.
+        plan block (either head form); a </ inside the plan
+        payload; the stream carrying no dispatch after the plan
+        block. At plan=False: a plan block in the stream
+        (either head form).
     Re-run:
         Deterministic given the registry's bytes and the
         content given — the same inputs parse to the same
@@ -508,10 +563,20 @@ def parses(
         mirrored (the fire-design ruling's B5 parse side: NOT
         extraction — no ruled signal reads a parsed plan
         field; NOT a silent skip — loud on breach).
+        jikko (execute), packet cure-a, effort
+        qwen-grammar-eval, 2026-12-22 — the head cure: the
+        serve strips the completion's leading newline
+        (172/172 of the first fire's completions); the parse
+        tolerates the stripped head at byte 0 (the first
+        dispatch on a no-plan arm, the plan block on a plan
+        arm), the mid-stream separators exact.
     """
     valency = _valency_of(arm, path)
     if plan:
-        if not content.startswith("\n<plan>\n"):
+        plan_head = (
+            "<plan>\n" if content.startswith("<plan>\n") else "\n<plan>\n"
+        )
+        if not content.startswith(plan_head):
             raise refuses(
                 "the plan-arm's stream opening with the ruled "
                 "plan block (exactly one, before the dispatches)",
@@ -521,7 +586,7 @@ def parses(
                 "never a blind retry, never a silent null",
             )
         plan_text, cursor = _closed(
-            content, len("\n<plan>\n"), "\n</plan>", "plan block"
+            content, len(plan_head), "\n</plan>", "plan block"
         )
         if "</" in plan_text:
             raise refuses(
@@ -546,7 +611,7 @@ def parses(
                 "disagreement datum, receipt it, never a "
                 "silent null",
             )
-    elif content.startswith("\n<plan>"):
+    elif content.startswith("\n<plan>") or content.startswith("<plan>"):
         raise refuses(
             "a stream with no plan block (root ::= dispatch+ — "
             "the standing form's grammar guarantees none)",
@@ -566,22 +631,37 @@ def parses(
             "disagreement datum, receipt it, never a "
             "silent null",
         )
+    stream_start = not plan
     dispatches: list[Dispatch] = []
     cursor = 0
     while cursor < len(content):
-        if not content.startswith("\n<dispatch>\n", cursor):
+        opener = _opener_at(content, cursor, stream_start)
+        if opener is None:
             found = content[cursor : cursor + 40]
+            if stream_start and cursor == 0:
+                expected = (
+                    'the stream opening with the wrapper '
+                    '"\\n<dispatch>\\n" or "<dispatch>\\n" (the '
+                    "head — the serve strips the completion's "
+                    "leading newline, 172/172 of the first "
+                    "fire's completions; the mid-stream "
+                    "separators exact)"
+                )
+            else:
+                expected = (
+                    'the stream opening with the wrapper '
+                    '"\\n<dispatch>\\n" (the next dispatch, or '
+                    "the stream consumed whole)"
+                )
             raise refuses(
-                'the stream opening with the wrapper '
-                '"\\n<dispatch>\\n" (the next dispatch, or '
-                "the stream consumed whole)",
+                expected,
                 repr(found) if found else "an empty stream",
                 "the trailing residue is the third class (a "
                 "shape violation above the mask) — receipt "
                 "it once, never a blind retry, never a "
                 "silent null",
             )
-        body_start = cursor + len("\n<dispatch>\n")
+        body_start = cursor + len(opener)
         body, cursor = _closed(
             content,
             body_start,

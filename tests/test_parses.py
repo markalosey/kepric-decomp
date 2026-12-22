@@ -11,6 +11,12 @@ Purpose:
     agreement (the parse's expectations from the registry — a tmp
     registry change flowing to both sides); and the offline check
     lane (the demo case, the refusal priced).
+    The measured head (the head cure): the killed fire's four
+    receipt heads byte-exact parsing clean (the stripped form at
+    byte 0), the full head still parsing (both forms, both
+    cells), the mid-stream separator exact (a bare second
+    <dispatch> refusing), and the plan=False guard refusing a
+    plan block in either head form.
 
 Refuses when:
     Nothing — a fixture file; the module's own refusals are the
@@ -30,6 +36,11 @@ Provenance:
     2026-12-21 — the dispatch's ruled fixture set, authored with
     the module in one patch (green on landing, never RED); the
     test_validates.py precedent's shape.
+    jikko (execute), packet cure-a, effort qwen-grammar-eval,
+    2026-12-22 — the head cure's fixture set (the first-fire
+    evidence's four receipt heads, byte-exact; the boundary
+    pinned: the stripped head at byte 0 alone, the mid-stream
+    separators exact).
 """
 
 import json
@@ -383,6 +394,125 @@ def test_plan_false_plan_block_refuses() -> None:
     stream = _block("GET", [("target", "t"), ("source_slice", "s")])
     with pytest.raises(ValueError) as refused:
         parses("B", "\n<plan>\nthe plan\n</plan>" + stream)
+    lines = _refused_lines(refused)
+    assert lines[0] == (
+        "REFUSED — Expected: a stream with no plan block "
+        "(root ::= dispatch+ — the standing form's grammar "
+        "guarantees none)"
+    )
+
+
+# --- the measured head: the stripped form at byte 0, the mid-stream exact ---
+
+
+def test_measured_fix_head_parses() -> None:
+    stream = (
+        "<dispatch>\n"
+        "<verb>FIX</verb>\n"
+        "<defect>R-1: the stripped head at byte 0</defect>\n"
+        "<location_slice>\n"
+        "src/kepric_decomp/harness/parses.py\n"
+        "</location_slice>\n"
+        "</dispatch>"
+    )
+    assert stream.startswith(
+        "<dispatch>\n<verb>FIX</verb>\n<defect>R-1:"
+    )
+    assert parses("B", stream) == (
+        Dispatch(
+            verb="FIX",
+            satellites=(
+                ("defect", "R-1: the stripped head at byte 0"),
+                ("location_slice", "src/kepric_decomp/harness/parses.py"),
+            ),
+        ),
+    )
+
+
+def test_measured_check_head_parses() -> None:
+    stream = (
+        "<dispatch>\n"
+        "<verb>CHECK</verb>\n"
+        "<condition>the stripped head parses at byte 0</condition>\n"
+        "<subject_slice>\n"
+        "the killed fire's receipt head\n"
+        "</subject_slice>\n"
+        "</dispatch>"
+    )
+    assert stream.startswith(
+        "<dispatch>\n<verb>CHECK</verb>\n<condition"
+    )
+    assert parses("B", stream) == (
+        Dispatch(
+            verb="CHECK",
+            satellites=(
+                ("condition", "the stripped head parses at byte 0"),
+                ("subject_slice", "the killed fire's receipt head"),
+            ),
+        ),
+    )
+
+
+def test_measured_plan_head_parses() -> None:
+    dispatches = _block(
+        "EXTRACT",
+        [("target", "the head's bytes"), ("source_slice", "the receipt")],
+    )
+    stream = (
+        "<plan>\n"
+        "Dispatch 1: Implement R-1 — vesting the stripped head's "
+        "tolerance at byte 0\n"
+        "</plan>" + dispatches
+    )
+    assert stream.startswith(
+        "<plan>\nDispatch 1: Implement R-1 — vesti"
+    )
+    assert parses("C", stream, plan=True) == parses("C", dispatches)
+
+
+def test_measured_apostrophe_plan_head_parses() -> None:
+    dispatches = _block(
+        "EXTRACT",
+        [("target", "the head's bytes"), ("source_slice", "the receipt")],
+    )
+    stream = (
+        "<plan>\n"
+        "1. Read jikko's build report to understand the stripped head\n"
+        "</plan>" + dispatches
+    )
+    assert stream.startswith(
+        "<plan>\n1. Read jikko's build report to u"
+    )
+    assert parses("C", stream, plan=True) == parses("C", dispatches)
+
+
+def test_the_newline_head_still_parses_both_forms_both_cells() -> None:
+    plain = _block("GET", [("target", "t"), ("source_slice", "s")])
+    extract = _block("EXTRACT", [("target", "t"), ("source_slice", "s")])
+    assert parses("B", plain) == parses("B", plain[1:])
+    planned = "\n<plan>\nthe plan\n</plan>" + extract
+    assert parses("C", planned, plan=True) == parses(
+        "C", planned[1:], plan=True
+    )
+
+
+def test_the_bare_second_dispatch_refuses() -> None:
+    one = _block("GET", [("target", "t"), ("source_slice", "s")])
+    with pytest.raises(ValueError) as refused:
+        parses("B", one[1:] + one[1:])
+    lines = _refused_lines(refused)
+    assert lines[0] == (
+        "REFUSED — Expected: the stream opening with the "
+        'wrapper "\\n<dispatch>\\n" (the next dispatch, or '
+        "the stream consumed whole)"
+    )
+    assert lines[1].startswith("Found: '<dispatch>")
+
+
+def test_plan_false_stripped_plan_head_refuses() -> None:
+    stream = _block("GET", [("target", "t"), ("source_slice", "s")])
+    with pytest.raises(ValueError) as refused:
+        parses("B", "<plan>\nthe plan\n</plan>" + stream)
     lines = _refused_lines(refused)
     assert lines[0] == (
         "REFUSED — Expected: a stream with no plan block "
